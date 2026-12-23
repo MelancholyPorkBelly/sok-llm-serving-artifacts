@@ -17,6 +17,7 @@ subset_name = 'p1_1_security_evidence_subset.csv' if (ROOT / 'p1_1_security_evid
 subset = read_csv(subset_name)
 summary = read_csv('p1_2_calculation_summary.csv')
 second_coder = read_csv('p1_1_second_coder_86.csv')
+second_coder_211 = read_csv('p1_1_second_coder_211.csv')
 
 required = {
     'manuscript_ref', 'cite_key', 'variation_source', 'observer_tier',
@@ -66,6 +67,18 @@ for r in second_coder:
     assert all(str(r.get(k, '')).strip() for k in ['role_in_sok', 'variation_source', 'observer_tier',
                                                      'scope_class', 'counterfactual_verdict',
                                                      'attribution_status', 'prior_baseline_status'])
+assert len(second_coder_211) == 211, len(second_coder_211)
+assert len({r['source_key'] for r in second_coder_211}) == 211
+assert set(r['source_key'] for r in second_coder_211) == set(r['cite_key'] for r in master)
+for r in second_coder_211:
+    assert all(str(r.get(k, '')).strip() for k in ['role_in_sok', 'variation_source', 'observer_tier',
+                                                     'scope_class', 'counterfactual_verdict',
+                                                     'attribution_status', 'prior_baseline_status'])
+agreement_211 = (ROOT / 'second_coder_agreement_211.csv').read_text(encoding='utf-8-sig')
+assert 'observer_tier' in agreement_211 and '0.2602' in agreement_211
+assert 'variation_source_binary_macro' in agreement_211 and '0.5824' in agreement_211
+comparison_211 = (ROOT / 'second_coder_comparison_report_211.md').read_text(encoding='utf-8')
+assert '58/211' in comparison_211
 bridge_tex = (ROOT / 'en_master_taxonomy.tex').read_text(encoding='utf-8')
 assert 'Defense (see Table' not in bridge_tex
 assert "Defense boundary:" in bridge_tex
@@ -73,8 +86,25 @@ assert by_key['r30']['variation_source'] == 'state reuse/cache'
 assert by_key['r146']['role_in_sok'] == 'attack/audit'
 assert by_key['r170']['role_in_sok'] == 'benchmark/evaluation'
 assert by_key['r175']['observer_tier'] == 'A4'
+assert set(['r149', 'r152', 'r170']) <= set(r['cite_key'] for r in subset if r['role_in_sok'] == 'benchmark/evaluation')
 assert r'95\% CI for raw AUC' in (ROOT / 'en810.tex').read_text(encoding='utf-8')
 assert '269/630 = 42.7\\% (exact CP 95\\% CI [38.8\\%, 46.7\\%])' in (ROOT / 'en810.tex').read_text(encoding='utf-8')
+en123 = (ROOT / 'en123.tex').read_text(encoding='utf-8')
+en810 = (ROOT / 'en810.tex').read_text(encoding='utf-8')
+en45 = (ROOT / 'en45.tex').read_text(encoding='utf-8')
+assert r'\cite{r149,r152,r170}' in en123
+assert '211-row pre-adjudication agreement' in en123
+assert 'machine-assisted 211-row draft' not in en123
+assert 'remaining 125 corpus records remain single-coded' not in en810
+assert 'All 211 corpus rows received an independent second coding pass' in en810
+assert r'Guardian~\cite{r161}' in en810 and r'Guardian~\cite{r160}' not in en810
+references = (ROOT / 'references.tex').read_text(encoding='utf-8')
+guardian_block = references[references.index('\\bibitem{r161}'):references.index('\\bibitem{r162}')]
+assert 'Guardian: Safe GPU Sharing' in guardian_block
+assert r'$A3 \supseteq A2$' in en810
+assert 'Zhang et al. (arXiv:2412.15431)' in en45
+assert 'two emerging non-archival preprints target this surface' in en45
+assert '10.18653/v1/2026.emnlp-main.585' in references
 
 print('PASS')
 print('master rows = 211')
@@ -87,5 +117,5 @@ print('source-key shift starts at record index 64')
 print('field schemas identical = true')
 print('Table XXVI = MoEcho conditional calculation; Table XXVII = Pang ten-curve audit')
 print('P1-2 placeholders = 0; bridge attribution column = present')
-print('second coder rows = 86; raw independent file present')
+print('second coder rows = 86 bridge + 211 full corpus; raw independent files present')
 print('defense boundaries = row-specific; no blanket Table XI cross-reference')

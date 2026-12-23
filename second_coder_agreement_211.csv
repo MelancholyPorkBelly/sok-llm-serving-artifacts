@@ -1,0 +1,10 @@
+﻿field,exact_agreement,normalized_agreement,normalized_cohens_kappa,normalized_disagreements,normalization_note
+role_in_sok,0.8863,0.8863,0.8252,24,none
+variation_source,0.5687,0.5687,0.4896,91,none
+observer_tier,0.5213,0.5213,0.2602,101,none
+scope_class,0.8294,0.8531,0.7824,31,pre-specified synonym mapping
+counterfactual_verdict,0.1137,0.8104,0.7214,40,pre-specified synonym mapping
+attribution_status,0.3081,0.8910,0.6712,23,pre-specified synonym mapping
+prior_baseline_status,0.3555,0.9242,0.7821,16,pre-specified synonym mapping
+variation_source_exact_set,0.5687,0.5687,,91,multi-label exact set
+variation_source_binary_macro,0.9084,0.9084,0.5824,,macro-average across six binary labels

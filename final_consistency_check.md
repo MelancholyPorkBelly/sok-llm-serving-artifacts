@@ -3,51 +3,53 @@
 ## Current revision
 
 - Source directory: `source_latest`
-- Compiled PDF: **38 pages**, `sok_en_v9_latest.pdf`
+- Compiled PDF: `sok_en_v9_latest.pdf`, 28 pages
 - Anonymous review URL: `https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/`
 - GitHub supplementary repository: `https://github.com/MelancholyPorkBelly/sok-llm-serving-artifacts`
-- Both URLs returned HTTP 200 during the check.
+- Previous revision archived at `previous/20261223_172502/`
 
-## Data and second coding
+## New 211-row second coding
 
-| Check | Result |
-| --- | --- |
-| Canonical master rows | **211** |
-| Security-evidence subset rows | **86** |
-| Second-coder rows | **86** |
-| Second-coder independent lock | **True** |
-| Second-coder viewed first-round files | **False** |
-| Required canonical fields blank | **0** |
-| 86-row field schema matches canonical source | **True** |
-| Role counts in 86-row bridge | **39 attack/audit, 44 defense, 3 benchmark/evaluation** |
-| `r64` absent and explained | **True** |
-| Citation split | **132 outside-map, 79 map-only** |
+- Completed coding rows: **211**
+- Evidence-note rows: **211**
+- Locked completion record: **true**
+- Coding-file SHA-256 and evidence-note SHA-256 verified against the completion record
+- Rows marked `needs_adjudication=yes`: **58/211**
+- The second coder used independent labels. Equivalent status phrases were normalized only for agreement calculation. Canonical labels were not overwritten automatically.
 
-Pre-adjudication Cohen's kappa is recorded in `source_latest/second_coder_agreement.csv`. Nominal single-label results are role .934, observer tier .570, scope .809, counterfactual verdict .764, attribution .680, and prior-baseline status .913. The multi-label variation source has 52.3% exact set agreement and macro binary-label kappa .667.
+| Field | Agreement used in manuscript | Cohen's kappa |
+|---|---:|---:|
+| Role | 88.6% | 0.825 |
+| Observer tier | 52.1% | 0.260 |
+| Variation source | 56.9% exact set | 0.582 binary-label macro kappa |
+| Scope class | 85.3% normalized | 0.782 |
+| Counterfactual verdict | 81.0% normalized | 0.721 |
+| Attribution status | 89.1% normalized | 0.671 |
+| Prior-baseline status | 92.4% normalized | 0.782 |
 
-## Reviewer issue fixes
+## Reviewer issue status
 
 | Issue | Status |
-| --- | --- |
-| Gao et al. input/output cosine values | **Fixed**. Output is 98.0%; input is 98.7%. |
-| 44 defense rows pointing generically to Table XI | **Fixed**. Each row now has a variation-derived `Defense boundary`; no blanket Table XI reference remains. |
-| `r30` variation-source drift | **Fixed**. Canonical value is `state reuse/cache`. |
-| `r160` role boundary | **Fixed in text**. Guardian is explicitly an intervention citation while remaining mechanism/performance in the canonical corpus. |
-| `r172`/`r173` role boundary | **Explicitly documented**. `r172` is attack/audit and `r173` is survey/background. |
-| Horizon-signal attack/defense imbalance | **Improved**. Added verified defense and API-cache audit preprints, excluded from 211 denominator. |
-| Pang folded-AUC CI below 0.5 | **Fixed**. Table XXVII reports raw signed-AUC Hanley--McNeil intervals. |
-| Küchler 269/630 CI method mix | **Fixed**. Uses exact Clopper--Pearson [38.8%, 46.7%]. |
-| `r64` numbering and appendix orphan line | **Fixed**. Explanation retained and Appendix A starts on a new page. |
-| Second-coder IRR | **Fixed**. Independent 86-row pass, agreement report, raw file, and disagreement log included. |
+|---|---|
+| P1-1 benchmark set and r146/r170 synchronization | **Pass**. The bridge and正文 use `r149`, `r152`, `r170`; `r146` is an attack/audit row with `Survives Dedicated Physical Host`. |
+| P1-2 Zhang preprint mechanism | **Pass**. Zhang is described under autoregressive output-token-count timing and excluded from the two speculative-decoding preprints. |
+| P1-3 second coding coverage | **Addressed with limitation**. All 211 rows now have an independent second coding pass, a normalized agreement report, and a row-level disagreement log. Observer-tier agreement remains low and 58 rows remain flagged for source-based adjudication. |
+| P1-4 Tier 4 privilege dominance | **Pass**. The text and Table XIV distinguish the original measured five-path count from the `A3 superset A2` residual MoEcho/Gao risk surface and list host-side controls. |
+| P1-5 cross-reference, AUC, r64 and layout | **Pass**. Guardian is title-mapped to `r161`, which renders as citation [160] because the source key sequence omits r64. Raw AUC confidence intervals are separate from AUC_sym. The r64 explanation and record-index/source-key distinction remain explicit. |
+| P2-1 SparSEEty and year basis | **Pass**. SparSEEty is labeled arXiv/preprint with public acceptance not independently verifiable at cutoff. The 2026 LNCS volume-year convention is stated. |
+| P2-2 website-fingerprinting roles | **Pass**. The manuscript defines Survey/SoK versus empirical assumption-audit coding. |
+| P2-3 reference metadata | **Pass for verified corrections**. AgentSpec now uses the `/v1/` ACL DOI. Stable HS3 PDF and Springer DOI underscores are present. Unverified DOI or acceptance claims were not fabricated. |
+| P2-4 visualization | **Pass**. Fig. 2 shows the five tiers, observer locations, and RDMA/PCIe/NVLink boundary. |
 
-## Automated and visual checks
+## Checks run
 
-- `python source_latest/check_records.py` **PASS**
-- `python source_latest/citation_audit.py` **PASS**
-- `python source_latest/secondary_calibration.py` **PASS**
-- Tectonic compilation **PASS** with underfull-box warnings only
-- Visual inspection covered the Supplementary Materials page, Appendix A definitions, bridge tables, full matrix, Table XII, and Table XXVII. No character overlap or clipping was observed.
+- `python source_latest/check_records.py` — **PASS**
+- `python source_latest/citation_audit.py` — **PASS**
+- `python source_latest/secondary_calibration.py` — **PASS**
+- `python source_latest/reviewer_issue_audit.py` — **PASS for all P1/P2 assertions**
+- Tectonic compilation — **PASS**, underfull-box warnings only
+- Visual inspection — pages 3, 8, 15, 16, 17, 18, 19, 27 and 28 rendered without clipping or character overlap
 
-## Remaining disclosed limitations
+## Known limitation
 
-The second coding pass covers the 86-row security-evidence bridge. The remaining 125 corpus records remain single-coded. The earliest exploratory hit-and-exclusion log is incomplete. Matched prior-only predictions for the same 2,000 MoEcho traces remain unavailable, so the manuscript reports conditional prior-sensitivity bounds rather than a matched baseline.
+The second-coder evidence notes frequently begin with title/abstract and keyword locators. The 211-row pass is therefore reported as pre-adjudication independent coding. The manuscript does not claim that the 58 flagged rows are finalized consensus labels.
