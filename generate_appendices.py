@@ -61,7 +61,7 @@ security = [r for r in security if r['role_in_sok'] == 'attack/audit' or
 if len(security) != 94:
     raise SystemExit(f'filtered security rows has {len(security)}, expected 94')
 # The 86-row bridge is attacks/audits, defenses, and three empirical boundary benchmarks.
-bench_boundary_keys = {'r149', 'r152', 'r170'}
+bench_boundary_keys = {'r146', 'r149', 'r152'}
 security = [r for r in security if r['role_in_sok'] != 'benchmark/evaluation' or r['cite_key'] in bench_boundary_keys]
 if len(security) != 86:
     raise SystemExit(f'bridge rows has {len(security)}, expected 86')
@@ -127,10 +127,10 @@ for ci, chunk in enumerate(chunks, 1):
 \centering
 \caption{Complete 211-record coding matrix (rows %d--%d of 211)}
 \label{tab:full-matrix-%d}
-\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
-\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.055\textwidth}L{.08\textwidth}L{.16\textwidth}L{.075\textwidth}L{.18\textwidth}L{.20\textwidth}Y@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation} & \textbf{Observer tier} & \textbf{Counterfactual} & \textbf{Attribution status} & \textbf{Prior baseline}\\
 \midrule
 ''' % (first, last, ci))
     for r in chunk:
@@ -170,3 +170,4 @@ for ci, chunk in enumerate(chunks, 1):
 ''')
 BRIDGE_OUT.write_text('\n'.join(parts), encoding='utf-8')
 print(f'generated canonical rows={len(rows)} bridge={len(security)}')
+

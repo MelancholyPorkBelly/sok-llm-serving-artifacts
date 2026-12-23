@@ -2,14 +2,15 @@
 
 | Reviewer item | Latest resolution |
 |---|---|
-| P1-1 benchmark synchronization | Canonical bridge set is generated as r149/r152/r170. r146 is attack/audit and survives a dedicated physical host. Automated assertion added. |
-| P1-2 Zhang preprint | Moved to autoregressive output-token-count timing. Speculative-decoding paragraph lists only Wei and Carlini/Nasr. |
-| P1-3 211-row independent coding | Added the submitted 211-row file, evidence notes, completion hash record, normalized agreement metrics, 211-row disagreement log and a manuscript diagnosis table. 58 flagged rows remain visibly pre-adjudication. |
-| P1-4 Tier 4 A3/A2 boundary | Added explicit privilege-monotone caveat and host-side controls for MoE routing, embedding lookup, page faults, cache, HBM and NVLink. |
-| P1-5 internal consistency | Guardian is mapped by title to r161, raw AUC intervals are separated from AUC_sym, and r64/source-key explanation is retained. |
-| P2-1 acceptance/year | SparSEEty is conservatively labeled as arXiv/preprint with unverified public acceptance at cutoff. Year convention is stated. |
-| P2-2 role asymmetry | Survey/SoK and empirical assumption-audit rules are stated in Section II-A. |
-| P2-3 references | AgentSpec DOI corrected to 10.18653/v1/2026.emnlp-main.585. Stable links and verified DOI strings retained. No unverified metadata invented. |
-| P2-4 visualization | Fig. 2 added and checked in the rendered PDF. |
+| P0 appendix layout | The 86-row bridge and complete 211-row matrix are included in the PDF. Matrix headers and widths were adjusted to avoid overlap. |
+| P1-1 benchmark synchronization | The bridge is generated from the canonical source and contains r146/r149/r152 as the three empirical boundary benchmarks. |
+| P1-2 Zhang preprint | Zhang is kept under autoregressive output-token-count timing and excluded from the speculative-decoding preprint count. |
+| P1-3 coding protocol | The manuscript now accurately states single-author multi-pass coding without independent double coding or an inter-rater reliability statistic. |
+| P1-4 Tier 4 privilege boundary | The text and deployment matrix retain the `A3 superset A2` caveat and list host-side controls. |
+| P1-5 statistics and numbering | Raw Wilson intervals, uniform-shifted prior bounds, raw signed AUC intervals, symmetric AUC, and null-SE tests are labeled separately. The r64 source-key gap is explained. |
+| P2-1 acceptance/year | SparSEEty is labeled conservatively, and the LNCS year convention is stated. |
+| P2-2 website-fingerprinting roles | Survey/SoK and empirical assumption-audit coding rules are stated. |
+| P2-3 references | Verified DOI and stable-link corrections are retained. |
+| P2-4 visualization | The deployment figure remains in the compiled PDF and was visually inspected. |
 
-Current compiled output: `sok_en_v9_latest.pdf`.
+Current compiled output is `sok_en_v9_latest.pdf`.

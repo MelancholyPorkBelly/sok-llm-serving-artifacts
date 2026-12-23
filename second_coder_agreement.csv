@@ -1,9 +1,0 @@
-﻿field,agreement,cohens_kappa,interpretation
-role_in_sok,0.9651,0.9344,nominal
-observer_tier,0.6628,0.5696,nominal
-scope_class,0.8721,0.8087,nominal
-counterfactual_verdict,0.8372,0.7636,nominal
-attribution_status,0.7907,0.6798,nominal
-prior_baseline_status,0.9535,0.9135,nominal
-variation_source:state reuse/cache,0.8953,0.7329,binary label
-variation_source_exact_set,0.5233,,exact multi-label match
