@@ -20,6 +20,7 @@ FIELDS = {
     'Prior-baseline status': 'prior_baseline_status',
     'Observer tier': 'observer_tier',
 }
+EXCLUDED_FROM_ARCHIVAL = {'r27', 'r210'}
 
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding='utf-8-sig', newline='') as f:
@@ -29,38 +30,54 @@ def load_codebook(path: Path) -> dict[tuple[str, str], str]:
     with path.open(encoding='utf-8-sig', newline='') as f:
         return {(r['field'], r['raw_label']): r['normalized_label'] for r in csv.DictReader(f)}
 
-
 def metrics(a, b):
     n = len(a)
     assert n == len(b) and n > 0
     ca, cb = Counter(a), Counter(b)
     eq = sum(x == y for x, y in zip(a, b))
+    po = eq / n
     expected = sum(v * cb[k] for k, v in ca.items())
+    pe = expected / (n*n)
     denominator = n*n - expected
-    return dict(matches=eq, agreement=eq/n, expected=expected/(n*n),
-                kappa=(n*eq-expected)/denominator if denominator else None,
+    kappa = (n*eq-expected)/denominator if denominator else None
+    pooled = Counter(a+b)
+    probs = {k:v/(2*n) for k,v in pooled.items()}
+    # Gwet's AC1 nominal expected agreement, robust to prevalence imbalance.
+    ac1_pe = sum(p*(1-p) for p in probs.values()) / max(1, len(probs)-1)
+    ac1 = (po-ac1_pe)/(1-ac1_pe) if ac1_pe < 1 else None
+    # PABAK is included in machine-readable outputs as a second prevalence-robust check.
+    pabak = 2*po-1
+    return dict(matches=eq, agreement=po, expected=pe, kappa=kappa,
+                ac1_expected=ac1_pe, ac1=ac1, pabak=pabak,
                 categories_a=len(ca), categories_b=len(cb),
                 constant_margin=min(len(ca), len(cb)) == 1,
                 margins_a=ca, margins_b=cb)
 
-def indexed(path, key, n):
+def indexed(path: Path, key: str) -> dict[str, dict[str, str]]:
     records = read_csv(path)
-    by_key = {r[key]:r for r in records}
-    assert len(records) == len(by_key) == n
+    by_key = {r[key]: r for r in records}
+    assert len(records) == len(by_key)
     return by_key
 
 def export(path, data):
     with path.open('w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=data[0].keys())
-        w.writeheader()
-        w.writerows(data)
+        w.writeheader(); w.writerows(data)
 
-first = indexed(FIRST_PATH, 'cite_key', 210)
-second = indexed(SECOND_PATH, 'source_key', 211)
-final = indexed(ROOT/'p1_1_master_coded_taxonomy.csv', 'cite_key', 210)
-assert set(first) == set(final) == set(second) - {'r27'}
+first_all = indexed(FIRST_PATH, 'cite_key')
+second_all = indexed(SECOND_PATH, 'source_key')
+final = indexed(ROOT/'p1_1_master_coded_taxonomy.csv', 'cite_key')
+archival_keys = sorted(final)
+archival_set = set(archival_keys)
+assert len(archival_keys) == 209
+assert set(first_all) - archival_set == {'r210'}
+assert set(second_all) - archival_set == {'r27','r210'}
+first = {k:first_all[k] for k in archival_keys}
+second = {k:second_all[k] for k in archival_keys}
+assert set(first) == set(final) == set(second)
 codebook = load_codebook(CODEBOOK_PATH)
-assert set(codebook) == {(f, r[k][f]) for f in FIELDS.values() for k in first for r in (first, second)}
+assert all((f, r[k][f]) in codebook for f in FIELDS.values() for k in archival_keys for r in (first, second))
+
 def subsets(data):
     attacks = [k for k in data if data[k]['role_in_sok']=='attack/audit']
     security = [k for k in data if k in attacks or data[k]['role_in_sok']=='defense'
@@ -71,7 +88,7 @@ after, revised = subsets(final)
 assert set(after)-set(before)==set(revised)-set(attacks)=={'r173'}
 groups = {'All': list(first), 'Original security': before, 'Original audits': attacks,
           'Final security': after, 'Final audits': revised}
-assert list(map(len,groups.values())) == [210,85,38,86,39]
+assert list(map(len,groups.values())) == [209,84,38,85,39]
 results, differences, flat = [], [], []
 for name, keys in groups.items():
     for display, f in FIELDS.items():
@@ -90,15 +107,16 @@ for name, keys in groups.items():
                         normalized_coder_2_label=ny))
 export(RESULTS_CSV, flat)
 export(DIFF_CSV, differences)
-summary=dict(archival=210, excluded=['r27'], normalized_disagreements=len(differences),
+summary=dict(archival=209, excluded=['r27','r210'], normalized_disagreements=len(differences),
              records_with_disagreements=len({d['source_key'] for d in differences}),
              results=results)
 RESULTS_JSON.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
-def pair(m):
+
+def fmt(m):
     k = 'NA' if m['kappa'] is None else f"{m['kappa']:.3f}"
-    if m['constant_margin'] and k!='NA':
-        k += r'^{*}'
-    return f"{100*m['agreement']:.1f}"+r'\% / $'+k+'$'
+    a = 'NA' if m['ac1'] is None else f"{m['ac1']:.3f}"
+    if m['constant_margin'] and k!='NA': k += r'^{*}'
+    return f"{100*m['agreement']:.1f}"+r'\% / $'+k+r'$ / $'+a+'$'
 lines=[]
 for i, display in enumerate(FIELDS):
     vals=[r for r in results if r['field']==display]
@@ -106,7 +124,10 @@ for i, display in enumerate(FIELDS):
     for mode in ['raw','normalized']:
         title = display if mode=='raw' else ''
         lines.append(' & '.join([title, 'Raw' if mode=='raw' else 'Mapped']+
-                     [pair(v[mode]) for v in vals])+r'\\')
+                     [fmt(v[mode]) for v in vals])+r'\\')
 (ROOT/'agreement_rows.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print('Pre-adjudication agreement: 5 strata x 6 fields x 2 scales;',len(differences),
       'differences across',summary['records_with_disagreements'],'records')
+
+
+

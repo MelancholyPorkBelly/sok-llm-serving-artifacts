@@ -6,6 +6,8 @@ BASE = Path(__file__).resolve().parent
 CANONICAL = BASE / 'p1_1_master_coded_taxonomy.csv'
 BRIDGE_OUT = BASE / 'en_master_taxonomy.tex'
 SUBSET_OUT = BASE / 'p1_1_security_evidence_subset.csv'
+MATRIX_OUT = BASE / 'p1_1_209_coding_matrix.csv'
+ARCHIVAL_N = 209
 
 REQUIRED = ['manuscript_ref', 'cite_key', 'role_in_sok', 'variation_source',
             'observer_tier', 'counterfactual_verdict', 'attribution_status',
@@ -50,7 +52,7 @@ SHORT_TITLES = {
     'r176': 'PlanetServe', 'r178': 'Time Protection', 'r179': 'Cloud CPU Isolation',
     'r180': 'TimeCache', 'r181': 'DAWG', 'r182': 'Chunked-Cache',
     'r183': 'HybCache', 'r184': 'Composable Cachelets',
-    'r185': 'LLC Cache-Coloring Defense', 'r186': 'Duppel',
+    'r185': 'LLC Cache-Coloring Defense', 'r186': 'Düppel',
     'r187': 'DAGguise', 'r188': 'GPUGuard', 'r189': 'Embedding Side-Channel Protection',
     'r190': 'Traffic Morphing', 'r193': 'Efficient WF Defense',
     'r194': 'Walkie-Talkie', 'r195': 'Surakav', 'r196': 'RegulaTor',
@@ -64,9 +66,9 @@ SHORT_TITLES = {
 
 with CANONICAL.open(encoding='utf-8-sig', newline='') as f:
     rows = list(csv.DictReader(f))
-if len(rows) != 210:
-    raise SystemExit(f'canonical row count is {len(rows)}, expected 210')
-if len({r['manuscript_ref'] for r in rows}) != 210:
+if len(rows) != ARCHIVAL_N:
+    raise SystemExit(f'canonical row count is {len(rows)}, expected {ARCHIVAL_N}')
+if len({r['manuscript_ref'] for r in rows}) != ARCHIVAL_N:
     raise SystemExit('manuscript_ref is not unique')
 missing = [f for f in REQUIRED if f not in rows[0]]
 if missing:
@@ -78,8 +80,8 @@ if blank:
 
 boundary = {'r146','r149','r152'}
 security = [r for r in rows if r['role_in_sok'] in ('attack/audit','defense') or r['cite_key'] in boundary]
-assert len(security)==86 and {r['cite_key'] for r in security}==set(SHORT_TITLES)
-for name, data in [('p1_1_210_coding_matrix.csv',rows), (SUBSET_OUT.name,security),
+assert len(security)==85 and {r['cite_key'] for r in security}==set(SHORT_TITLES)-{'r210'}
+for name, data in [(MATRIX_OUT.name,rows), (SUBSET_OUT.name,security),
                    ('p1_1_master_taxonomy_attack_defense.csv',security)]:
     with (BASE/name).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=rows[0].keys())
@@ -106,17 +108,18 @@ titles={'r32':'Depth and Privacy','r39':'Inference-System Fingerprinting',
         'r174':'WF Assumptions Revisited','r189':'Embedding Protection','r198':'Application-Layer WF Defense',
         'r201':'TEE Stream Mitigation','r203':'Quantitative Timing Control'}
 parts=[]
-for i,(a,b) in enumerate([(0,21),(21,43),(43,64),(64,86)],1):
+cuts=[0,21,42,63,len(security)]
+for i,(a,b) in enumerate(zip(cuts,cuts[1:]),1):
     if i==3:
         parts.append(r'\clearpage')
     parts.append(r"""\begin{apptable}
-\caption{Security evidence, rows %d--%d of 86. The index follows the bibliography.}
+\caption{Security evidence, rows %d--%d of %d. The index follows the bibliography.}
 \label{tab:master-taxonomy-%d}
 \fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
 \thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
-\midrule"""%(a+1,b,i))
+\midrule"""%(a+1,b,len(security),i))
     for j,r in enumerate(security[a:b]):
         if j and j%6==0: parts.append(r'\addlinespace[2pt]')
         k=r['cite_key']
@@ -133,4 +136,5 @@ for i,(a,b) in enumerate([(0,21),(21,43),(43,64),(64,86)],1):
         parts.append(r"""\par\smallskip\footnotesize\noindent
 \textbf{Reading the bridge.} Core, adjacent and transfer are primary attack/audit scopes. A and D flag documented audit and defense contributions. C, E, H, N and P denote cache, execution, hardware, network and private inference. State requires shared state or batching. Host and GPU denote required co-residency. Persists means the path can survive tenant removal. Recovery and Class indicate content or class inference without established user attribution. Link requires supplied linkage. Unclear means attribution is unestablished. None means no matched prior. Uniform denotes the $1/116$ reference. A dash marks an unassessed or inapplicable field.\par\normalsize""")
 BRIDGE_OUT.write_text('\n'.join(parts)+'\n',encoding='utf-8')
-print('Generated 210 records, 86 security rows, 4 bridge tables')
+print(f'Generated {len(rows)} records, {len(security)} security rows, 4 bridge tables')
+

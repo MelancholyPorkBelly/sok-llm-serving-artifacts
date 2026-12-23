@@ -111,7 +111,7 @@
 110,r112,,https://www.usenix.org/conference/nsdi26/presentation/xiang-servegen,1845--1859,Volume or publisher pagination,16,Existing corpus
 111,r113,,https://proceedings.mlsys.org/paper_files/paper/2024/hash/b74a8de47d2b3c928360e0a011f48351-Abstract-Conference.html,351--366,Volume or publisher pagination,16,Existing corpus
 112,r114,,https://proceedings.mlsys.org/paper_files/paper/2026/hash/03dbc11a22e79cd38bea53cf518c2371-Abstract-Conference.html,437–450,Volume or publisher pagination,14,Existing corpus
-113,r115,,https://papers.nips.cc/paper_files/paper/2018/hash/c4127b9194fe8562c64dc0f5bf2c93bc-Abstract.html,,No verified volume pagination,10,Local PDF length
+113,r115,,https://papers.nips.cc/paper_files/paper/2018/hash/c4127b9194fe8562c64dc0f5bf2c93bc-Abstract.html,10086–10095,Volume or publisher pagination,10,Local PDF length
 114,r116,10.1145/3620666.3651335,https://doi.org/10.1145/3620666.3651335,932–949,Volume or publisher pagination,18,Existing corpus
 115,r117,,https://proceedings.mlr.press/v235/li24bt.html,28935--28948,Volume or publisher pagination,14,Existing corpus
 116,r118,10.18653/v1/2024.emnlp-main.422,https://aclanthology.org/2024.emnlp-main.422/,7421–7432,Volume or publisher pagination,12,ACL Anthology BibTeX
@@ -171,7 +171,7 @@
 170,r172,,https://www.usenix.org/conference/usenixsecurity23/presentation/shen-meng,607–624,Volume or publisher pagination,19,Existing corpus
 171,r173,10.1145/2660267.2660368,https://doi.org/10.1145/2660267.2660368,263–274,Volume or publisher pagination,12,Existing corpus
 172,r174,10.1145/3321705.3329802,https://doi.org/10.1145/3321705.3329802,328–339,Volume or publisher pagination,12,Existing corpus
-173,r175,,https://www.ndss-symposium.org/ndss-paper/time-and-time-again-leveraging-tcp-timestamps-to-improve-remote-timing-attacks/,,No verified volume pagination,16,Local PDF length
+173,r175,10.14722/ndss.2026.230893,https://www.ndss-symposium.org/ndss-paper/time-and-time-again-leveraging-tcp-timestamps-to-improve-remote-timing-attacks/,,Stable proceedings DOI,16,Local PDF length
 174,r176,,https://www.usenix.org/conference/nsdi26/presentation/fang,2111–2129,Volume or publisher pagination,20,Existing corpus
 175,r177,10.1145/3746059.3747721,https://doi.org/10.1145/3746059.3747721,1–13,Volume or publisher pagination,13,Existing corpus
 176,r178,10.1145/3302424.3303976,https://doi.org/10.1145/3302424.3303976,1–17,Volume or publisher pagination,17,Existing corpus
@@ -200,12 +200,11 @@
 199,r201,10.1145/3210284.3210286,https://doi.org/10.1145/3210284.3210286,16–27,Volume or publisher pagination,12,Existing corpus
 200,r202,10.1145/2046707.2046772,https://doi.org/10.1145/2046707.2046772,563–574,Volume or publisher pagination,12,Existing corpus
 201,r203,10.1007/978-3-030-25540-4_8,https://doi.org/10.1007/978-3-030-25540-4_8,140–160,Volume or publisher pagination,21,Existing corpus
-202,r204,,https://www.ndss-symposium.org/ndss-paper/cease-at-the-ultimate-goodness-towards-efficient-website-fingerprinting-defense-via-iterative-mutual-information-minimization/,,No verified volume pagination,20,Local PDF length
+202,r204,10.14722/ndss.2026.240786,https://www.ndss-symposium.org/ndss-paper/cease-at-the-ultimate-goodness-towards-efficient-website-fingerprinting-defense-via-iterative-mutual-information-minimization/,,Stable proceedings DOI,20,Local PDF length
 203,r205,,https://www.usenix.org/conference/usenixsecurity26/presentation/lv,1927–1946,Volume or publisher pagination,21,Existing corpus
 204,r206,10.14722/ndss.2025.230057,https://doi.org/10.14722/ndss.2025.230057,,No verified volume pagination,18,Local PDF length
 205,r207,10.52202/079017-0680,https://doi.org/10.52202/079017-0680,21572–21600,Volume or publisher pagination,29,Existing corpus
 206,r208,,https://www.usenix.org/conference/usenixsecurity25/presentation/xu-tianshi,2653–2672,Volume or publisher pagination,21,Existing corpus
 207,r209,10.52202/085713-3251,https://doi.org/10.52202/085713-3251,107857–107887,Volume or publisher pagination,31,Existing corpus
-208,r210,,https://arxiv.org/abs/2602.11470,,"Accepted, proceedings pending",16,Local PDF length
 209,r211,,https://www.usenix.org/conference/usenixsecurity23/presentation/yuan-yuanyuan-cacheql,2009–2026,Volume or publisher pagination,19,Existing corpus
 210,r212,10.1515/popets-2017-0046,https://doi.org/10.1515/popets-2017-0046,215–231,Volume or publisher pagination,17,Crossref DOI metadata

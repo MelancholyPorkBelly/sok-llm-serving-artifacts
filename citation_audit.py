@@ -14,6 +14,7 @@ HORIZON_IDENTIFIERS = [
     'arXiv:2608.02995',
     'arXiv:2508.08438',
     'arXiv:2608.20732',
+    'arXiv:2602.11470',
 ]
 
 
@@ -63,9 +64,10 @@ print('counts:',len(all_keys),len(substantive_keys),len(display_only))
 assert len(all_keys) == 210, len(all_keys)
 assert len(substantive_keys) == 127, len(substantive_keys)
 assert len(display_only) == 83, len(display_only)
-print(f'all cited archival keys = {len(all_keys)}')
+print(f'all cited bibliography keys = {len(all_keys)}')
 print(f'horizon signals tracked separately = {len(HORIZON_IDENTIFIERS)}')
 print(f'substantive-prose archival keys = {len(substantive_keys)}')
 print(f'display-only archival keys = {len(display_only)}')
 print('r27 numbered archival citation = absent')
 print('counting rule = citations inside tables/figures/notes are display-only; all others are substantive prose')
+

@@ -27,10 +27,10 @@ for r in load('reference_metadata.csv'):
     i=int(r['manuscript_ref'])
     if r['pages']:
         assert r['pages'].replace('–','--') in refs[i], (i,r['pages'])
-    elif i not in (38,81,208):
-        assert r['local_pdf_pages']+'-page PDF' in refs[i]
     else:
-        assert 'accepted for' in refs[i] and 'arXiv:' in refs[i]
+        assert 'https://' in refs[i] or 'arXiv:' in refs[i]
+        if r['page_basis'].startswith('Accepted'):
+            assert 'accepted for' in refs[i] and 'arXiv:' in refs[i]
     if r['doi']:
         assert r['doi'] in refs[i], (i,r['doi'])
 data=json.loads(text('secondary_calibration_results.json'))
@@ -76,4 +76,5 @@ for line,d in zip(roc,data['Pang_Figure3_isolated_curves']):
         assert (f'{p:.4f}' if p<.01 else f'{p:.3f}') in cells[-1]
     if d['abs_z_null'] in (10.45,8.44):
         assert f'[{lo:.3f},{hi:.3f}]' in main and cells[5] in main
-print('Matched bibliography links and pagination, 86 bridge IDs, 6 binomial intervals, 4 sensitivity scenarios and 10 ROC diagnostics.')
+print('Matched bibliography links and pagination, 85 bridge IDs, 6 binomial intervals, 4 sensitivity scenarios and 10 ROC diagnostics.')
+

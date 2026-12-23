@@ -206,6 +206,5 @@
 117,205,r207,Nimbus: Secure and Efficient Two-Party Inference for Transformers,Cryptographic and private inference,1,defense,Defense / mitigation context,true,
 154,206,r208,Breaking the Layer Barrier: Remodeling Private Transformer Inference with Hybrid CKKS and MPC,Cryptographic and private inference,1,defense,Defense / mitigation context,true,
 093,207,r209,MPCache: MPC-Friendly KV Cache Eviction for Efficient Private LLM Inference,Cryptographic and private inference; State reuse and caching,2,defense,Defense / mitigation context,true,
-094,208,r210,Cachemir: Fully Homomorphic Encrypted Inference of Generative Large Language Model with KV Cache,Cryptographic and private inference; State reuse and caching,2,defense,Defense / mitigation context,true,
 156,209,r211,CacheQL: Quantifying and Localizing Cache Side-Channel Vulnerabilities in Production Software,Hardware and isolation boundaries; Methodology and cross-cutting scope,2,benchmark/evaluation,Benchmark / evaluation context,,
 203,210,r212,"Bayes, not Naïve: Security Bounds on Website Fingerprinting Defenses",Network and streaming delivery; Methodology and cross-cutting scope,2,benchmark/evaluation,Benchmark / evaluation context,,
