@@ -1,3 +1,10 @@
+"""Pre-adjudication agreement between Coder 1 and the independent second coder.
+
+The historical filenames first_coder_ratings.csv and
+p1_1_second_coder_raw_211.csv and the CSV columns coder_1_label/coder_2_label
+are retained for reproducibility. They refer to Coder 1 and the independent
+second coder, respectively.
+"""
 from __future__ import annotations
 import csv
 import json
@@ -6,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FIRST_PATH = ROOT / 'first_coder_ratings.csv'
+# Historical filename for raw ratings from the independent second coder.
 SECOND_PATH = ROOT / 'p1_1_second_coder_raw_211.csv'
 CODEBOOK_PATH = ROOT / 'interrater_codebook.csv'
 RESULTS_CSV = ROOT / 'interrater_agreement_results.csv'
@@ -112,22 +120,42 @@ summary=dict(archival=209, excluded=['r27','r210'], normalized_disagreements=len
              results=results)
 RESULTS_JSON.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
 
+# Both agreement tables and their prose share the same pre-adjudication results.
 def fmt(m):
     k = 'NA' if m['kappa'] is None else f"{m['kappa']:.3f}"
     a = 'NA' if m['ac1'] is None else f"{m['ac1']:.3f}"
     if m['constant_margin'] and k!='NA': k += r'^{*}'
-    return f"{100*m['agreement']:.1f}"+r'\% / $'+k+r'$ / $'+a+'$'
-lines=[]
+    return [f"{100*m['agreement']:.1f}", '$'+k+'$', '$'+a+'$']
+
+lines, counts = [], []
+totals = [0, 0, 0]
 for i, display in enumerate(FIELDS):
-    vals=[r for r in results if r['field']==display]
+    vals = [r for r in results if r['field'] == display]
     if i: lines.append(r'\addlinespace[2pt]')
-    for mode in ['raw','normalized']:
-        title = display if mode=='raw' else ''
-        lines.append(' & '.join([title, 'Raw' if mode=='raw' else 'Mapped']+
-                     [fmt(v[mode]) for v in vals])+r'\\')
-(ROOT/'agreement_rows.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-print('Pre-adjudication agreement: 5 strata x 6 fields x 2 scales;',len(differences),
-      'differences across',summary['records_with_disagreements'],'records')
+    for mode in ('raw', 'normalized'):
+        cells = [display if mode == 'raw' else '', 'Raw' if mode == 'raw' else 'Mapped']
+        for v in vals:
+            cells.extend(fmt(v[mode]))
+        lines.append(' & '.join(cells)+r'\\')
+    v = vals[0]
+    assert v['stratum'] == 'All'
+    raw_diff = v['n'] - v['raw']['matches']
+    remaining = v['n'] - v['normalized']['matches']
+    row = [raw_diff, raw_diff-remaining, remaining]
+    totals = [x+y for x,y in zip(totals, row)]
+    counts.append(' & '.join([display, *map(str,row)])+r'\\')
+    if v['field_key'] == 'counterfactual_verdict':
+        counter = v
 
-
-
+assert totals[2] == len(differences)
+counts.extend([r'\midrule', 'Total & '+' & '.join(map(str,totals))+r'\\'])
+macros = []
+for key, mode in [('raw','raw'), ('mapped','normalized')]:
+    m = counter[mode]
+    macros.append(r'\newcommand{\cf'+key+'rate}{'+f"{100*m['agreement']:.1f}"+r'\%}')
+    macros.append(r'\newcommand{\cf'+key+'matches}{'+str(m['matches'])+'}')
+for name, rows in [('agreement_rows.tex',lines), ('disagreement_rows.tex',counts),
+                   ('agreement_summary.tex',macros)]:
+    (ROOT/name).write_text('\n'.join(rows)+'\n',encoding='utf-8')
+print('Pre-adjudication comparison (raw, removed, remaining):', totals,
+      'across',summary['records_with_disagreements'],'records with mapped differences.')

@@ -1,23 +1,27 @@
 \begin{apptable}
-\centering
-\caption{Horizon Signals tracked separately from the 209-record archival corpus}
+\caption{Horizon signals outside the 209-record archival corpus as of December 15, 2026}
 \label{tab:horizon-signals}
 \tabform
-\begin{tabularx}{\textwidth}{@{}L{.26\textwidth}L{.18\textwidth}L{.18\textwidth}Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{.238\textwidth}L{.195\textwidth}Y@{}}
 \toprule
-\textbf{Signal} & \textbf{Identifier} & \textbf{Focus} & \textbf{Archival status and treatment}\\
+\thdr{Study or system} & \thdr{Public manuscript} & \thdr{Question addressed}\\
 \midrule
-Wei et al. & arXiv:2411.01076 & Speculative-decoding packet channels & Non-archival preprint. Tracked as a mechanism-matched horizon signal.\\
-Carlini and Nasr & arXiv:2410.17175 & Remote timing under speculative decoding and dynamic batching & Non-archival preprint. Excluded from the 209-record denominator.\\
-Yona et al. & arXiv:2410.22884 & Co-batched MoE prompt extraction & Non-archival preprint. Tracked as a sparse-execution horizon signal.\\
-Zhang et al. & arXiv:2412.15431 & Output-token-count timing & Non-archival preprint. Discussed with autoregressive timing rather than speculative decoding.\\
-McDonald and Bar Or; Soleimani et al. & arXiv:2511.03675; IACR ePrint 2025/167 & Encrypted streaming topic inference & Non-archival signals. Tracked as network-delivery horizon evidence.\\
-Jo et al. & arXiv:2608.02995 & SparSEEty sparse-execution host traces & NDSS 2027 acceptance was not publicly verifiable at the manuscript cutoff. Excluded from the archival corpus.\\
-Cachemir & arXiv:2602.11470 & Fully homomorphic encrypted LLM inference & Author-deposited acceptance evidence without a publicly verifiable proceedings record. Tracked as a horizon defense signal and excluded from the archival corpus.\\
-Selective KV-Cache Sharing & arXiv:2508.08438 & Selective cache isolation defense & Non-archival defense preprint. Tracked as a representative defense signal.\\
-API Reseller Cache Dependencies & arXiv:2608.20732 & Prefix-cache dependencies in API reselling & Non-archival audit preprint. Tracked as a representative deployment signal.\\
+SafeKV (Selective KV-Cache Sharing) & \href{https://arxiv.org/abs/2508.08438}{arXiv:2508.08438} & Which cache entries can be shared selectively across requests?\\
+CachePrune & \href{https://arxiv.org/abs/2605.23640}{arXiv:2605.23640} & How can fine-grained KV sharing account for privacy?\\
+Isonomy & \href{https://arxiv.org/abs/2611.27596}{arXiv:2611.27596} & Can request isolation preserve throughput across prefill instances?\\
+Where the Savings Go & \href{https://arxiv.org/abs/2611.20291}{arXiv:2611.20291} & What limits the ability to hide cross-tenant cache hits?\\
+API reseller cache study & \href{https://arxiv.org/abs/2608.20732}{arXiv:2608.20732} & Which cache dependencies cross API reseller boundaries?\\
+\midrule
+Wei et al. & \href{https://arxiv.org/abs/2411.01076}{arXiv:2411.01076} & How does speculative decoding affect packet patterns?\\
+Carlini and Nasr & \href{https://arxiv.org/abs/2410.17175}{arXiv:2410.17175} & How do speculative decoding and dynamic batching affect timing?\\
+Yona et al. & \href{https://arxiv.org/abs/2410.22884}{arXiv:2410.22884} & How does co-batching affect mixture-of-experts inference?\\
+Zhang et al. & \href{https://arxiv.org/abs/2412.15431}{arXiv:2412.15431} & How does autoregressive timing depend on output length?\\
+SparSEEty & \href{https://arxiv.org/abs/2608.02995}{arXiv:2608.02995} & What can a privileged host observe during sparse execution?\\
+\midrule
+McDonald and Bar Or & \href{https://arxiv.org/abs/2511.03675}{arXiv:2511.03675} & What topic information persists in encrypted streams?\\
+Soleimani et al. & \href{https://eprint.iacr.org/2025/167}{IACR ePrint 2025/167} & What information does interactive LLM traffic reveal?\\
+Cachemir & \href{https://arxiv.org/abs/2602.11470}{arXiv:2602.11470} & What are the compute and storage costs of homomorphic decoding?\\
 \bottomrule
 \end{tabularx}
-\tnote{The ten horizon signals are a representative selection rather than an exhaustive survey. The paired McDonald--Bar Or and Soleimani entries occupy one signal row because they address the same encrypted-streaming surface. None enters the 209-record archival denominator or the inter-rater calculation.}
+\tnote{We selected 13 public manuscripts that address a serving mechanism, deployment boundary or defense in scope but lacked verified archival status at the cutoff. This selection is illustrative. Each row denotes one study. None contributes to the corpus, the 11 core paths or the agreement estimates.}
 \end{apptable}
-

@@ -1,3 +1,8 @@
+"""Data and citation consistency checks for the paper.
+
+The historical variable ``second`` and the filename
+``p1_1_second_coder_raw_211.csv`` refer to the independent second coder.
+"""
 from __future__ import annotations
 from collections import Counter
 from pathlib import Path
@@ -13,6 +18,7 @@ master = read_csv('p1_1_master_coded_taxonomy.csv')
 matrix = read_csv('p1_1_209_coding_matrix.csv')
 subset = read_csv('p1_1_security_evidence_subset.csv')
 summary = read_csv('p1_2_calculation_summary.csv')
+# Historical filename: raw ratings from the independent second coder.
 second = read_csv('p1_1_second_coder_raw_211.csv')
 agreement = read_csv('interrater_agreement_results.csv')
 required = {'manuscript_ref','cite_key','variation_source','observer_tier',
@@ -25,8 +31,8 @@ assert set(subset[0]) == set(master[0])
 assert len({r['manuscript_ref'] for r in master}) == 209
 assert len({r['cite_key'] for r in master}) == 209
 assert all(all(str(r.get(k,'')).strip() for k in required) for r in master)
-assert [int(r['manuscript_ref']) for r in master] == list(range(1,208)) + [209,210]
-assert [int(r['manuscript_ref']) for r in matrix] == list(range(1,208)) + [209,210]
+assert [int(r['manuscript_ref']) for r in master] == list(range(1,210))
+assert [int(r['manuscript_ref']) for r in matrix] == list(range(1,210))
 assert len(set(r['manuscript_ref'] for r in subset)) == 85
 by_key = {r['cite_key']:r for r in master}
 assert 'r210' not in by_key and 'r27' not in by_key and 'r64' not in by_key
@@ -63,6 +69,9 @@ assert len(ledger)==len(corpus)==len(meta)==len(tags)==209
 for a,t,c,m,entry in zip(master,tags,corpus,meta,ledger):
     assert all(a[f]==t[f] for f in ('evidence_role','includes_defense','includes_attack_audit','scope_class','cite_key','manuscript_ref'))
     assert a['title']==c['title']==t['title']==entry['title']
+    assert entry['permanent_url'] in {c['record_url'],a['permanent_url']}, a['cite_key']
+    assert entry['v6_original_ref']==a['cite_key'][1:]
+    assert a['cite_key']=='r'+c['v6_original_ref']
     assert a['cite_key']==m['cite_key']==c['cite_key']
     assert a['manuscript_ref']==c['ref_no']==m['manuscript_ref']==entry['manuscript_ref']
     assert t['matrix_id']==a['library_id']==c['library_no']==entry['library_id']
@@ -91,7 +100,10 @@ for keep,n,nb,na,nd,adj in [(True,209,85,39,43,11),(False,207,83,38,42,10)]:
     assert tier3-tier4=={'r5','r12'} and tier5=={'r4','r10','r42'}
     assert list(map(len,[core,tier2,tier3,tier4,tier5]))==[11,7,6,4,3]
 for r in read_csv('observations.csv')+read_csv('defense_evidence.csv'):
-    assert (r['cite_key'] in {'r27','r210'} or by_key[r['cite_key']]['manuscript_ref']==r['ref_no'])
+    if r['cite_key'] in {'r27','r210'}:
+        assert r['population']=='horizon' and not r['ref_no']
+    else:
+        assert r['population']=='archival' and by_key[r['cite_key']]['manuscript_ref']==r['ref_no']
 assert second == read_csv('p1_1_second_coder_raw.csv')
 first_all={r['cite_key']:r for r in read_csv('first_coder_ratings.csv')}
 first={k:v for k,v in first_all.items() if k in by_key}
@@ -109,7 +121,7 @@ changes={(r['source_key'],r['field']):(r['original'],r['revised']) for r in read
 assert changes=={(k,f):(r[f],by_key[k][f]) for k,r in first.items() for f in r if r[f]!=by_key[k][f]}
 assert {k for k,f in changes}=={'r173'} and len(changes)==6
 print('Corpus 209, security 85, audits 39, defenses 43, core 11, adjacent 11, transferred 17')
-print('Ratings 209 x 211, 209 paired. 63 adjudicated fields on 39 records. Subsequent review: r173 only.')
+print('Ratings 210 x 211, 209 paired. 63 adjudicated fields on 39 records. Subsequent review: r173 only.')
 
 
 

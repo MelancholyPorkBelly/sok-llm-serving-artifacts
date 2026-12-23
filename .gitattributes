@@ -1,0 +1,2 @@
+# CSV files may use CRLF per RFC 4180. Keep checks for trailing spaces and tabs.
+*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -73,14 +73,14 @@
 72,030,SCALM: Towards Semantic Caching for Automated Chat Services with Large Language Models,IWQoS 2024,已出版,https://doi.org/10.1109/IWQoS61813.2024.10682957,Published archival record,,74
 73,032,Semantic Caching for Low-Cost LLM Serving: From Offline Learning to Online Adaptation,INFOCOM 2026,已出版,https://doi.org/10.1109/INFOCOM59046.2026.11571467,Published archival record,,75
 74,206,Continuous Semantic Caching for Low-Cost LLM Serving,MobiHoc 2026,主会录用,https://doi.org/10.1145/3842721.3849656,Published archival record,Keep acceptance evidence outside formal bibliography,76
-75,033,IC-Cache: Efficient Large Language Model Serving via In-context Caching,SOSP 2025,已出版,https://doi.org/10.1145/3842721.3849656,Published archival record,DOI is the persistent publication identifier; acceptance-list URL removed from the formal record.,77
+75,033,IC-Cache: Efficient Large Language Model Serving via In-context Caching,SOSP 2025,已出版,https://doi.org/10.1145/3731569.3764829,Published archival record,DOI is the persistent publication identifier; acceptance-list URL removed from the formal record.,77
 76,034,Semantic Caching of Contextual Summaries for Efficient Question-Answering with Language Models,ICCCN 2026,已出版,https://doi.org/10.1109/ICCCN69946.2026.11662998,Published archival record,,78
 77,143,Attacks on Approximate Caches in Text-to-Image Diffusion Models,USENIX Security 2026,已出版,https://www.usenix.org/conference/usenixsecurity26/presentation/sun-desen,Published archival record,,79
 78,029,MeanCache: User-Centric Semantic Caching for LLM Web Services,IPDPS 2025,已出版,https://doi.org/10.1109/ipdps64566.2025.00117,Published archival record,,80
 79,031,vCache: Verified Semantic Prompt Caching,ICLR 2026,已出版,https://proceedings.iclr.cc/paper_files/paper/2026/hash/9559cd2116de7a8f5672eac3fcd232cc-Abstract-Conference.html,Published archival record,,81
 80,086,"Cache Me, Catch You: Cache Related Security Threats in LLM Serving Frameworks",NDSS 2026,已出版,https://www.ndss-symposium.org/ndss-paper/cache-me-catch-you-cache-related-security-threats-in-llm-serving-frameworks/,Published archival record,,82
 81,035,LaCache: Robust Semantic Caching for LLM Serving,NeurIPS 2026,已录用,https://neurips.cc/virtual/2026/poster/152812,verified arXiv and official page,arXiv:2608.01718 and official NeurIPS 2026 program listing.,83
-82,038,FastServe: Iteration-Level Preemptive Scheduling for Large Language Model Inference,NSDI 2026,已出版,https://arxiv.org/abs/2608.01718,Published archival record,USENIX NSDI 2026 archival proceedings (pp. 57-74).,84
+82,038,FastServe: Iteration-Level Preemptive Scheduling for Large Language Model Inference,NSDI 2026,已出版,https://www.usenix.org/conference/nsdi26/presentation/wu-bingyang,Published archival record,USENIX NSDI 2026 archival proceedings (pp. 57-74).,84
 83,211,TokenFlow: Responsive LLM Text Streaming Serving under Request Burst via Preemptive Scheduling,EuroSys 2026,已出版,https://doi.org/10.1145/3767295.3769328,Published archival record,,85
 84,043,BATON: Enhancing Batch-wise Inference Efficiency for Large Language Models via Dynamic Re-batching,WWW 2025,已出版,https://doi.org/10.1145/3696410.3714950,Published archival record,,86
 85,055,LoongServe: Efficiently Serving Long-Context Large Language Models with Elastic Sequence Parallelism,SOSP 2024,已出版,https://doi.org/10.1145/3694715.3695948,Published archival record,,87
@@ -129,7 +129,7 @@
 128,197,Ouroboros: Generating Longer Drafts Phrase by Phrase for Faster Speculative Decoding,EMNLP 2024,已出版,https://aclanthology.org/2024.emnlp-main.742/,Published archival record,,130
 129,063,Speculative Decoding with Big Little Decoder,NeurIPS 2023,已出版,https://doi.org/10.52202/075280-1705,Published archival record,,131
 130,070,SpecDec++: Boosting Speculative Decoding via Adaptive Candidate Lengths,COLM 2025,已出版,https://openreview.net/forum?id=Y131N9fUbU,Published archival record,,132
-131,071,PEARL: Parallel Speculative Decoding with Adaptive Draft Length,ICLR 2025,已出版,https://openreview.net/forum?id=QOXrVMiHGK,Published archival record,,133
+131,071,PEARL: Parallel Speculative Decoding with Adaptive Draft Length,ICLR 2025,已出版,https://proceedings.iclr.cc/paper_files/paper/2025/hash/03b1043052700b1a471996b0baf309d4-Abstract-Conference.html,Published archival record,,133
 132,072,Block Verification Accelerates Speculative Decoding,ICLR 2025,已出版,https://proceedings.iclr.cc/paper_files/paper/2025/hash/3e710b42b1a9ed898f607ec0f4fcc971-Abstract-Conference.html,Published archival record,,134
 133,199,SpecHub: Provable Acceleration to Multi-Draft Speculative Decoding,EMNLP 2024,已出版,https://aclanthology.org/2024.emnlp-main.1148/,Published archival record,,135
 134,069,TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding,COLM 2024,已出版,https://openreview.net/forum?id=HVK6nl3i97,Published archival record,,136
@@ -206,5 +206,5 @@
 205,117,Nimbus: Secure and Efficient Two-Party Inference for Transformers,NeurIPS 2024,已出版,https://doi.org/10.52202/079017-0680,Published archival record,,207
 206,154,Breaking the Layer Barrier: Remodeling Private Transformer Inference with Hybrid CKKS and MPC,USENIX Security 2025,已出版,https://www.usenix.org/conference/usenixsecurity25/presentation/xu-tianshi,Published archival record,,208
 207,093,MPCache: MPC-Friendly KV Cache Eviction for Efficient Private LLM Inference,NeurIPS 2025,已出版,https://proceedings.neurips.cc/paper_files/paper/2025/hash/8c2df4c35cdbee764ebb9e9d0acd5197-Abstract-Conference.html,Published archival record,,209
-209,156,CacheQL: Quantifying and Localizing Cache Side-Channel Vulnerabilities in Production Software,USENIX Security 2023,已出版,https://arxiv.org/abs/2602.11470,Published archival record,USENIX Security 2023 archival proceedings (pp. 2009-2026).,211
-210,203,"Bayes, not Naïve: Security Bounds on Website Fingerprinting Defenses",PETS 2017,会议录用，正式发表在 PoPETs,https://doi.org/10.1515/popets-2017-0046,Published archival record,Keep acceptance evidence outside formal bibliography,212
+208,156,CacheQL: Quantifying and Localizing Cache Side-Channel Vulnerabilities in Production Software,USENIX Security 2023,已出版,https://www.usenix.org/conference/usenixsecurity23/presentation/yuan-yuanyuan-cacheql,Published archival record,USENIX Security 2023 archival proceedings (pp. 2009-2026).,211
+209,203,"Bayes, not Naïve: Security Bounds on Website Fingerprinting Defenses",PETS 2017,会议录用，正式发表在 PoPETs,https://doi.org/10.1515/popets-2017-0046,Published archival record,Keep acceptance evidence outside formal bibliography,212

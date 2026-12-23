@@ -10,7 +10,7 @@ A defense's privacy claim holds only against the exact observation path it close
 
 CacheSolidarity~\cite{r15} examines the same trade-off from the opposite baseline. Compared against strict per-user isolation rather than open sharing, selective isolation boosted cache reuse by up to 70\% and reduced inference latency by up to roughly 30\%. Its formal guarantee (Theorem~4.1 of~\cite{r15}) requires structurally equivalent observable cache states and explicitly excludes hits on first insertions and unflagged prefixes, so deployments demanding secrecy for first-access events must enforce stricter rules. Subtracting the overhead of user partitioning~\cite{r14} from the latency gain of selective isolation~\cite{r15} would mix incompatible reference policies and workloads. Stored KV representations face a separate threat boundary. Fused KV-Cloak~\cite{r30} incurs 15.41~ms/GB (roughly 0.45\% of measured prefill latency at block size 16 on Llama-3.1-8B) to block direct tensor inversion. On the integrity side, hit-review filtering in~\cite{r82} (reducing poisoned semantic hits from 66\% to 27\%) and lookahead validation in LaCache~\cite{r83} counter cache poisoning while leaving historical hit timing untouched.
 
-\study{Scheduling and execution.}Dedicated per-tenant decoding batches eliminate direct iteration-level coupling, yet separate batches can still contend inside a shared ingress queue whose wait time reflects aggregate load. Per-request MoE routing and activation sparsity likewise keep exposing tokens to co-resident or host observers~\cite{r5}; the horizon signal SparSEEty (horizon) extends this boundary to privileged hosts. Fair-share schedulers~\cite{r90}, SLO queue managers~\cite{r91}, and live migration engines~\cite{r92} quantify throughput and latency carefully, and speculative benchmarks such as SPEED-Bench~\cite{r145} do the same for adaptive drafting. No archival study yet isolates queue-level from batch-level leakage under a common arrival trace, a protocol gap we formulate in Section~IX-B.
+\study{Scheduling and execution.}Dedicated per-tenant decoding batches eliminate direct iteration-level coupling, yet separate batches can still contend inside a shared ingress queue whose wait time reflects aggregate load. Per-request MoE routing and activation sparsity likewise keep exposing tokens to co-resident or host observers~\cite{r5}; SparSEEty (horizon) extends this boundary to privileged hosts. Fair-share schedulers~\cite{r90}, SLO queue managers~\cite{r91}, and live migration engines~\cite{r92} quantify throughput and latency carefully, and speculative benchmarks such as SPEED-Bench~\cite{r145} do the same for adaptive drafting. No archival study yet isolates queue-level from batch-level leakage under a common arrival trace, a protocol gap we formulate in Section~IX-B.
 
 \study{Shared hardware.}Microarchitectural defenses range from temporal scrubbing (Time Protection~\cite{r178}, TimeCache~\cite{r180}) and spatial or enclave cache partitioning (DAWG~\cite{r181}, HybCache~\cite{r183}) to device-level GPU controls such as GPUGuard~\cite{r188} (mapped in Table~\ref{tab:transfer-defense-map}). Two pitfalls recur when projecting these controls onto LLM serving. First, local microbenchmark multipliers can distort end-to-end serving cost. TDXRay~\cite{r11} found that shielding tokenizer lookups with oblivious RAM (ORAM) slowed individual lookups by $52.52\times$ to $369.15\times$, yet each lookup still finished in microseconds, a tiny fraction of full decoding latency. Second, mitigations must match the physical signal carrier. Deep hash embeddings and hybrid scanning by Umar et al.~\cite{r189} target CPU embedding-lookup leakage directly, whereas closing NVIDIA MIG memory-barrier channels~\cite{r13} requires synchronization isolation across GPU partitions.
 
@@ -47,7 +47,7 @@ Cryptographic & Malicious \& hybrid 2PC/CKKS Transformer inference & SMASH~\cite
 
 Secure multiparty computation (MPC) and fully homomorphic encryption (FHE) prevent serving infrastructure from reading plaintext prompts or activations cryptographically, yet practical security still depends on adversary models and residual metadata. In a systematization of 61 private Transformer inference frameworks, Chen et al.~\cite{r22} found that 59 assumed semi-honest adversaries and only two addressed malicious deviations. Maliciously secure protocols like SMASH~\cite{r205} pay explicit verification costs, whereas hybrid two-party and CKKS/MPC systems redistribute work across local compute and round-trip messages~\cite{r206,r207,r208}. Because protocol transcripts still expose sequence lengths, token counts, communication rounds, message sizes, and termination times unless padded explicitly, cryptographic inference does not eliminate the need for traffic or timing defenses.
 
-MPCache~\cite{r209} compares two encrypted protocols for three-party LLaMA-2 decoding (Sec.~5.3, Fig.~10, p.~9). For 512, 1{,}024 and 2{,}048 tokens and final KV budgets of 5\% and 10\%, the full-cache baseline used $1.26$--$2.01\times$ the per-token latency and $3.39$--$8.37\times$ the communication of MPCache. The $1.26\times$ endpoint corresponds to 2{,}048 tokens at 10\%. The 5\% series alone spans $1.80$--$2.01\times$. Under FHE on an NVIDIA A100, the horizon defense signal Cachemir~\cite{r210} estimated 1.61 minutes per Llama-3-8B token from module timings, with 694~GB in its Fig.~10 capturing encoded weight plaintexts for homomorphic evaluation. Its Table~7 reports matching 8.83 word perplexity on WikiText-2 for plaintext and approximated Llama-3-8B alongside 71.32\% and 71.57\% MRPC accuracy. Benchmark quality parity should therefore be read alongside per-token latency, memory footprint, and unpadded length metadata.
+MPCache~\cite{r209} compares two encrypted protocols for three-party LLaMA-2 decoding (Sec.~5.3, Fig.~10, p.~9). For 512, 1{,}024 and 2{,}048 tokens and final KV budgets of 5\% and 10\%, the full-cache baseline used $1.26$--$2.01\times$ the per-token latency and $3.39$--$8.37\times$ the communication of MPCache. The $1.26\times$ endpoint corresponds to 2{,}048 tokens at 10\%. The 5\% series alone spans $1.80$--$2.01\times$. Table~\ref{tab:horizon-signals} lists Cachemir (arXiv:2602.11470) separately as a non-archival FHE study. Its estimates are excluded from the cost comparisons in Table~\ref{tab:defense}.
 
 \subsection{Secondary Quantitative Calibration and Comparability}
 
@@ -89,7 +89,7 @@ Let $q$ be a hypothetical lower bound on the accuracy of the best prior-only pre
 
 \insight{6}{Reference policies determine the sign of serving overhead}{Per-user cache partitioning raises TTFT relative to open sharing~\cite{r14}, whereas selective isolation cuts latency relative to strict per-user isolation~\cite{r15}. Comparing defenses fairly requires holding the protected secret, exceptions, workload, and baseline policy constant.}
 
-\insight{7}{Cryptographic overhead must be calibrated to autoregressive work units}{An encoder forward pass and a single autoregressive decoding token carry fundamentally different compute and communication budgets~\cite{r22,r210}, and neither hides sequence length or round-count metadata automatically.}
+\insight{7}{Cryptographic overhead must be calibrated to autoregressive work units}{An encoder forward pass and a single autoregressive decoding token carry fundamentally different compute and communication budgets~\cite{r22,r209}, and neither hides sequence length or round-count metadata automatically.}
 
 \section{Discussion and Limitations}
 
@@ -101,7 +101,7 @@ Table~\ref{tab:deployment-matrix} asks which of 11 core paths retain their origi
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.96\textwidth]{fig2_deployment_architecture.pdf}
+\includegraphics[width=\textwidth]{fig2_deployment_architecture.pdf}
 \caption{Five deployment tiers and the prefill--decode transfer boundary. Tier~4 maps 4/11 paths under the original observer requirements. The 6/11 upper bound assumes additional host visibility. Tier~5 retains 3/11.}
 \label{fig:deployment-architecture}
 \end{figure*}
@@ -122,7 +122,7 @@ Table~\ref{tab:deployment-matrix} asks which of 11 core paths retain their origi
 5. Trusted dedicated physical host & A4 & 3/11 for streaming~\cite{r4,r10} and agent traffic~\cite{r42} & Network links remain observable & Shape traffic~\cite{r16,r17}, proxy requests or use decoys. & [TTFT overlay] $1.07\times$~\cite{r176}; [Decoy queries] five extra queries per prompt~\cite{r42}; [WF-proxy BWO] $+30$--$80\%$~\cite{r204}.\\
 \bottomrule
 \end{tabularx}
-\tnote{The denominator excludes 11 adjacent threats and 17 transferred primitives. Each row maps prerequisites to an architecture. No study tested the full five-tier sequence. Tier~4 counts only the three A4 paths and the original A3 observation unless additional host mechanisms are assumed.}
+\tnote{The 11 core paths reflect archival evidence through December 15, 2026. We exclude 11 adjacent threats, 17 transferred primitives and all horizon signals. New evidence on sparse execution or speculative decoding could change these counts. No study tested the full five-tier sequence. Tier~4 counts only the three A4 paths and the original A3 observation unless additional host mechanisms are assumed.}
 \end{table*}
 
 \study{Prefill--decode separation.}DistServe~\cite{r25}, Mooncake~\cite{r26} and Splitwise~\cite{r106} motivate a separate transfer boundary. A proposed measurement unit is a request's KV bytes $B$, transfer time $T$ and queue delay $Q$. For effective link capacity $C$, serialization takes at least $B/C$ on one link. With serial service, elapsed time includes $Q$ and protocol overhead. Overlap and striping require separate accounting. Compare isolated and shared transfers at fixed sequence length, model, placement and load. Record which counters an A2 device peer or A3 host can access on PCIe or NVLink and which packet sizes and times an A4 observer can see on a routed RDMA path. Encryption protects content. Queue isolation and padding address different metadata. This framework and the gateway examples in Section~VII-B add no measured paths to the 11.
@@ -148,7 +148,7 @@ Single-layer attack accuracies cannot determine the conditional second term beca
 
 \subsection{Scope and Limitations}
 
-Several methodological bounds frame our synthesis. Because this is a targeted systematization rather than an exhaustive systematic review, complete database hit-and-exclusion logs from the earliest exploratory pass were not retained, so formal recall cannot be estimated. Two coders independently applied a shared codebook to the 209 archival records. Agreement depends on label normalization and prevalence. The original strata condition on one coder, and the final strata reflect subsequent source review. Neither estimates reliability on an independent sample. Enforcing an archival publication or formal acceptance bar delays coverage of fast-moving attacks and defenses, which we mitigate by fencing ten 2024--2026 signals as clearly separated horizon signals outside the 209-record baseline. Commercial API routing and caching policies evolve rapidly, so endpoint audits capture only their specific measurement window. Finally, all primary measurements are transcribed from cited studies without rerunning experiments, and our secondary calibrations operate strictly on published counts and ROC values. The three proposed open evaluation protocols remain unvalidated in an in-situ serving experiment and should be read as future work.
+Several methodological bounds frame our synthesis. Because this is a targeted systematization rather than an exhaustive systematic review, complete database hit-and-exclusion logs from the earliest exploratory pass were not retained, so formal recall cannot be estimated. Coder 1 and the independent second coder independently applied a shared codebook to the 209 archival records. Agreement depends on label normalization and prevalence. The original strata condition on Coder 1, and the final strata reflect subsequent source review. Neither estimates reliability on an independent sample. Enforcing an archival publication or formal acceptance bar delays coverage of fast-moving attacks and defenses, so we separately track 13 horizon signals from 2024--2026 (Table~\ref{tab:horizon-signals}). Commercial API routing and caching policies evolve rapidly, so endpoint audits capture only their specific measurement window. Finally, all primary measurements are transcribed from cited studies without rerunning experiments, and our secondary calibrations operate strictly on published counts and ROC values. The three proposed open evaluation protocols remain unvalidated in an in-situ serving experiment and should be read as future work.
 
 \section{Conclusion}
 
@@ -162,7 +162,7 @@ Supplementary materials are available at \url{https://anonymous.4open.science/r/
 
 \onecolumn
 \section*{Appendix A: Master Coded Taxonomy}
-The 209-record matrix is supplied in full as a versioned CSV. Tables~\ref{tab:master-taxonomy-1}--\ref{tab:master-taxonomy-4} print the 85 security records drawn from it. The continuous index is \texttt{manuscript\_ref}. The source key \texttt{cite\_key} is stable across versions. SparSEEty (r27) and Cachemir (r210) are tracked only in the horizon set and raw rating provenance. No source record has key r64. Thus indices 27 and 63 refer to r28 and r65, respectively. Comparisons join on source key.
+The full matrix contains 209 archival records. Tables~\ref{tab:master-taxonomy-1}--\ref{tab:master-taxonomy-4} list its 85 security records. The bibliography index is \texttt{manuscript\_ref}. The source key \texttt{cite\_key} links versions. Horizon studies r27 and r210 are unnumbered. The source has no r64. Indices 27, 63, 208 and 209 map to r28, r65, r211 and r212, respectively.
 
 \input{horizon_signals}
 \begin{apptable}
@@ -191,58 +191,50 @@ Prior-baseline status & Availability of a predictor using the same background kn
 \texttt{p1\_1\_master\_coded\_taxonomy.csv} & 209 distinct archival keys. Primary roles sum to $39+43+110+11+6$.\\
 \texttt{p1\_1\_security\_evidence\_subset.csv} & 85 matching rows, all fields identical to their source. Core, adjacent and transferred counts are 11, 11 and 17.\\
 \texttt{first\_coder\_ratings.csv}, \texttt{p1\_1\_second\_coder\_raw\_211.csv} & 210 and 211 provenance rows with 209 common archival keys. Six fields per pair. The codebook covers all 52 distinct field--label pairs.\\
-\texttt{corpus.csv}, \texttt{references.tex} & 209 archival records and 210 bibliography entries, with 127 keys in prose and 83 in displays or notes only. Ten separate horizon signals.\\
+\texttt{corpus.csv}, \texttt{references.tex} & 209 archival records and 209 numbered references. Of these, 126 appear in prose and 83 only in displays or notes. All 13 horizon signals are separate.\\
 \texttt{secondary\_calibration\_results.json} & Six exact binomial intervals, four conditional scenarios and ten ROC diagnostics, including five nominal departures.\\
 \end{tabularx}
 \smallskip\par
-Run \texttt{python verify.py} in the supplementary directory with Python 3.10 or later. The command rebuilds and checks the records and calculations for Tables~\ref{tab:calibration}, \ref{tab:interrater}, \ref{tab:calculation-details} and~\ref{tab:pang-ten-curves} using the standard library. It uses published summaries and does not replay experiments.
+Run \texttt{python verify.py} in the supplementary directory with Python 3.10 or later. The command rebuilds and checks the records and calculations for Tables~\ref{tab:calibration}, \ref{tab:interrater}, \ref{tab:disagreement-distribution}, \ref{tab:calculation-details} and~\ref{tab:pang-ten-curves} using the standard library. It uses published summaries and does not replay experiments.
 \end{minipage}}
 
-\clearpage
-\subsection*{Independent ratings and adjudication}
-Table~\ref{tab:interrater} compares the 209 paired archival ratings at two levels of label resolution. The original security and audit groups follow the first coder's primary roles. The final groups add the same transferred study~\cite{r173} to each. Group membership changes, but neither rating is replaced. Both coders originally called that paper a survey. The final columns show sensitivity to membership after review. Cachemir (r210) and SparSEEty (r27) remain in raw provenance files and are excluded from the paired archival calculation.
+\subsection*{Independent second coding and adjudication}
+Table~\ref{tab:interrater} compares the 209 paired archival ratings at two levels of label resolution. The original security and audit groups follow Coder 1's primary roles. The final groups add the same transferred study~\cite{r173} to each. Group membership changes, but neither rating is replaced. Coder 1 and the independent second coder originally called that paper a survey. The final columns show sensitivity to membership after review. Cachemir (r210) and SparSEEty (r27) remain in raw provenance files and are excluded from the paired archival calculation.
 
+\clearpage
 \begin{apptable}
 \caption{Pre-adjudication agreement, Cohen's $\kappa$, and Gwet's AC1 by label treatment and stratum}
 \label{tab:interrater}
-\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc@{}}
+\footnotesize\setlength{\tabcolsep}{1.35pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll*{5}{rrr}@{}}
 \toprule
-& & & \multicolumn{2}{c}{Original membership} & \multicolumn{2}{c}{Final membership}\\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-\thdr{Field} & \thdr{Labels} & \thdr{All (209)} & \thdr{Security (84)} & \thdr{Audits (38)} & \thdr{Security (85)} & \thdr{Audits (39)}\\
+& & \multicolumn{3}{c}{All records} & \multicolumn{6}{c}{Original membership} & \multicolumn{6}{c}{Final membership}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-11}\cmidrule(lr){12-17}
+& & \multicolumn{3}{c}{$n=209$} & \multicolumn{3}{c}{Security (84)} & \multicolumn{3}{c}{Audits (38)} & \multicolumn{3}{c}{Security (85)} & \multicolumn{3}{c}{Audits (39)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}\cmidrule(lr){15-17}
+\thdr{Field} & \thdr{Labels} & \% & $\kappa$ & AC1 & \% & $\kappa$ & AC1 & \% & $\kappa$ & AC1 & \% & $\kappa$ & AC1 & \% & $\kappa$ & AC1\\
 \midrule
 \agreementrows
 \bottomrule
 \end{tabular*}
-\tnote{Cells give agreement in percent, unweighted Cohen's $\kappa$, and Gwet's AC1 in that order. Cohen's $p_e$ uses the two empirical marginal distributions. Gwet's AC1 uses pooled category proportions and is included for prevalence-robust interpretation. A star denotes a constant first margin. If $p_e=1$, $\kappa$ is undefined and reported as NA. The mapped rows apply the dictionary below before any adjudication.}
+\tnote{The columns show percent agreement, unweighted Cohen's $\kappa$ and Gwet's AC1. Cohen's $p_e$ uses the two empirical marginal distributions. Gwet's AC1 uses pooled category proportions and is included for prevalence-robust interpretation. A star denotes a constant first margin. If $p_e=1$, $\kappa$ is undefined and reported as NA. The mapped rows apply the dictionary below before any adjudication.}
 \end{apptable}
 
-\subsection*{Disagreement distribution and adjudication boundary}
-The 63 normalized disagreements are distributed across fields as follows. The table separates wording-level normalization from disagreements that remained after normalization.
-
 \begin{apptable}
-\caption{Distribution of normalized disagreements before adjudication}
+\caption{Field-level disagreements across 209 pairs before adjudication. A record may contribute to multiple fields}
 \label{tab:disagreement-distribution}
 \tabform
-\begin{tabularx}{\linewidth}{@{}L{.42\linewidth}rrr@{}}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
 \toprule
 \thdr{Field} & \thdr{Raw disagreements} & \thdr{Removed by normalization} & \thdr{Remaining}\\
 \midrule
-Role & 7 & 0 & 7\\
-Scope class & 13 & 7 & 6\\
-Counterfactual verdict & 166 & 161 & 5\\
-Attribution status & 33 & 19 & 14\\
-Prior-baseline status & 29 & 19 & 10\\
-Observer tier & 21 & 0 & 21\\
-\midrule
-Total & 269 & 206 & 63\\
+\disagreementrows
 \bottomrule
 \end{tabularx}
 \end{apptable}
 
 \subsection*{Complete label normalization rules}
-We compare literal labels within each field. The following substitutions apply equally to both coders. All other labels map to themselves, including every role and observer tier. The machine-readable dictionary \texttt{interrater\_codebook.csv} enumerates all 52 input pairs, including 40 unchanged pairs.
+The same substitutions apply to both sets of ratings. All other labels, including roles and observer tiers, map to themselves. The dictionary \texttt{interrater\_codebook.csv} enumerates all 52 input pairs, including 40 unchanged pairs.
 
 \medskip\noindent\begin{minipage}{\linewidth}\tabform
 \begin{tabularx}{\linewidth}{@{}L{.19\linewidth}Y L{.29\linewidth}@{}}
@@ -257,9 +249,9 @@ Attribution and prior, separately & Not assessed (background record)\newline Not
 \bottomrule
 \end{tabularx}\end{minipage}
 
-\medskip\noindent The host mapping pools two hardware-dependence labels for agreement only. It does not establish identical physical prerequisites. The final matrix retains the more specific wording. Broad agreement on background applicability explains much of the increase from 21.0\% to 97.6\% for counterfactual verdicts. Among the original 38 audits the same change is from 94.7\% to 97.4\%.
+\medskip\noindent The host mapping pools two hardware-dependence labels for agreement only. It does not establish identical physical prerequisites. The final matrix retains the more specific wording. Broad agreement on background applicability explains much of the increase from \cfrawrate{} (\cfrawmatches{}/209) to \cfmappedrate{} (\cfmappedmatches{}/209) for counterfactual verdicts. Among the original 38 audits the same change is from 94.7\% to 97.4\%.
 
-\medskip\noindent For prior status in the original audit stratum, both coders use the same majority label 37 times each. Marginal frequencies imply expected agreement slightly above the observed 36/38, giving $\kappa=-0.013$. Adding one original survey rating pair changes both margins, so the new value of 0.483 does not indicate that either coder improved. Category frequencies are available in \texttt{interrater\_agreement\_results.json}. The adjudication log records the 63 mapped disagreements. All 63 initial adjudications retained the Coder 1 label under the prespecified workflow; no third coder or symmetric consensus is claimed. A separate change log identifies the subsequent source-based revision to~\cite{r173}.
+\smallskip\noindent For prior status in the original audit stratum, Coder 1 and the independent second coder use the same majority label 37 times each. Marginal frequencies imply expected agreement slightly above the observed 36/38, giving $\kappa=-0.013$. Adding one original survey rating pair changes both margins, so the new value of 0.483 does not indicate that either coder improved. Category frequencies are available in \texttt{interrater\_agreement\_results.json}. The adjudication log records the 63 mapped disagreements. All 63 initial adjudications retained the Coder 1 label under the prespecified workflow; no third coder or symmetric consensus is claimed. A separate change log identifies the subsequent source-based revision to~\cite{r173}.
 
 \clearpage
 \input{en_master_taxonomy}

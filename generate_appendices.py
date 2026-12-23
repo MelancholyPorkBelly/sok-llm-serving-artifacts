@@ -61,15 +61,15 @@ SHORT_TITLES = {
     'r201': 'TEE Stream Side-Channel Mitigation', 'r202': 'Predictive Timing Mitigation',
     'r203': 'Quantitative Timing Mitigation', 'r204': 'FRUGAL',
     'r205': 'SMASH', 'r206': 'BumbleBee', 'r207': 'Nimbus',
-    'r208': 'Hybrid CKKS/MPC Inference', 'r209': 'MPCache', 'r210': 'Cachemir',
+    'r208': 'Hybrid CKKS/MPC Inference', 'r209': 'MPCache',
 }
 
 with CANONICAL.open(encoding='utf-8-sig', newline='') as f:
     rows = list(csv.DictReader(f))
 if len(rows) != ARCHIVAL_N:
     raise SystemExit(f'canonical row count is {len(rows)}, expected {ARCHIVAL_N}')
-if len({r['manuscript_ref'] for r in rows}) != ARCHIVAL_N:
-    raise SystemExit('manuscript_ref is not unique')
+if [int(r['manuscript_ref']) for r in rows] != list(range(1, ARCHIVAL_N + 1)):
+    raise SystemExit('manuscript_ref must follow bibliography order')
 missing = [f for f in REQUIRED if f not in rows[0]]
 if missing:
     raise SystemExit(f'missing required fields: {missing}')
@@ -80,7 +80,7 @@ if blank:
 
 boundary = {'r146','r149','r152'}
 security = [r for r in rows if r['role_in_sok'] in ('attack/audit','defense') or r['cite_key'] in boundary]
-assert len(security)==85 and {r['cite_key'] for r in security}==set(SHORT_TITLES)-{'r210'}
+assert len(security)==85 and {r['cite_key'] for r in security}==set(SHORT_TITLES)
 for name, data in [(MATRIX_OUT.name,rows), (SUBSET_OUT.name,security),
                    ('p1_1_master_taxonomy_attack_defense.csv',security)]:
     with (BASE/name).open('w',encoding='utf-8-sig',newline='') as f:

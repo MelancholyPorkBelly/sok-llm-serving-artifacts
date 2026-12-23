@@ -1,17 +1,22 @@
 # SoK on side channels in multi-tenant LLM serving
 
-[Manuscript](sok_en_v9_latest.pdf) · [Source and tables](sok_en_v9_latest_source.zip) · [Reproduction guide](README_SOURCE.md)
+[Paper](sok_en_v9_latest.pdf) · [Source and data](sok_en_v9_latest_source.zip) · [Reproduction guide](README_SOURCE.md) · [Checks](final_consistency_check.md) · [Revision notes](modification_comparison.md)
 
-Run python verify.py with Python 3.10 or later. The script uses the standard library and checks derived files in a temporary directory. The optional PDF checks are described in the reproduction guide.
+The numbered bibliography contains 209 archival publications through December 15, 2026. The paper cites 126 in prose and 83 only in tables, figures or notes. Table XIV lists 13 horizon signals separately. None enters the corpus, core paths or agreement analysis.
 
-| Material | Contents |
+## Reading the data
+
+| File | Contents |
 |---|---|
-| [Full coding matrix](p1_1_210_coding_matrix.csv) | 210 bibliographic records, including three accepted papers awaiting proceedings. |
-| [Security evidence](p1_1_security_evidence_subset.csv) | 39 audits or attack papers, 44 defenses and three boundary benchmarks. |
-| [Ratings](interrater_agreement_results.csv) | Raw and normalized agreement on six fields in five strata. |
-| [Label dictionary](interrater_codebook.csv) | Every observed label and its normalized form for paired records. |
-| [Post-adjudication review](post_adjudication_changes.csv) | Changes to one study after the initial adjudication. |
-| [Secondary calibration](secondary_calibration_results.json) | Exact binomial intervals, conditional sensitivity bounds and nominal ROC diagnostics. |
-| [Reference metadata](reference_metadata.csv) | Bibliography mapping, persistent links and pagination status. |
+| [Complete coding matrix](p1_1_209_coding_matrix.csv) | 209 records with continuous bibliography numbers and stable source keys. |
+| [Security evidence](p1_1_security_evidence_subset.csv) | 85 security records, comprising 39 attacks or audits, 43 defenses and three boundary benchmarks. |
+| [Bibliographic metadata](reference_metadata.csv) | Verified page ranges, publication links and source PDF lengths. |
+| [Label dictionary](interrater_codebook.csv) | Original labels and their mappings for six fields. |
+| [Rating comparison](interrater_agreement_results.csv) | Five strata, with raw and mapped pre-adjudication statistics. |
+| [Decisions](adjudication_log.csv) | 63 normalized disagreements across 39 records. All initial resolutions retained Coder 1's labels. |
+| [Source review](post_adjudication_changes.csv) | Subsequent changes for r173, separate from the original ratings. |
+| [Secondary analyses](secondary_calibration_results.json) | Binomial intervals, conditional scenarios and nominal ROC diagnostics. |
 
-Removing the three pending papers leaves 207 publications, 83 security records and the same 11 core paths. Nine horizon signals remain outside all archival denominators. No matched prior-only predictions for the 2,000 evaluation examples were available.
+Excluding the two NeurIPS papers pending proceedings leaves 207 publications, 83 security records and the same 11 core paths. Matched prior-only predictions were unavailable for the 2,000 MoEcho examples.
+
+Run `python verify.py` with Python 3.10 or later. The script works on temporary copies and does not run the original experiments.

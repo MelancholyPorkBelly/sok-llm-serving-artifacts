@@ -23,6 +23,8 @@
 \author{\IEEEauthorblockN{Anonymous Authors}}
 
 \makeatletter
+\input{agreement_summary}
+\newcommand{\disagreementrows}{\@@input disagreement_rows.tex }
 \newcommand{\agreementrows}{\@@input agreement_rows.tex }
 \newenvironment{apptable}{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\centering}{\end{minipage}\par\medskip}
 \makeatother

@@ -1,35 +1,25 @@
 # Reproducing the paper
 
-The release covers the 209 archival publications in the bibliography and nine horizon signals as of 15 December 2026. The paper is anonymous. Its data files use local library numbers as provenance identifiers. Copyrighted source PDFs and user-specific paths are excluded.
+The December 15, 2026 cutoff yields 209 archival publications, with 126 in prose and 83 only in tables, figures or notes. All 13 horizon signals have separate unnumbered entries in Table XIV. The distribution excludes copyrighted source papers.
 
-## Run the checks
+## Verify and rebuild
 
-From the extracted directory with Python 3.10 or newer, run `python verify.py`. Only the standard library is required. This command rebuilds all generated CSV, JSON and LaTeX tables in a temporary directory, reruns the data and citation checks, compares the numerical tables with the manuscript and checks the saved outputs for drift. It does not rerun primary experiments. A successful run ends with `PASS: data, references, ratings and numerical tables reproduced.`
+1. Run `python verify.py` in this directory with Python 3.10 or later, without optimization. The standard-library check regenerates derived files in a temporary directory, compares saved outputs, checks manuscript counts, and checks the local document links.
+2. Run `tectonic -X compile sok_en_v9.tex --keep-logs --keep-intermediates`. The two figures and generated table sources are supplied. To regenerate the optional deployment diagram, run `python draw_deployment.py` with ReportLab and its bundled Vera fonts.
+3. With pypdf and pdfplumber installed, run `python verify_pdf.py sok_en_v9.pdf` on the rebuilt document. To check a separately named release PDF, pass its path instead. The PDF test targets this 29-page edition. Inspect the rendered pages alongside the checks.
 
-To rebuild the paper, run `tectonic -X compile sok_en_v9.tex --keep-logs --keep-intermediates`. This produces `sok_en_v9.pdf`. The figure PDFs are included. The optional layout test uses pypdf and pdfplumber. Run `python verify_pdf.py sok_en_v9.pdf` on the rebuilt PDF. For the release PDF use its full filename instead. The layout test is specific to this 29-page release and supplements visual review.
+## Records and references
 
-## Data sources
+The canonical table is [p1_1_master_coded_taxonomy.csv](p1_1_master_coded_taxonomy.csv). Its 209 rows and the 85 security records printed in Tables XVIII–XXI share the same schema. Run `python generate_appendices.py` to produce the full matrix, the subset, its compatibility copy and the four printed tables. The subset contains attacks or audits, defenses and the boundary benchmarks r146, r149 and r152. A blank secondary flag means unassessed.
 
-| Input | Use |
-|---|---|
-| p1_1_master_coded_taxonomy.csv | Canonical 209-row matrix after adjudication and subsequent source review. |
-| p1_1_topic_tags.csv | Semantic analytical domains for Table I. The 250 assignments overlap. They are distinct from the mechanism field variation_source. |
-| corpus.csv, p1_1_acceptance_ledger.csv, reference_metadata.csv | Bibliographic identifiers, evidence of publication or acceptance, verified pagination and local PDF lengths. |
-| first_coder_ratings.csv | Six unmodified rating fields and key from the 209-record matrix preceding the second-coder comparison. |
-| p1_1_second_coder_raw_211.csv | Original second ratings. p1_1_second_coder_raw.csv is an identical compatibility copy. Historical indices and candidate venues in this file have no effect on final membership. |
-| interrater_codebook.csv | All 52 field and label combinations across the paired inputs, including 40 identity mappings. |
-| adjudication_log.csv, post_adjudication_changes.csv | 63 normalized disagreements across 39 papers and the subsequent review of r173. |
-| observations.csv, defense_evidence.csv | Selected claims. Multiple observations per paper are possible. Horizon observations lack a numbered reference. |
-| horizon_signals.tex | Nine non-archival signals. Two related signals share one printed row. |
+Use `manuscript_ref` for the current bibliography index and `cite_key` to join versions. Entries 1–26 map to r1–r26, 27–62 to r28–r63, 63–207 to r65–r209, and 208–209 to r211–r212. No source record has key r64. SparSEEty (r27) and Cachemir (r210) remain outside the numbered corpus. Historical source identifiers and the original rating files retain their original numbering. Horizon rows in the observation and defense ledgers have an empty `ref_no`.
 
-The continuous manuscript_ref uses bibliography indices 1--207, 209 and 210 for the 209 archival rows. The stable cite_key joins to source_key in the second file. Keys r1 through r26 match the index directly. Indices 27 through 62 map to r28 through r63 and indices 63 through 210 map to r65 through r212. SparSEEty (r27) and Cachemir (r210) are horizon signals. The original key sequence contains no r64. A raw second-coder venue label does not verify acceptance.
+[Corpus metadata](corpus.csv), the [acceptance ledger](p1_1_acceptance_ledger.csv) and [reference metadata](reference_metadata.csv) document publication status. The same pagination rule applies to ICLR and MLSys. Use verified volume or publisher pages when available. Otherwise keep the proceedings link and leave the page range blank. A local PDF length is separate from a volume page range. The [topic tags](p1_1_topic_tags.csv) yield 248 overlapping assignments for Table I.
 
-## Regenerating outputs after an intentional data change
+## Independent ratings and secondary analyses
 
-1. Run generate_appendices.py to export p1_1_209_coding_matrix.csv, p1_1_security_evidence_subset.csv, its compatibility copy p1_1_master_taxonomy_attack_defense.csv and the printed bridge in en_master_taxonomy.tex. The bridge contains all attacks or audits, all defenses and the three boundary benchmarks r146, r149 and r152. The A and D flags encode documented contributions. A blank is unassessed. These flags are not an exhaustive negative screen.
-2. Run interrater_agreement.py for the pre-adjudication statistics, marginal counts, disagreements and agreement_rows.tex. Original group membership uses the first coder. Final membership adds r173 to the two affected subsets. Both analyses use the same independent ratings. A constant margin is flagged and expected agreement of one makes kappa undefined.
-3. Run secondary_calibration.py for secondary_calibration_results.json and p1_2_calculation_summary.csv. Table XII uses six binomial intervals. Table XXI reconstructs counts from rounded percentages. Table XXII uses ten figure AUCs under a nominal independent-probe model. Neither paired prior predictions nor time-ordered probes are available.
-4. Run verify.py before building the PDF. It also calls check_records.py, citation_audit.py and reviewer_issue_audit.py.
+Coder 1 and the independent second coder rated the same records using a shared codebook. No third arbitrator or symmetric consensus is claimed. Run `python interrater_agreement.py` to join the 210 and 211 provenance rows to the 209 archival keys. The original and final security and audit groups use the same pre-adjudication labels. The later review of r173 changes group membership. There were 63 normalized disagreements across 39 records. The initial adjudication retained Coder 1's label in all 63 cases.
 
-The citation audit counts each unique key in prose once. A key seen in both prose and displays belongs to the prose category. Source PDF lengths explicitly labeled in the bibliography are separate from verified proceedings pagination. Links in a title can be clicked in the PDF.
+The [input digests](rating_inputs.json) identify the rating files, codebook and decision logs used for this edition. They ignore the UTF-8 BOM and line-ending conventions. The two rating tables and prose counts use `agreement_rows.tex`, `disagreement_rows.tex` and `agreement_summary.tex`. A constant margin is flagged and an undefined kappa is shown as NA.
 
+Run `python secondary_calibration.py` for the quantitative summaries. Table XII contains six exact binomial intervals. Table XXII uses reconstructed MoEcho counts and four conditional scenarios, without matched prior-only predictions. Table XXIII uses ten AUCs from a published figure. The original probe order is unavailable. The checks do not rerun experiments.

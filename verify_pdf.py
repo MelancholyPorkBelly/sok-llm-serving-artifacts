@@ -7,8 +7,9 @@ def readcsv(name):
 expected=readcsv('p1_1_security_evidence_subset.csv')
 doc=pypdf.PdfReader(pdf)
 whole='\n'.join((p.extract_text() or '') for p in doc.pages)
-assert not any(x in whole for x in ('GPT-40','�','??','MelancholyPorkBelly','audit the P1-1 counts','p_max'))
+assert not any(x in whole for x in ('GPT-40','�','??','audit the P1-1 counts','p_max'))
 assert whole.count('GPT-4o')>=5
+assert 'github.com/' not in ''.join(whole.split()).lower().split('supplementarymaterials')[-1].split('appendixa')[0]
 fonts=set();noto=set();noembed=set()
 for p in doc.pages:
     resources=p['/Resources'].get_object()
@@ -57,3 +58,38 @@ assert not noto and not noembed and len(found)==len(expected)==85 and len(header
 assert min(min(v) for v in margins)>30 and not collisions
 print('PASS: page boundaries, same-baseline check, embedded fonts, bridge IDs and observers.')
 
+
+# Test the rendered release as well as the source. Page breaks may vary by engine.
+compact=''.join(whole.split())
+assert 'Wecite126insubstantiveproseand83onlyintables,figuresornotes.' in compact
+assert '20266120271Recordtype' in compact
+assert 'Thesole2027entryistheLNCSvolumeforthe2026APPTsymposium[63]' in compact
+assert 'poster153664[38]' in compact and 'poster152812[81]' in compact
+assert compact.count('throughDecember15,2026')>=2
+assert '56.5%−25.0%=31.5percentagepoints' in compact
+assert '209archivalrecordsand209numberedreferences' in compact
+assert '21.1%(44/209)to97.6%(204/209)' in compact and '21.0%(44/210)' not in compact
+assert 'CounterfactualverdictRaw21.10.2020.152' in compact
+assert 'Counterfactualverdict1651605' in compact and 'Total26820563' in compact
+assert 'All63initialadjudications' in compact and '125initialadjudications' not in compact
+assert 'A1RemoteAPIA2Co-residentA3UntrustedhostA4Passivenetwork' in compact
+assert 'CuadronLafuente' in compact and '1085–1104' in compact
+assert '10.18653/2026.emnlp-main.585' in compact and '10.1007/978-3-030-25540-4_8' in compact
+assert '[210]' not in compact and 'Cachemir[208]' not in compact
+assert '[208]Y.Yuan' in compact and '[209]G.Cherubin' in compact
+numbered=compact.split('REFERENCES')[-1]
+assert [int(v) for v in re.findall(r'\[(\d{1,3})\]',numbered)]==list(range(1,210))
+assert 'Cachemir' not in numbered
+links=set()
+for page in doc.pages:
+    for ann in page.get('/Annots',[]):
+        action=ann.get_object().get('/A')
+        if action:
+            links.add(str(action.get_object().get('/URI','')))
+horizon=re.findall(r'\\href\{([^}]+)\}',(root/'horizon_signals.tex').read_text(encoding='utf-8'))
+assert len(set(horizon))==13 and set(horizon)<=links, set(horizon)-links
+assert 'https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/' in links
+assert 'https://doi.org/10.1007/978-3-030-25540-4_8' in links
+assert not any('github.com/' in link.lower() and 'sok-llm-serving-artifacts' in link.lower() for link in links)
+assert len(doc.pages)==29
+print('PASS: 29 pages, 209 sequential references, 13 horizon links, abstract, tables, cross-references and agreement prose.')

@@ -1,5 +1,9 @@
 # Reading the revised tables
 
-The 210-record dataset and 86-record security table share one canonical source. A source review reclassified reference [171] as an empirical study of website-fingerprinting assumptions. Its original ratings are preserved. Table XVI includes both original and revised subsets with raw and normalized labels. The membership change affects the statistics through prevalence. It provides no new rating evidence.
-
-Table XIII separates the original-observer mapping from a conditional upper bound. Table XI states comparison domains. The four printed bridge tables replace the full printed index. Appendix B now contains Tables XXI and XXII. The complete index and the verification command remain available in the source release. The PDF includes its own verification summary on page 19.
+- Table I counts 61 records in 2026. The only 2027 record is the proceedings volume for APPT 2026, reference [63]. NeurIPS posters 153664 and 152812 document the two accepted papers awaiting proceedings.
+- The bibliography contains the same 209 studies as the coding matrix. Cachemir appears as an unnumbered study in Table XIV. Entries [208] and [209] identify CacheQL and Cherubin. The source keys remain r211 and r212.
+- Table XIV separates the 13 horizon signals. SafeKV is the system described in Selective KV-Cache Sharing. CachePrune, Isonomy and Where the Savings Go each have an entry.
+- The abstract and Table XIII state the cutoff. Figure 2 uses larger observer labels. Table XVI has distinct columns for agreement, kappa and AC1.
+- Tables XVI and XVII and the counterfactual percentages in Appendix A now use the same paired inputs. The codebook, the initial adjudications and the separate source review remain unchanged.
+- Reference [79] uses the family name Cuadron Lafuente. Reference [131] cites the ICLR volume pages 1085–1104. The manuscript retains the publisher DOI for [139] and the underscore in [201].
+- The assumptions in the MoEcho scenarios and the status of the proposed protocols are unchanged.

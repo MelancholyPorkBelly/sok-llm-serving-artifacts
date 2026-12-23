@@ -129,7 +129,7 @@
 128,r130,10.18653/v1/2024.emnlp-main.742,https://doi.org/10.18653/v1/2024.emnlp-main.742,13378–13393,Volume or publisher pagination,16,Existing corpus
 129,r131,10.52202/075280-1705,https://doi.org/10.52202/075280-1705,39236–39256,Volume or publisher pagination,21,Existing corpus
 130,r132,,https://openreview.net/forum?id=Y131N9fUbU,,No verified volume pagination,22,Local PDF length
-131,r133,,https://openreview.net/forum?id=QOXrVMiHGK,,No verified volume pagination,20,Local PDF length
+131,r133,,https://proceedings.iclr.cc/paper_files/paper/2025/hash/03b1043052700b1a471996b0baf309d4-Abstract-Conference.html,1085--1104,Volume or publisher pagination,20,Official ICLR proceedings page
 132,r134,,https://proceedings.iclr.cc/paper_files/paper/2025/hash/3e710b42b1a9ed898f607ec0f4fcc971-Abstract-Conference.html,24965--24994,Volume or publisher pagination,30,Existing corpus
 133,r135,10.18653/v1/2024.emnlp-main.1148,https://doi.org/10.18653/v1/2024.emnlp-main.1148,20620–20641,Volume or publisher pagination,22,Existing corpus
 134,r136,,https://openreview.net/forum?id=HVK6nl3i97,,No verified volume pagination,16,Local PDF length
@@ -206,5 +206,5 @@
 205,r207,10.52202/079017-0680,https://doi.org/10.52202/079017-0680,21572–21600,Volume or publisher pagination,29,Existing corpus
 206,r208,,https://www.usenix.org/conference/usenixsecurity25/presentation/xu-tianshi,2653–2672,Volume or publisher pagination,21,Existing corpus
 207,r209,10.52202/085713-3251,https://doi.org/10.52202/085713-3251,107857–107887,Volume or publisher pagination,31,Existing corpus
-209,r211,,https://www.usenix.org/conference/usenixsecurity23/presentation/yuan-yuanyuan-cacheql,2009–2026,Volume or publisher pagination,19,Existing corpus
-210,r212,10.1515/popets-2017-0046,https://doi.org/10.1515/popets-2017-0046,215–231,Volume or publisher pagination,17,Crossref DOI metadata
+208,r211,,https://www.usenix.org/conference/usenixsecurity23/presentation/yuan-yuanyuan-cacheql,2009–2026,Volume or publisher pagination,19,Existing corpus
+209,r212,10.1515/popets-2017-0046,https://doi.org/10.1515/popets-2017-0046,215–231,Volume or publisher pagination,17,Crossref DOI metadata
