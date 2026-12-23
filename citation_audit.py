@@ -20,7 +20,7 @@ HORIZON_IDENTIFIERS = [
 def display_intervals(text: str):
     """Return all table/figure environments, including captions and notes."""
     intervals = []
-    for env in ('table', 'figure'):
+    for env in ('table', 'figure', 'apptable'):
         for match in re.finditer(r'\\begin\{' + env + r'\*?\}', text):
             end = text.find(r'\end{' + env, match.end())
             if end >= 0:
@@ -51,7 +51,15 @@ assert not missing_horizon, f'missing horizon identifiers: {missing_horizon}'
 assert '\\cite{r27}' not in ''.join((ROOT / name).read_text(encoding='utf-8') for name in BODY_FILES)
 assert '\\bibitem{r27}' not in (ROOT / 'references.tex').read_text(encoding='utf-8')
 
+refs=(ROOT / 'references.tex').read_text(encoding='utf-8')
+ordered=re.findall(r'\\bibitem\{(r\d+)\}',refs)
+assert ordered==[f'r{i}' for i in range(1,213) if i not in (27,64)]
+assert re.findall(r'@\w+\{(r\d+),',(ROOT/'references.bib').read_text(encoding='utf-8'))==ordered
+assert not re.search(r'https://[^}]*?\s',refs)
+assert set(ordered)==all_keys, set(ordered)^all_keys
+assert all('https://' in line for line in refs.split(r'\bibitem')[1:])
 display_only = all_keys - substantive_keys
+print('counts:',len(all_keys),len(substantive_keys),len(display_only))
 assert len(all_keys) == 210, len(all_keys)
 assert len(substantive_keys) == 127, len(substantive_keys)
 assert len(display_only) == 83, len(display_only)

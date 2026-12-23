@@ -4,28 +4,12 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 CANONICAL = BASE / 'p1_1_master_coded_taxonomy.csv'
-FULL_OUT = BASE / 'en_full_corpus.tex'
 BRIDGE_OUT = BASE / 'en_master_taxonomy.tex'
 SUBSET_OUT = BASE / 'p1_1_security_evidence_subset.csv'
 
 REQUIRED = ['manuscript_ref', 'cite_key', 'role_in_sok', 'variation_source',
             'observer_tier', 'counterfactual_verdict', 'attribution_status',
             'prior_baseline_status']
-ROLE_DISPLAY = {
-    'attack/audit': 'Attack/audit',
-    'defense': 'Defense',
-    'benchmark/evaluation': 'Benchmark',
-    'mechanism/performance': 'Mechanism',
-    'survey/SoK': 'Survey',
-}
-SCOPE_DISPLAY = {
-    'Core LLM-Serving Indirect Side Channel': 'Core indirect',
-    'Adjacent LLM Security Threat': 'Adjacent threat',
-    'Transferred Non-LLM Primitive': 'Transferred primitive',
-    'Defense / mitigation context': 'Defense',
-    'Benchmark / evaluation context': 'Benchmark',
-}
-
 def tex(s: object) -> str:
     s = '' if s is None else str(s)
     for a, b in [('&', r'\&'), ('%', r'\%'), ('#', r'\#'), ('_', r'\_'),
@@ -62,7 +46,7 @@ SHORT_TITLES = {
     'r167': 'Encrypted VoIP Phrase Leakage', 'r168': 'Web-App Side Channels',
     'r169': 'Voice-Assistant Fingerprinting', 'r170': 'Athena',
     'r171': 'Traffic Fingerprinting', 'r172': 'Robust WF Representation',
-    'r174': 'Website-Fingerprinting Assumptions', 'r175': 'TCP Timestamp Timing',
+    'r173': 'Critical Evaluation of WF', 'r174': 'Website-Fingerprinting Assumptions', 'r175': 'TCP Timestamp Timing',
     'r176': 'PlanetServe', 'r178': 'Time Protection', 'r179': 'Cloud CPU Isolation',
     'r180': 'TimeCache', 'r181': 'DAWG', 'r182': 'Chunked-Cache',
     'r183': 'HybCache', 'r184': 'Composable Cachelets',
@@ -78,35 +62,6 @@ SHORT_TITLES = {
     'r208': 'Hybrid CKKS/MPC Inference', 'r209': 'MPCache', 'r210': 'Cachemir',
 }
 
-def short_title(s: str, cite_key: str = '', max_chars: int = 52) -> str:
-    if cite_key in SHORT_TITLES:
-        return SHORT_TITLES[cite_key]
-    if len(s) <= max_chars:
-        return s
-    # Never cut a title in the middle of a word.
-    cut = s[:max_chars].rsplit(' ', 1)[0].rstrip(' ,:;-')
-    return cut + r'\ldots'
-
-def compact_variation(value: str) -> str:
-    labels = {
-        'state reuse/cache': 'cache',
-        'scheduling/input-dependent execution': 'execution',
-        'hardware/isolation': 'hardware',
-        'network/delivery': 'network',
-        'cryptographic/private inference': 'crypto',
-    }
-    return '+'.join(labels.get(part.strip(), part.strip())
-                   for part in value.split(';') if part.strip())
-
-def compact_scope(value: str) -> str:
-    return {
-        'Core LLM-Serving Indirect Side Channel': 'core',
-        'Adjacent LLM Security Threat': 'adjacent',
-        'Transferred Non-LLM Primitive': 'transferred',
-        'Defense / mitigation context': 'defense',
-        'Benchmark / evaluation context': 'benchmark',
-    }.get(value, 'background')
-
 with CANONICAL.open(encoding='utf-8-sig', newline='') as f:
     rows = list(csv.DictReader(f))
 if len(rows) != 210:
@@ -120,124 +75,62 @@ blank = [(r['manuscript_ref'], f) for r in rows for f in REQUIRED if not str(r.g
 if blank:
     raise SystemExit(f'blank required values: {blank[:5]}')
 
-security = [r for r in rows if r['role_in_sok'] in {'attack/audit', 'defense', 'benchmark/evaluation'}]
-if len(security) != 93:
-    raise SystemExit(f'role subset has {len(security)} rows, expected 93')
-security = [r for r in security if r['role_in_sok'] == 'attack/audit' or
-            r['role_in_sok'] == 'defense' or
-            (r['role_in_sok'] == 'benchmark/evaluation' and r['scope_class'] == 'Benchmark / evaluation context')]
-if len(security) != 93:
-    raise SystemExit(f'filtered security rows has {len(security)} rows, expected 93')
-# The 85-row bridge is attacks/audits, defenses, and three empirical boundary benchmarks.
-bench_boundary_keys = {'r146', 'r149', 'r152'}
-security = [r for r in security if r['role_in_sok'] != 'benchmark/evaluation' or r['cite_key'] in bench_boundary_keys]
-if len(security) != 85:
-    raise SystemExit(f'bridge rows has {len(security)}, expected 85')
 
-with SUBSET_OUT.open('w', encoding='utf-8-sig', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=rows[0].keys())
-    w.writeheader(); w.writerows(security)
-
-def role_value(r):
-    return ROLE_DISPLAY[r['role_in_sok']]
-def source_value(r):
-    return r['variation_source']
-def observer_value(r):
-    return r['observer_tier']
-def scope_value(r):
-    return SCOPE_DISPLAY.get(r['scope_class'], r['scope_class'])
-def isolation_value(r):
-    x = r['isolation_tier_precise']
-    if r['role_in_sok'] == 'defense':
-        # The bridge must remain row-specific.  The representative defense
-        # table contains only a small sample and cannot serve as a blanket
-        # cross-reference for all 44 defense records.
-        parts = [p.strip() for p in r['variation_source'].split(';') if p.strip()]
-        boundary = {
-            'state reuse/cache': 'cross-tenant state/batch',
-            'scheduling/input-dependent execution': 'shared scheduling/batch',
-            'hardware/isolation': 'shared hardware',
-            'network/delivery': 'network/delivery',
-            'cryptographic/private inference': 'cryptographic/private inference',
-        }
-        labels = [boundary.get(p, p) for p in parts]
-        if labels:
-            return 'Defense boundary: ' + '; '.join(labels)
-        return 'Defense boundary: source-specific intervention'
-    return x
-def attribution_bridge_value(r):
-    value = r['attribution_status']
-    compact = {
-        'Content recovery reported; open-population user attribution untested': 'CR; attr. untested',
-        'Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested': 'Session link required',
-        'Not established in source record': 'Not established',
-        'Not applicable (defense study)': 'N/A',
-        'Not applicable (benchmark/metric)': 'N/A',
-        'Not assessed (background record)': 'Not assessed',
-    }
-    return compact.get(value, value)
-
-def prior_bridge_value(r):
-    if r['role_in_sok'] == 'defense': return '--'
-    if r['role_in_sok'] == 'benchmark/evaluation': return 'Not assessed'
-    if r['prior_baseline_status'].startswith('No matched prior-only'):
-        return 'No matched prior'
-    return r['prior_baseline_status']
-
-# Compact full-corpus index. The complete row-level fields remain in the canonical CSV.
-# Sort by role for a compact, auditable appendix index while retaining the stable record index.
-role_order = {'attack/audit': 0, 'defense': 1, 'benchmark/evaluation': 2,
-              'mechanism/performance': 3, 'survey/SoK': 4}
-index_rows = sorted(rows, key=lambda r: (role_order.get(r['role_in_sok'], 9), int(r['manuscript_ref'])))
-chunks = [index_rows[i:i+60] for i in range(0, len(index_rows), 60)]
-parts = []
-for ci, chunk in enumerate(chunks, 1):
-    first, last = (ci-1)*60+1, min(ci*60, len(index_rows))
-    parts.append(r'''\begin{table*}[t]
-\centering
-\caption{Compact role-grouped index of the 210-record corpus (index rows %d--%d; full coded fields in the canonical CSV)}
-\label{tab:full-matrix-%d}
-\tiny\sloppy\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{0.88}
-\begin{tabularx}{\textwidth}{@{}rL{.10\textwidth}L{.18\textwidth}L{.22\textwidth}Y@{}}
-\toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation} & \textbf{Scope class}\\
-\midrule
-''' % (first, last, ci))
-    for r in chunk:
-        vals = [str(r['manuscript_ref']), tex(r['cite_key']), tex(role_value(r)),
-                tex(compact_variation(r['variation_source'])), tex(compact_scope(r['scope_class']))]
-        parts.append(' & '.join(vals) + r'\\')
-    parts.append(r'''\bottomrule
-\end{tabularx}
-\tnote{This is a compact index grouped by corpus role. The canonical CSV retains the full variation, observer, counterfactual, attribution, and prior-baseline fields for all 210 rows.}
-\end{table*}
-''')
-FULL_OUT.write_text('\n'.join(parts), encoding='utf-8')
-
-# Security-evidence bridge from the same canonical rows.
-chunks = [security[i:i+22] for i in range(0, len(security), 22)]
-parts = []
-for ci, chunk in enumerate(chunks, 1):
-    first, last = (ci-1)*22+1, min(ci*22, len(security))
-    parts.append(r'''\begin{table*}[t]
-\centering
-\caption{Security-evidence taxonomy (records %d--%d of 85; generated from the canonical 210-record source)}
+boundary = {'r146','r149','r152'}
+security = [r for r in rows if r['role_in_sok'] in ('attack/audit','defense') or r['cite_key'] in boundary]
+assert len(security)==86 and {r['cite_key'] for r in security}==set(SHORT_TITLES)
+for name, data in [('p1_1_210_coding_matrix.csv',rows), (SUBSET_OUT.name,security),
+                   ('p1_1_master_taxonomy_attack_defense.csv',security)]:
+    with (BASE/name).open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0].keys())
+        w.writeheader()
+        w.writerows(data)
+scopes={'Core LLM-Serving Indirect Side Channel':'Core',
+        'Adjacent LLM Security Threat':'Adjacent','Transferred Non-LLM Primitive':'Transfer',
+        'Defense / mitigation context':'Defense','Benchmark / evaluation context':'Benchmark'}
+sources={'state reuse/cache':'C','scheduling/input-dependent execution':'E',
+         'hardware/isolation':'H','network/delivery':'N','cryptographic/private inference':'P'}
+verdict={'Requires Shared Host / Dedicated Accelerator':'Host',
+         'Requires Cross-Tenant State or Batch Sharing':'State',
+         'Survives Dedicated Physical Host':'Persists','Requires Shared Accelerator':'GPU',
+         'Requires Shared Host or Accelerator':'Host/GPU','Deployment-Dependent':'Depends',
+         'Not applicable (defense evaluation)':'--','Not assessed (benchmark/metric)':'--'}
+attribution={'Content recovery reported; open-population user attribution untested':'Recovery',
+    'Content recovery reported; user attribution requires separate evidence':'Recovery',
+    'Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established':'Class',
+    'Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested':'Link',
+    'Not established in source record':'Unclear','Not applicable (defense study)':'--',
+    'Not applicable (benchmark/metric)':'--'}
+titles={'r32':'Depth and Privacy','r39':'Inference-System Fingerprinting',
+        'r42':'Prompt and Trait Leakage','r146':'Timing in Adaptive NNs','r156':'Confidential Cloud Inference',
+        'r174':'WF Assumptions Revisited','r189':'Embedding Protection','r198':'Application-Layer WF Defense',
+        'r201':'TEE Stream Mitigation','r203':'Quantitative Timing Control'}
+parts=[]
+for i,(a,b) in enumerate([(0,21),(21,43),(43,64),(64,86)],1):
+    if i==3:
+        parts.append(r'\clearpage')
+    parts.append(r"""\begin{apptable}
+\caption{Security evidence, rows %d--%d of 86. The index follows the bibliography.}
 \label{tab:master-taxonomy-%d}
-\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}rL{.05\textwidth}L{.18\textwidth}L{.07\textwidth}L{.08\textwidth}L{.13\textwidth}L{.06\textwidth}L{.13\textwidth}L{.13\textwidth}Y@{}}
+\fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Study} & \textbf{Role} & \textbf{Scope} & \textbf{Variation source} & \textbf{Observer} & \textbf{Attribution} & \textbf{Isolation tier} & \textbf{Prior}\\
-\midrule
-''' % (first, last, ci))
-    for r in chunk:
-        vals = [tex(r['manuscript_ref']), tex(r['cite_key']), tex(short_title(r['title'], r['cite_key'])), tex(role_value(r)), tex(scope_value(r)),
-                tex(source_value(r)), tex(observer_value(r)), tex(attribution_bridge_value(r)), isolation_value(r), tex(prior_bridge_value(r))]
-        parts.append(' & '.join(vals) + r'\\')
-    parts.append(r'''\bottomrule
+\thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
+\midrule"""%(a+1,b,i))
+    for j,r in enumerate(security[a:b]):
+        if j and j%6==0: parts.append(r'\addlinespace[2pt]')
+        k=r['cite_key']
+        tags=''.join(tag for tag,col in [('A','includes_attack_audit'),('D','includes_defense')] if r[col]=='true') or '--'
+        variation='+'.join(sources[v.strip()] for v in r['variation_source'].split(';'))
+        prior='Uniform' if r['prior_baseline_status'].startswith('Uniform') else 'None' if r['prior_baseline_status'].startswith('No matched') else '--'
+        vals=[r['manuscript_ref'], k, titles.get(k,SHORT_TITLES[k]),scopes[r['scope_class']],tags,variation,
+              r['observer_tier'],verdict[r['counterfactual_verdict']],attribution[r['attribution_status']],prior]
+        parts.append(' & '.join(tex(v) for v in vals)+r'\\')
+    parts.append(r"""\bottomrule
 \end{tabularx}
-\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated. For defense rows, `Defense boundary' is an analytical mapping from the row's variation source. It does not imply that the row appears in the representative defense table.}
-\end{table*}
-''')
-BRIDGE_OUT.write_text('\n'.join(parts), encoding='utf-8')
-print(f'generated canonical rows={len(rows)} bridge={len(security)}')
-
+\end{apptable}""")
+    if i%2==0:
+        parts.append(r"""\par\smallskip\footnotesize\noindent
+\textbf{Reading the bridge.} Core, adjacent and transfer are primary attack/audit scopes. A and D flag documented audit and defense contributions. C, E, H, N and P denote cache, execution, hardware, network and private inference. State requires shared state or batching. Host and GPU denote required co-residency. Persists means the path can survive tenant removal. Recovery and Class indicate content or class inference without established user attribution. Link requires supplied linkage. Unclear means attribution is unestablished. None means no matched prior. Uniform denotes the $1/116$ reference. A dash marks an unassessed or inapplicable field.\par\normalsize""")
+BRIDGE_OUT.write_text('\n'.join(parts)+'\n',encoding='utf-8')
+print('Generated 210 records, 86 security rows, 4 bridge tables')

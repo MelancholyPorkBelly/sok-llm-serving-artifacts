@@ -1,84 +1,1635 @@
 {
-  "first_rows": 210,
-  "second_rows": 211,
-  "common_rows": 210,
-  "excluded_horizon_keys": [
+  "archival": 210,
+  "excluded": [
     "r27"
   ],
-  "missing_source_key": "r64",
+  "normalized_disagreements": 63,
+  "records_with_disagreements": 39,
   "results": [
     {
+      "stratum": "All",
       "field": "Role",
       "field_key": "role_in_sok",
-      "common_records": 210,
-      "raw_agreement_rate": 0.9666666666666667,
-      "raw_cohens_kappa": 0.9483521888834235,
-      "normalized_agreement_rate": 0.9666666666666667,
-      "normalized_cohens_kappa": 0.9483521888834235,
-      "raw_agreement_percent": 96.7,
-      "normalized_agreement_percent": 96.7,
-      "normalized_cohens_kappa_3dp": 0.948
+      "n": 210,
+      "raw": {
+        "matches": 203,
+        "agreement": 0.9666666666666667,
+        "expected": 0.3546031746031746,
+        "kappa": 0.9483521888834235,
+        "categories_a": 5,
+        "categories_b": 5,
+        "constant_margin": false,
+        "margins_a": {
+          "mechanism/performance": 110,
+          "attack/audit": 38,
+          "defense": 44,
+          "survey/SoK": 7,
+          "benchmark/evaluation": 11
+        },
+        "margins_b": {
+          "mechanism/performance": 109,
+          "attack/audit": 40,
+          "defense": 45,
+          "survey/SoK": 7,
+          "benchmark/evaluation": 9
+        }
+      },
+      "normalized": {
+        "matches": 203,
+        "agreement": 0.9666666666666667,
+        "expected": 0.3546031746031746,
+        "kappa": 0.9483521888834235,
+        "categories_a": 5,
+        "categories_b": 5,
+        "constant_margin": false,
+        "margins_a": {
+          "mechanism/performance": 110,
+          "attack/audit": 38,
+          "defense": 44,
+          "survey/SoK": 7,
+          "benchmark/evaluation": 11
+        },
+        "margins_b": {
+          "mechanism/performance": 109,
+          "attack/audit": 40,
+          "defense": 45,
+          "survey/SoK": 7,
+          "benchmark/evaluation": 9
+        }
+      }
     },
     {
+      "stratum": "All",
       "field": "Scope class",
       "field_key": "scope_class",
-      "common_records": 210,
-      "raw_agreement_rate": 0.9380952380952381,
-      "raw_cohens_kappa": 0.9067304407242911,
-      "normalized_agreement_rate": 0.9714285714285714,
-      "normalized_cohens_kappa": 0.9568803257930938,
-      "raw_agreement_percent": 93.8,
-      "normalized_agreement_percent": 97.1,
-      "normalized_cohens_kappa_3dp": 0.957
+      "n": 210,
+      "raw": {
+        "matches": 197,
+        "agreement": 0.9380952380952381,
+        "expected": 0.336281179138322,
+        "kappa": 0.9067304407242911,
+        "categories_a": 7,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Mechanism / performance context": 110,
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Defense / mitigation context": 44,
+          "Survey / systematization context": 7,
+          "Benchmark / evaluation context": 11,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16
+        },
+        "margins_b": {
+          "Mechanism / performance context": 111,
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 18,
+          "Defense / mitigation context": 46,
+          "Survey / SoK context": 7,
+          "Benchmark / evaluation context": 7,
+          "Adjacent LLM Security Threat": 10
+        }
+      },
+      "normalized": {
+        "matches": 204,
+        "agreement": 0.9714285714285714,
+        "expected": 0.3373922902494331,
+        "kappa": 0.956880325793094,
+        "categories_a": 7,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Mechanism / performance context": 110,
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Defense / mitigation context": 44,
+          "Survey / SoK context": 7,
+          "Benchmark / evaluation context": 11,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16
+        },
+        "margins_b": {
+          "Mechanism / performance context": 111,
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 18,
+          "Defense / mitigation context": 46,
+          "Survey / SoK context": 7,
+          "Benchmark / evaluation context": 7,
+          "Adjacent LLM Security Threat": 10
+        }
+      }
     },
     {
+      "stratum": "All",
       "field": "Counterfactual verdict",
       "field_key": "counterfactual_verdict",
-      "common_records": 210,
-      "raw_agreement_rate": 0.20952380952380953,
-      "raw_cohens_kappa": 0.20102679287662442,
-      "normalized_agreement_rate": 0.9761904761904762,
-      "normalized_cohens_kappa": 0.9624463519313304,
-      "raw_agreement_percent": 21.0,
-      "normalized_agreement_percent": 97.6,
-      "normalized_cohens_kappa_3dp": 0.962
+      "n": 210,
+      "raw": {
+        "matches": 44,
+        "agreement": 0.20952380952380953,
+        "expected": 0.010634920634920634,
+        "kappa": 0.20102679287662442,
+        "categories_a": 10,
+        "categories_b": 9,
+        "constant_margin": false,
+        "margins_a": {
+          "Not assessed (mechanism/background)": 110,
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 1,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Host / Dedicated Accelerator": 1,
+          "Requires Shared Accelerator": 7,
+          "Not applicable (defense evaluation)": 44,
+          "Not assessed (survey/SoK)": 7,
+          "Not assessed (benchmark/metric)": 11,
+          "Deployment-Dependent": 6
+        },
+        "margins_b": {
+          "Not applicable (mechanism/performance study)": 110,
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable (defense study)": 45,
+          "Not applicable (survey/SoK)": 7,
+          "Not assessed (benchmark/metric)": 9,
+          "Deployment-Dependent": 7
+        }
+      },
+      "normalized": {
+        "matches": 205,
+        "agreement": 0.9761904761904762,
+        "expected": 0.3659863945578231,
+        "kappa": 0.9624463519313304,
+        "categories_a": 8,
+        "categories_b": 8,
+        "constant_margin": false,
+        "margins_a": {
+          "Not assessed/background": 117,
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable/defense": 44,
+          "Not assessed (benchmark/metric)": 11,
+          "Deployment-Dependent": 6
+        },
+        "margins_b": {
+          "Not assessed/background": 117,
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable/defense": 45,
+          "Not assessed (benchmark/metric)": 9,
+          "Deployment-Dependent": 7
+        }
+      }
     },
     {
+      "stratum": "All",
       "field": "Attribution status",
       "field_key": "attribution_status",
-      "common_records": 210,
-      "raw_agreement_rate": 0.8428571428571429,
-      "raw_cohens_kappa": 0.7699585062240665,
-      "normalized_agreement_rate": 0.9333333333333333,
-      "normalized_cohens_kappa": 0.8937400607199654,
-      "raw_agreement_percent": 84.3,
-      "normalized_agreement_percent": 93.3,
-      "normalized_cohens_kappa_3dp": 0.894
+      "n": 210,
+      "raw": {
+        "matches": 177,
+        "agreement": 0.8428571428571429,
+        "expected": 0.3168934240362812,
+        "kappa": 0.7699585062240664,
+        "categories_a": 8,
+        "categories_b": 8,
+        "constant_margin": false,
+        "margins_a": {
+          "Not assessed (background record)": 117,
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 11,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1
+        },
+        "margins_b": {
+          "Not assessed (background record)": 95,
+          "Not established in source record": 28,
+          "Not applicable (mechanism/performance study)": 21,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 11,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2
+        }
+      },
+      "normalized": {
+        "matches": 196,
+        "agreement": 0.9333333333333333,
+        "expected": 0.3726077097505669,
+        "kappa": 0.8937400607199653,
+        "categories_a": 8,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Not assessed/background": 117,
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 11,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1
+        },
+        "margins_b": {
+          "Not assessed/background": 116,
+          "Not established in source record": 28,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 11,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2
+        }
+      }
     },
     {
+      "stratum": "All",
       "field": "Prior-baseline status",
       "field_key": "prior_baseline_status",
-      "common_records": 210,
-      "raw_agreement_rate": 0.861904761904762,
-      "raw_cohens_kappa": 0.7927090779127949,
-      "normalized_agreement_rate": 0.9523809523809523,
-      "normalized_cohens_kappa": 0.9223344058582047,
-      "raw_agreement_percent": 86.2,
-      "normalized_agreement_percent": 95.2,
-      "normalized_cohens_kappa_3dp": 0.922
+      "n": 210,
+      "raw": {
+        "matches": 181,
+        "agreement": 0.861904761904762,
+        "expected": 0.33380952380952383,
+        "kappa": 0.7927090779127949,
+        "categories_a": 5,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Not assessed (background record)": 117,
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 11
+        },
+        "margins_b": {
+          "Not assessed (background record)": 96,
+          "No matched prior-only baseline reported in source record": 39,
+          "Not applicable (defense study)": 45,
+          "Not applicable (survey/SoK)": 1,
+          "Not applicable (mechanism/performance study)": 20,
+          "Conditional prior baseline reported": 3,
+          "Not applicable (benchmark/metric)": 6
+        }
+      },
+      "normalized": {
+        "matches": 200,
+        "agreement": 0.9523809523809523,
+        "expected": 0.3868707482993197,
+        "kappa": 0.9223344058582048,
+        "categories_a": 5,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Not assessed/background": 117,
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 11
+        },
+        "margins_b": {
+          "Not assessed/background": 116,
+          "No matched prior-only baseline reported in source record": 39,
+          "Not applicable (defense study)": 45,
+          "Not applicable (survey/SoK)": 1,
+          "Conditional prior baseline reported": 3,
+          "Not applicable (benchmark/metric)": 6
+        }
+      }
     },
     {
+      "stratum": "All",
       "field": "Observer tier",
       "field_key": "observer_tier",
-      "common_records": 210,
-      "raw_agreement_rate": 0.9,
-      "raw_cohens_kappa": 0.8648400147112911,
-      "normalized_agreement_rate": 0.9,
-      "normalized_cohens_kappa": 0.8648400147112911,
-      "raw_agreement_percent": 90.0,
-      "normalized_agreement_percent": 90.0,
-      "normalized_cohens_kappa_3dp": 0.865
+      "n": 210,
+      "raw": {
+        "matches": 189,
+        "agreement": 0.9,
+        "expected": 0.2601360544217687,
+        "kappa": 0.8648400147112909,
+        "categories_a": 9,
+        "categories_b": 9,
+        "constant_margin": false,
+        "margins_a": {
+          "not specified": 87,
+          "A4": 32,
+          "A2": 13,
+          "A1": 18,
+          "A3": 14,
+          "A1/A4": 12,
+          "A2/A3": 29,
+          "Physical EM": 1,
+          "A1/A4; A2/A3": 4
+        },
+        "margins_b": {
+          "not specified": 106,
+          "A4": 30,
+          "A2": 12,
+          "A1": 14,
+          "A3": 13,
+          "A1/A4": 11,
+          "A2/A3": 19,
+          "Physical EM": 1,
+          "A1/A4; A2/A3": 4
+        }
+      },
+      "normalized": {
+        "matches": 189,
+        "agreement": 0.9,
+        "expected": 0.2601360544217687,
+        "kappa": 0.8648400147112909,
+        "categories_a": 9,
+        "categories_b": 9,
+        "constant_margin": false,
+        "margins_a": {
+          "not specified": 87,
+          "A4": 32,
+          "A2": 13,
+          "A1": 18,
+          "A3": 14,
+          "A1/A4": 12,
+          "A2/A3": 29,
+          "Physical EM": 1,
+          "A1/A4; A2/A3": 4
+        },
+        "margins_b": {
+          "not specified": 106,
+          "A4": 30,
+          "A2": 12,
+          "A1": 14,
+          "A3": 13,
+          "A1/A4": 11,
+          "A2/A3": 19,
+          "Physical EM": 1,
+          "A1/A4; A2/A3": 4
+        }
+      }
+    },
+    {
+      "stratum": "Original security",
+      "field": "Role",
+      "field_key": "role_in_sok",
+      "n": 85,
+      "raw": {
+        "matches": 80,
+        "agreement": 0.9411764705882353,
+        "expected": 0.47875432525951556,
+        "kappa": 0.8871481678173128,
+        "categories_a": 3,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "attack/audit": 38,
+          "defense": 44,
+          "benchmark/evaluation": 3
+        },
+        "margins_b": {
+          "attack/audit": 40,
+          "defense": 44,
+          "benchmark/evaluation": 1
+        }
+      },
+      "normalized": {
+        "matches": 80,
+        "agreement": 0.9411764705882353,
+        "expected": 0.47875432525951556,
+        "kappa": 0.8871481678173128,
+        "categories_a": 3,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "attack/audit": 38,
+          "defense": 44,
+          "benchmark/evaluation": 3
+        },
+        "margins_b": {
+          "attack/audit": 40,
+          "defense": 44,
+          "benchmark/evaluation": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original security",
+      "field": "Scope class",
+      "field_key": "scope_class",
+      "n": 85,
+      "raw": {
+        "matches": 81,
+        "agreement": 0.9529411764705882,
+        "expected": 0.3462975778546713,
+        "kappa": 0.928011856870633,
+        "categories_a": 5,
+        "categories_b": 5,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Defense / mitigation context": 44,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16,
+          "Benchmark / evaluation context": 3
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 18,
+          "Defense / mitigation context": 45,
+          "Adjacent LLM Security Threat": 10,
+          "Benchmark / evaluation context": 1
+        }
+      },
+      "normalized": {
+        "matches": 81,
+        "agreement": 0.9529411764705882,
+        "expected": 0.3462975778546713,
+        "kappa": 0.928011856870633,
+        "categories_a": 5,
+        "categories_b": 5,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Defense / mitigation context": 44,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16,
+          "Benchmark / evaluation context": 3
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 18,
+          "Defense / mitigation context": 45,
+          "Adjacent LLM Security Threat": 10,
+          "Benchmark / evaluation context": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original security",
+      "field": "Counterfactual verdict",
+      "field_key": "counterfactual_verdict",
+      "n": 85,
+      "raw": {
+        "matches": 38,
+        "agreement": 0.4470588235294118,
+        "expected": 0.05162629757785467,
+        "kappa": 0.416958552247519,
+        "categories_a": 8,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 1,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Host / Dedicated Accelerator": 1,
+          "Requires Shared Accelerator": 7,
+          "Not applicable (defense evaluation)": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable (defense study)": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3
+        }
+      },
+      "normalized": {
+        "matches": 83,
+        "agreement": 0.9764705882352941,
+        "expected": 0.3198615916955017,
+        "kappa": 0.9654049654049655,
+        "categories_a": 7,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable/defense": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable/defense": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3
+        }
+      }
+    },
+    {
+      "stratum": "Original security",
+      "field": "Attribution status",
+      "field_key": "attribution_status",
+      "n": 85,
+      "raw": {
+        "matches": 75,
+        "agreement": 0.8823529411764706,
+        "expected": 0.37591695501730105,
+        "kappa": 0.8114881348414282,
+        "categories_a": 7,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1,
+          "Not applicable (benchmark/metric)": 3
+        },
+        "margins_b": {
+          "Not established in source record": 27,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not applicable (mechanism/performance study)": 2,
+          "Not applicable (benchmark/metric)": 1
+        }
+      },
+      "normalized": {
+        "matches": 75,
+        "agreement": 0.8823529411764706,
+        "expected": 0.37591695501730105,
+        "kappa": 0.8114881348414282,
+        "categories_a": 7,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1,
+          "Not applicable (benchmark/metric)": 3
+        },
+        "margins_b": {
+          "Not established in source record": 27,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not assessed/background": 2,
+          "Not applicable (benchmark/metric)": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original security",
+      "field": "Prior-baseline status",
+      "field_key": "prior_baseline_status",
+      "n": 85,
+      "raw": {
+        "matches": 80,
+        "agreement": 0.9411764705882353,
+        "expected": 0.4680968858131488,
+        "kappa": 0.8894093156388239,
+        "categories_a": 4,
+        "categories_b": 4,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 3
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 39,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 1,
+          "Conditional prior baseline reported": 1
+        }
+      },
+      "normalized": {
+        "matches": 80,
+        "agreement": 0.9411764705882353,
+        "expected": 0.4680968858131488,
+        "kappa": 0.8894093156388239,
+        "categories_a": 4,
+        "categories_b": 4,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 3
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 39,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 1,
+          "Conditional prior baseline reported": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original security",
+      "field": "Observer tier",
+      "field_key": "observer_tier",
+      "n": 85,
+      "raw": {
+        "matches": 73,
+        "agreement": 0.8588235294117647,
+        "expected": 0.19460207612456748,
+        "kappa": 0.8247121498539268,
+        "categories_a": 6,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 27,
+          "A2": 13,
+          "A1": 17,
+          "A3": 14,
+          "Physical EM": 1,
+          "A2/A3": 13
+        },
+        "margins_b": {
+          "A4": 27,
+          "A2": 12,
+          "A1": 13,
+          "A3": 13,
+          "Physical EM": 1,
+          "not specified": 10,
+          "A2/A3": 9
+        }
+      },
+      "normalized": {
+        "matches": 73,
+        "agreement": 0.8588235294117647,
+        "expected": 0.19460207612456748,
+        "kappa": 0.8247121498539268,
+        "categories_a": 6,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 27,
+          "A2": 13,
+          "A1": 17,
+          "A3": 14,
+          "Physical EM": 1,
+          "A2/A3": 13
+        },
+        "margins_b": {
+          "A4": 27,
+          "A2": 12,
+          "A1": 13,
+          "A3": 13,
+          "Physical EM": 1,
+          "not specified": 10,
+          "A2/A3": 9
+        }
+      }
+    },
+    {
+      "stratum": "Original audits",
+      "field": "Role",
+      "field_key": "role_in_sok",
+      "n": 38,
+      "raw": {
+        "matches": 37,
+        "agreement": 0.9736842105263158,
+        "expected": 0.9736842105263158,
+        "kappa": 0.0,
+        "categories_a": 1,
+        "categories_b": 2,
+        "constant_margin": true,
+        "margins_a": {
+          "attack/audit": 38
+        },
+        "margins_b": {
+          "attack/audit": 37,
+          "benchmark/evaluation": 1
+        }
+      },
+      "normalized": {
+        "matches": 37,
+        "agreement": 0.9736842105263158,
+        "expected": 0.9736842105263158,
+        "kappa": 0.0,
+        "categories_a": 1,
+        "categories_b": 2,
+        "constant_margin": true,
+        "margins_a": {
+          "attack/audit": 38
+        },
+        "margins_b": {
+          "attack/audit": 37,
+          "benchmark/evaluation": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original audits",
+      "field": "Scope class",
+      "field_key": "scope_class",
+      "n": 38,
+      "raw": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.34833795013850416,
+        "kappa": 0.9192348565356004,
+        "categories_a": 3,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 17,
+          "Adjacent LLM Security Threat": 10
+        }
+      },
+      "normalized": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.34833795013850416,
+        "kappa": 0.9192348565356004,
+        "categories_a": 3,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 17,
+          "Adjacent LLM Security Threat": 10
+        }
+      }
+    },
+    {
+      "stratum": "Original audits",
+      "field": "Counterfactual verdict",
+      "field_key": "counterfactual_verdict",
+      "n": 38,
+      "raw": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.24238227146814403,
+        "kappa": 0.9305301645338209,
+        "categories_a": 6,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 1,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Host / Dedicated Accelerator": 1,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 13,
+          "Requires Shared Host or Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 1
+        }
+      },
+      "normalized": {
+        "matches": 37,
+        "agreement": 0.9736842105263158,
+        "expected": 0.24376731301939059,
+        "kappa": 0.9652014652014652,
+        "categories_a": 5,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 13,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original audits",
+      "field": "Attribution status",
+      "field_key": "attribution_status",
+      "n": 38,
+      "raw": {
+        "matches": 33,
+        "agreement": 0.868421052631579,
+        "expected": 0.5020775623268698,
+        "kappa": 0.7357440890125174,
+        "categories_a": 5,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1
+        },
+        "margins_b": {
+          "Not established in source record": 25,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not applicable (defense study)": 1,
+          "Not applicable (benchmark/metric)": 1
+        }
+      },
+      "normalized": {
+        "matches": 33,
+        "agreement": 0.868421052631579,
+        "expected": 0.5020775623268698,
+        "kappa": 0.7357440890125174,
+        "categories_a": 5,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1
+        },
+        "margins_b": {
+          "Not established in source record": 25,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not applicable (defense study)": 1,
+          "Not applicable (benchmark/metric)": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original audits",
+      "field": "Prior-baseline status",
+      "field_key": "prior_baseline_status",
+      "n": 38,
+      "raw": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.9480609418282548,
+        "kappa": -0.013333333333333334,
+        "categories_a": 2,
+        "categories_b": 2,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Conditional prior baseline reported": 1
+        }
+      },
+      "normalized": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.9480609418282548,
+        "kappa": -0.013333333333333334,
+        "categories_a": 2,
+        "categories_b": 2,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Conditional prior baseline reported": 1
+        }
+      }
+    },
+    {
+      "stratum": "Original audits",
+      "field": "Observer tier",
+      "field_key": "observer_tier",
+      "n": 38,
+      "raw": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.24653739612188366,
+        "kappa": 0.9301470588235294,
+        "categories_a": 5,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 10,
+          "A2": 11,
+          "A1": 11,
+          "A3": 5,
+          "Physical EM": 1
+        },
+        "margins_b": {
+          "A4": 11,
+          "A2": 11,
+          "A1": 9,
+          "A3": 5,
+          "Physical EM": 1,
+          "not specified": 1
+        }
+      },
+      "normalized": {
+        "matches": 36,
+        "agreement": 0.9473684210526315,
+        "expected": 0.24653739612188366,
+        "kappa": 0.9301470588235294,
+        "categories_a": 5,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 10,
+          "A2": 11,
+          "A1": 11,
+          "A3": 5,
+          "Physical EM": 1
+        },
+        "margins_b": {
+          "A4": 11,
+          "A2": 11,
+          "A1": 9,
+          "A3": 5,
+          "Physical EM": 1,
+          "not specified": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final security",
+      "field": "Role",
+      "field_key": "role_in_sok",
+      "n": 86,
+      "raw": {
+        "matches": 81,
+        "agreement": 0.9418604651162791,
+        "expected": 0.46782044348296375,
+        "kappa": 0.8907520325203252,
+        "categories_a": 4,
+        "categories_b": 4,
+        "constant_margin": false,
+        "margins_a": {
+          "attack/audit": 38,
+          "defense": 44,
+          "benchmark/evaluation": 3,
+          "survey/SoK": 1
+        },
+        "margins_b": {
+          "attack/audit": 40,
+          "defense": 44,
+          "benchmark/evaluation": 1,
+          "survey/SoK": 1
+        }
+      },
+      "normalized": {
+        "matches": 81,
+        "agreement": 0.9418604651162791,
+        "expected": 0.46782044348296375,
+        "kappa": 0.8907520325203252,
+        "categories_a": 4,
+        "categories_b": 4,
+        "constant_margin": false,
+        "margins_a": {
+          "attack/audit": 38,
+          "defense": 44,
+          "benchmark/evaluation": 3,
+          "survey/SoK": 1
+        },
+        "margins_b": {
+          "attack/audit": 40,
+          "defense": 44,
+          "benchmark/evaluation": 1,
+          "survey/SoK": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final security",
+      "field": "Scope class",
+      "field_key": "scope_class",
+      "n": 86,
+      "raw": {
+        "matches": 81,
+        "agreement": 0.9418604651162791,
+        "expected": 0.3382909680908599,
+        "kappa": 0.9121373109930527,
+        "categories_a": 6,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Defense / mitigation context": 44,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16,
+          "Benchmark / evaluation context": 3,
+          "Survey / systematization context": 1
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 18,
+          "Defense / mitigation context": 45,
+          "Adjacent LLM Security Threat": 10,
+          "Benchmark / evaluation context": 1,
+          "Survey / SoK context": 1
+        }
+      },
+      "normalized": {
+        "matches": 82,
+        "agreement": 0.9534883720930233,
+        "expected": 0.3384261763115197,
+        "kappa": 0.929695483343552,
+        "categories_a": 6,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Defense / mitigation context": 44,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16,
+          "Benchmark / evaluation context": 3,
+          "Survey / SoK context": 1
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 18,
+          "Defense / mitigation context": 45,
+          "Adjacent LLM Security Threat": 10,
+          "Benchmark / evaluation context": 1,
+          "Survey / SoK context": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final security",
+      "field": "Counterfactual verdict",
+      "field_key": "counterfactual_verdict",
+      "n": 86,
+      "raw": {
+        "matches": 38,
+        "agreement": 0.4418604651162791,
+        "expected": 0.050432666306111415,
+        "kappa": 0.4122170012815036,
+        "categories_a": 9,
+        "categories_b": 8,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 1,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Host / Dedicated Accelerator": 1,
+          "Requires Shared Accelerator": 7,
+          "Not applicable (defense evaluation)": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3,
+          "Not assessed (survey/SoK)": 1
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable (defense study)": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3,
+          "Not applicable (survey/SoK)": 1
+        }
+      },
+      "normalized": {
+        "matches": 84,
+        "agreement": 0.9767441860465116,
+        "expected": 0.31260140616549487,
+        "kappa": 0.966168371361133,
+        "categories_a": 8,
+        "categories_b": 8,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable/defense": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3,
+          "Not assessed/background": 1
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Not applicable/defense": 44,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 3,
+          "Not assessed/background": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final security",
+      "field": "Attribution status",
+      "field_key": "attribution_status",
+      "n": 86,
+      "raw": {
+        "matches": 75,
+        "agreement": 0.872093023255814,
+        "expected": 0.36763115197404,
+        "kappa": 0.7977335899080608,
+        "categories_a": 8,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1,
+          "Not applicable (benchmark/metric)": 3,
+          "Not assessed (background record)": 1
+        },
+        "margins_b": {
+          "Not established in source record": 27,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not applicable (mechanism/performance study)": 2,
+          "Not applicable (benchmark/metric)": 2
+        }
+      },
+      "normalized": {
+        "matches": 75,
+        "agreement": 0.872093023255814,
+        "expected": 0.36790156841535965,
+        "kappa": 0.7976470588235294,
+        "categories_a": 8,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1,
+          "Not applicable (benchmark/metric)": 3,
+          "Not assessed/background": 1
+        },
+        "margins_b": {
+          "Not established in source record": 27,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Not applicable (defense study)": 44,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not assessed/background": 2,
+          "Not applicable (benchmark/metric)": 2
+        }
+      }
+    },
+    {
+      "stratum": "Final security",
+      "field": "Prior-baseline status",
+      "field_key": "prior_baseline_status",
+      "n": 86,
+      "raw": {
+        "matches": 81,
+        "agreement": 0.9418604651162791,
+        "expected": 0.45740941049215794,
+        "kappa": 0.8928482432095689,
+        "categories_a": 5,
+        "categories_b": 5,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 3,
+          "Not assessed (background record)": 1
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 39,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 1,
+          "Not assessed (background record)": 1,
+          "Conditional prior baseline reported": 1
+        }
+      },
+      "normalized": {
+        "matches": 81,
+        "agreement": 0.9418604651162791,
+        "expected": 0.45740941049215794,
+        "kappa": 0.8928482432095689,
+        "categories_a": 5,
+        "categories_b": 5,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 3,
+          "Not assessed/background": 1
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 39,
+          "Not applicable (defense study)": 44,
+          "Not applicable (benchmark/metric)": 1,
+          "Not assessed/background": 1,
+          "Conditional prior baseline reported": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final security",
+      "field": "Observer tier",
+      "field_key": "observer_tier",
+      "n": 86,
+      "raw": {
+        "matches": 74,
+        "agreement": 0.8604651162790697,
+        "expected": 0.19023796646836127,
+        "kappa": 0.8276840874937386,
+        "categories_a": 7,
+        "categories_b": 8,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 27,
+          "A2": 13,
+          "A1": 17,
+          "A3": 14,
+          "Physical EM": 1,
+          "A2/A3": 13,
+          "A1/A4": 1
+        },
+        "margins_b": {
+          "A4": 27,
+          "A2": 12,
+          "A1": 13,
+          "A3": 13,
+          "Physical EM": 1,
+          "not specified": 10,
+          "A2/A3": 9,
+          "A1/A4": 1
+        }
+      },
+      "normalized": {
+        "matches": 74,
+        "agreement": 0.8604651162790697,
+        "expected": 0.19023796646836127,
+        "kappa": 0.8276840874937386,
+        "categories_a": 7,
+        "categories_b": 8,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 27,
+          "A2": 13,
+          "A1": 17,
+          "A3": 14,
+          "Physical EM": 1,
+          "A2/A3": 13,
+          "A1/A4": 1
+        },
+        "margins_b": {
+          "A4": 27,
+          "A2": 12,
+          "A1": 13,
+          "A3": 13,
+          "Physical EM": 1,
+          "not specified": 10,
+          "A2/A3": 9,
+          "A1/A4": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final audits",
+      "field": "Role",
+      "field_key": "role_in_sok",
+      "n": 39,
+      "raw": {
+        "matches": 38,
+        "agreement": 0.9743589743589743,
+        "expected": 0.9250493096646942,
+        "kappa": 0.6578947368421053,
+        "categories_a": 2,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "attack/audit": 38,
+          "survey/SoK": 1
+        },
+        "margins_b": {
+          "attack/audit": 37,
+          "benchmark/evaluation": 1,
+          "survey/SoK": 1
+        }
+      },
+      "normalized": {
+        "matches": 38,
+        "agreement": 0.9743589743589743,
+        "expected": 0.9250493096646942,
+        "kappa": 0.6578947368421053,
+        "categories_a": 2,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "attack/audit": 38,
+          "survey/SoK": 1
+        },
+        "margins_b": {
+          "attack/audit": 37,
+          "benchmark/evaluation": 1,
+          "survey/SoK": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final audits",
+      "field": "Scope class",
+      "field_key": "scope_class",
+      "n": 39,
+      "raw": {
+        "matches": 36,
+        "agreement": 0.9230769230769231,
+        "expected": 0.3307034845496384,
+        "kappa": 0.8850687622789783,
+        "categories_a": 4,
+        "categories_b": 4,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16,
+          "Survey / systematization context": 1
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 17,
+          "Adjacent LLM Security Threat": 10,
+          "Survey / SoK context": 1
+        }
+      },
+      "normalized": {
+        "matches": 37,
+        "agreement": 0.9487179487179487,
+        "expected": 0.33136094674556216,
+        "kappa": 0.9233038348082596,
+        "categories_a": 4,
+        "categories_b": 4,
+        "constant_margin": false,
+        "margins_a": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Adjacent LLM Security Threat": 11,
+          "Transferred Non-LLM Primitive": 16,
+          "Survey / SoK context": 1
+        },
+        "margins_b": {
+          "Core LLM-Serving Indirect Side Channel": 11,
+          "Transferred Non-LLM Primitive": 17,
+          "Adjacent LLM Security Threat": 10,
+          "Survey / SoK context": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final audits",
+      "field": "Counterfactual verdict",
+      "field_key": "counterfactual_verdict",
+      "n": 39,
+      "raw": {
+        "matches": 36,
+        "agreement": 0.9230769230769231,
+        "expected": 0.23011176857330704,
+        "kappa": 0.9000853970964987,
+        "categories_a": 7,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host or Accelerator": 1,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Host / Dedicated Accelerator": 1,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6,
+          "Not assessed (survey/SoK)": 1
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 13,
+          "Requires Shared Host or Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 1,
+          "Not applicable (survey/SoK)": 1
+        }
+      },
+      "normalized": {
+        "matches": 38,
+        "agreement": 0.9743589743589743,
+        "expected": 0.23208415516107825,
+        "kappa": 0.9666095890410958,
+        "categories_a": 6,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "Survives Dedicated Physical Host": 14,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6,
+          "Not assessed/background": 1
+        },
+        "margins_b": {
+          "Survives Dedicated Physical Host": 13,
+          "Requires Shared Host / Dedicated Accelerator": 2,
+          "Requires Cross-Tenant State or Batch Sharing": 9,
+          "Requires Shared Accelerator": 7,
+          "Deployment-Dependent": 6,
+          "Not assessed (benchmark/metric)": 1,
+          "Not assessed/background": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final audits",
+      "field": "Attribution status",
+      "field_key": "attribution_status",
+      "n": 39,
+      "raw": {
+        "matches": 33,
+        "agreement": 0.8461538461538461,
+        "expected": 0.47666009204470744,
+        "kappa": 0.7060301507537688,
+        "categories_a": 6,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1,
+          "Not assessed (background record)": 1
+        },
+        "margins_b": {
+          "Not established in source record": 25,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not applicable (defense study)": 1,
+          "Not applicable (benchmark/metric)": 2
+        }
+      },
+      "normalized": {
+        "matches": 33,
+        "agreement": 0.8461538461538461,
+        "expected": 0.47666009204470744,
+        "kappa": 0.7060301507537688,
+        "categories_a": 6,
+        "categories_b": 6,
+        "constant_margin": false,
+        "margins_a": {
+          "Not established in source record": 26,
+          "Illness-class inference from expert-load traces; no whole-response recovery or concurrent-user attribution established": 1,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 9,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 1,
+          "Not assessed/background": 1
+        },
+        "margins_b": {
+          "Not established in source record": 25,
+          "Content recovery reported; open-population user attribution untested": 1,
+          "Content recovery reported; user attribution requires separate evidence": 8,
+          "Cross-session trait inference requires supplied session linkage; shared-gateway attribution untested": 2,
+          "Not applicable (defense study)": 1,
+          "Not applicable (benchmark/metric)": 2
+        }
+      }
+    },
+    {
+      "stratum": "Final audits",
+      "field": "Prior-baseline status",
+      "field_key": "prior_baseline_status",
+      "n": 39,
+      "raw": {
+        "matches": 37,
+        "agreement": 0.9487179487179487,
+        "expected": 0.9007232084155161,
+        "kappa": 0.48344370860927155,
+        "categories_a": 3,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not assessed (background record)": 1
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Not assessed (background record)": 1,
+          "Conditional prior baseline reported": 1
+        }
+      },
+      "normalized": {
+        "matches": 37,
+        "agreement": 0.9487179487179487,
+        "expected": 0.9007232084155161,
+        "kappa": 0.48344370860927155,
+        "categories_a": 3,
+        "categories_b": 3,
+        "constant_margin": false,
+        "margins_a": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Uniform random prior 1/116 = 0.8621%; no matched class-frequency or template-aware baseline reported": 1,
+          "Not assessed/background": 1
+        },
+        "margins_b": {
+          "No matched prior-only baseline reported in source record": 37,
+          "Not assessed/background": 1,
+          "Conditional prior baseline reported": 1
+        }
+      }
+    },
+    {
+      "stratum": "Final audits",
+      "field": "Observer tier",
+      "field_key": "observer_tier",
+      "n": 39,
+      "raw": {
+        "matches": 37,
+        "agreement": 0.9487179487179487,
+        "expected": 0.23471400394477318,
+        "kappa": 0.9329896907216495,
+        "categories_a": 6,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 10,
+          "A2": 11,
+          "A1": 11,
+          "A3": 5,
+          "Physical EM": 1,
+          "A1/A4": 1
+        },
+        "margins_b": {
+          "A4": 11,
+          "A2": 11,
+          "A1": 9,
+          "A3": 5,
+          "Physical EM": 1,
+          "not specified": 1,
+          "A1/A4": 1
+        }
+      },
+      "normalized": {
+        "matches": 37,
+        "agreement": 0.9487179487179487,
+        "expected": 0.23471400394477318,
+        "kappa": 0.9329896907216495,
+        "categories_a": 6,
+        "categories_b": 7,
+        "constant_margin": false,
+        "margins_a": {
+          "A4": 10,
+          "A2": 11,
+          "A1": 11,
+          "A3": 5,
+          "Physical EM": 1,
+          "A1/A4": 1
+        },
+        "margins_b": {
+          "A4": 11,
+          "A2": 11,
+          "A1": 9,
+          "A3": 5,
+          "Physical EM": 1,
+          "not specified": 1,
+          "A1/A4": 1
+        }
+      }
     }
-  ],
-  "normalized_disagreements": 63
+  ]
 }

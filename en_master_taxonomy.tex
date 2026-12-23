@@ -1,144 +1,147 @@
-\begin{table*}[t]
-\centering
-\caption{Security-evidence taxonomy (records 1--22 of 85; generated from the canonical 210-record source)}
+\begin{apptable}
+\caption{Security evidence, rows 1--21 of 86. The index follows the bibliography.}
 \label{tab:master-taxonomy-1}
-\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}rL{.05\textwidth}L{.18\textwidth}L{.07\textwidth}L{.08\textwidth}L{.13\textwidth}L{.06\textwidth}L{.13\textwidth}L{.13\textwidth}Y@{}}
+\fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Study} & \textbf{Role} & \textbf{Scope} & \textbf{Variation source} & \textbf{Observer} & \textbf{Attribution} & \textbf{Isolation tier} & \textbf{Prior}\\
+\thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
 \midrule
-
-4 & r4 & What Was Your Prompt? & Attack/\allowbreak audit & Core indirect & network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-5 & r5 & MoEcho & Attack/\allowbreak audit & Core indirect & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2 & Illness-\allowbreak class inference from expert-\allowbreak load traces;\newline no whole-\allowbreak response recovery or concurrent-\allowbreak user attribution established & Shared host or accelerator & Uniform random prior 1/\allowbreak 116 = 0.8621\%;\newline no matched class-\allowbreak frequency or template-\allowbreak aware baseline reported\\
-8 & r8 & I Know What You Asked & Attack/\allowbreak audit & Core indirect & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & CR;\newline attr. untested & Cross-tenant state/batch & No matched prior\\
-9 & r9 & Auditing Prompt Caching & Attack/\allowbreak audit & Core indirect & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not established & Cross-tenant state/batch & No matched prior\\
-10 & r10 & From Length to Content & Attack/\allowbreak audit & Core indirect & network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-11 & r11 & TDXRay & Attack/\allowbreak audit & Core indirect & hardware/\allowbreak isolation & A3 & Not established & Dedicated physical host & No matched prior\\
-12 & r12 & I Know What You Said & Attack/\allowbreak audit & Core indirect & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2 & Content recovery reported;\newline user attribution requires separate evidence & Shared host / dedicated accelerator & No matched prior\\
-13 & r13 & Behind Bars & Attack/\allowbreak audit & Core indirect & hardware/\allowbreak isolation & A2 & Not established & Shared accelerator & No matched prior\\
-14 & r14 & Cache Partitioning & Defense & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared scheduling/batch & -\allowbreak -\allowbreak \\
-15 & r15 & CacheSolidarity & Defense & Defense & state reuse/\allowbreak cache & A1 & N/\allowbreak A & Defense boundary: cross-tenant state/batch & -\allowbreak -\allowbreak \\
-16 & r16 & NetShaper & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-17 & r17 & Pacer & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-29 & r30 & Shadow in the Cache & Attack/\allowbreak audit & Adjacent threat & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Not established & Deployment-dependent & No matched prior\\
-30 & r31 & Prompt Inference Attack & Attack/\allowbreak audit & Adjacent threat & scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Content recovery reported;\newline user attribution requires separate evidence & Deployment-dependent & No matched prior\\
-31 & r32 & Depth Gives a False Sense of Privacy & Attack/\allowbreak audit & Adjacent threat & scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Content recovery reported;\newline user attribution requires separate evidence & Deployment-dependent & No matched prior\\
-32 & r33 & Game of Arrows & Attack/\allowbreak audit & Adjacent threat & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2 & Not established & Deployment-dependent & No matched prior\\
-33 & r34 & Shuffling Defense & Attack/\allowbreak audit & Adjacent threat & scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Not established & Deployment-dependent & No matched prior\\
-34 & r35 & Semantic Cache Poisoning & Attack/\allowbreak audit & Adjacent threat & state reuse/\allowbreak cache & A1 & Not established & Cross-tenant state/batch & No matched prior\\
-35 & r36 & Key Collision Attack & Attack/\allowbreak audit & Adjacent threat & state reuse/\allowbreak cache & A1 & Not established & Cross-tenant state/batch & No matched prior\\
-36 & r37 & HijackKV & Attack/\allowbreak audit & Adjacent threat & state reuse/\allowbreak cache & A1 & Not established & Cross-tenant state/batch & No matched prior\\
-37 & r38 & Architectural Backdoors & Attack/\allowbreak audit & Adjacent threat & scheduling/\allowbreak input-\allowbreak dependent execution & A2 & Content recovery reported;\newline user attribution requires separate evidence & Cross-tenant state/batch & No matched prior\\
-38 & r39 & Inference-\allowbreak System Fingerprinting & Attack/\allowbreak audit & Adjacent threat & scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not established & Dedicated physical host & No matched prior\\
+4 & r4 & What Was Your Prompt? & Core & A & N & A4 & Persists & Unclear & None\\
+5 & r5 & MoEcho & Core & A & E+H & A2 & Host/\allowbreak GPU & Class & Uniform\\
+8 & r8 & I Know What You Asked & Core & A & C+E & A1 & State & Recovery & None\\
+9 & r9 & Auditing Prompt Caching & Core & A & C+E & A1 & State & Unclear & None\\
+10 & r10 & From Length to Content & Core & A & N & A4 & Persists & Unclear & None\\
+11 & r11 & TDXRay & Core & A & H & A3 & Persists & Unclear & None\\
+\addlinespace[2pt]
+12 & r12 & I Know What You Said & Core & A & C+H & A2 & Host & Recovery & None\\
+13 & r13 & Behind Bars & Core & A & H & A2 & GPU & Unclear & None\\
+14 & r14 & Cache Partitioning & Defense & D & C+E & A1 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+15 & r15 & CacheSolidarity & Defense & D & C & A1 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+16 & r16 & NetShaper & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+17 & r17 & Pacer & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+29 & r30 & Shadow in the Cache & Adjacent & AD & C+E & A3 & Depends & Unclear & None\\
+30 & r31 & Prompt Inference Attack & Adjacent & A & E & A3 & Depends & Recovery & None\\
+31 & r32 & Depth and Privacy & Adjacent & A & E & A3 & Depends & Recovery & None\\
+32 & r33 & Game of Arrows & Adjacent & A & E+H & A2 & Depends & Unclear & None\\
+33 & r34 & Shuffling Defense & Adjacent & A & E & A3 & Depends & Unclear & None\\
+34 & r35 & Semantic Cache Poisoning & Adjacent & A & C & A1 & State & Unclear & None\\
+\addlinespace[2pt]
+35 & r36 & Key Collision Attack & Adjacent & A & C & A1 & State & Unclear & None\\
+36 & r37 & HijackKV & Adjacent & A & C & A1 & State & Unclear & None\\
+37 & r38 & Architectural Backdoors & Adjacent & A & E & A2 & State & Recovery & None\\
 \bottomrule
 \end{tabularx}
-\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated. For defense rows, `Defense boundary' is an analytical mapping from the row's variation source. It does not imply that the row appears in the representative defense table.}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Security-evidence taxonomy (records 23--44 of 85; generated from the canonical 210-record source)}
+\end{apptable}
+\begin{apptable}
+\caption{Security evidence, rows 22--43 of 86. The index follows the bibliography.}
 \label{tab:master-taxonomy-2}
-\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}rL{.05\textwidth}L{.18\textwidth}L{.07\textwidth}L{.08\textwidth}L{.13\textwidth}L{.06\textwidth}L{.13\textwidth}L{.13\textwidth}Y@{}}
+\fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Study} & \textbf{Role} & \textbf{Scope} & \textbf{Variation source} & \textbf{Observer} & \textbf{Attribution} & \textbf{Isolation tier} & \textbf{Prior}\\
+\thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
 \midrule
-
-39 & r40 & GPU Electromagnetic Snooping & Attack/\allowbreak audit & Transferred primitive & hardware/\allowbreak isolation & Physical EM & Content recovery reported;\newline user attribution requires separate evidence & Dedicated host (EM proximity) & No matched prior\\
-40 & r41 & NVBleed & Attack/\allowbreak audit & Transferred primitive & hardware/\allowbreak isolation & A2 & Not established & Shared accelerator & No matched prior\\
-41 & r42 & Network-\allowbreak Level Prompt and Trait Leakage & Attack/\allowbreak audit & Core indirect & network/\allowbreak delivery & A4 & Session link required & Dedicated physical host & No matched prior\\
-62 & r63 & Early Bird & Attack/\allowbreak audit & Core indirect & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Content recovery reported;\newline user attribution requires separate evidence & Cross-tenant state/batch & No matched prior\\
-63 & r65 & InputSnatch & Attack/\allowbreak audit & Core indirect & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Content recovery reported;\newline user attribution requires separate evidence & Cross-tenant state/batch & No matched prior\\
-77 & r79 & Approximate Cache Attacks & Attack/\allowbreak audit & Transferred primitive & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not established & Cross-tenant state/batch & No matched prior\\
-78 & r80 & MeanCache & Defense & Defense & state reuse/\allowbreak cache & A1 & N/\allowbreak A & Defense boundary: cross-tenant state/batch & -\allowbreak -\allowbreak \\
-79 & r81 & vCache & Defense & Defense & state reuse/\allowbreak cache & A1 & N/\allowbreak A & Defense boundary: cross-tenant state/batch & -\allowbreak -\allowbreak \\
-80 & r82 & Cache Me, Catch You & Attack/\allowbreak audit & Adjacent threat & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not established & Deployment-dependent & No matched prior\\
-81 & r83 & LaCache & Defense & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared scheduling/batch & -\allowbreak -\allowbreak \\
-144 & r146 & Timing Channels in Adaptive NNs & Benchmark & Benchmark & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1 & N/\allowbreak A & Benchmark; not assessed & Not assessed\\
-145 & r147 & Distributed Multi-\allowbreak Exit Privacy & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-146 & r148 & Invalidate+Compare & Attack/\allowbreak audit & Transferred primitive & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2 & Not established & Shared accelerator & No matched prior\\
-147 & r149 & GPU Cache Eviction Hints & Benchmark & Benchmark & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Benchmark; not assessed & Not assessed\\
-149 & r151 & TEE Neural-\allowbreak Network Ciphertexts & Defense & Defense & hardware/\allowbreak isolation;\newline network/\allowbreak delivery & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: shared hardware; network/delivery & -\allowbreak -\allowbreak \\
-150 & r152 & Confidential LLM Inference & Benchmark & Benchmark & hardware/\allowbreak isolation;\newline cryptographic/\allowbreak private inference & A2/\allowbreak A3 & N/\allowbreak A & Benchmark; not assessed & Not assessed\\
-151 & r153 & Graviton & Defense & Defense & hardware/\allowbreak isolation;\newline cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: shared hardware; cryptographic/private inference & -\allowbreak -\allowbreak \\
-152 & r154 & ACAI & Defense & Defense & hardware/\allowbreak isolation & A3 & N/\allowbreak A & Defense boundary: shared hardware & -\allowbreak -\allowbreak \\
-154 & r156 & Confidential Cloud LLM Inference & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: shared scheduling/batch; cryptographic/private inference & -\allowbreak -\allowbreak \\
-161 & r163 & TIMESLICE-\allowbreak SANDWICH & Attack/\allowbreak audit & Transferred primitive & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2 & Not established & Shared accelerator & No matched prior\\
-162 & r164 & Virtual-\allowbreak GPU TLB Attacks & Attack/\allowbreak audit & Transferred primitive & hardware/\allowbreak isolation & A2 & Not established & Shared accelerator & No matched prior\\
-163 & r165 & Spy in the GPU-\allowbreak box & Attack/\allowbreak audit & Transferred primitive & hardware/\allowbreak isolation & A2 & Not established & Shared accelerator & No matched prior\\
+38 & r39 & Inference-\allowbreak System Fingerprinting & Adjacent & A & E & A1 & Persists & Unclear & None\\
+39 & r40 & GPU Electromagnetic Snooping & Transfer & A & H & Physical EM & Persists & Recovery & None\\
+40 & r41 & NVBleed & Transfer & A & H & A2 & GPU & Unclear & None\\
+41 & r42 & Prompt and Trait Leakage & Core & A & N & A4 & Persists & Link & None\\
+62 & r63 & Early Bird & Core & A & C+E & A1 & State & Recovery & None\\
+63 & r65 & InputSnatch & Core & A & C+E & A1 & State & Recovery & None\\
+\addlinespace[2pt]
+77 & r79 & Approximate Cache Attacks & Transfer & A & C+E & A1 & State & Unclear & None\\
+78 & r80 & MeanCache & Defense & D & C & A1 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+79 & r81 & vCache & Defense & D & C & A1 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+80 & r82 & Cache Me, Catch You & Adjacent & AD & C+E & A1 & Depends & Unclear & None\\
+81 & r83 & LaCache & Defense & D & C+E & A1 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+144 & r146 & Timing in Adaptive NNs & Benchmark & -\allowbreak -\allowbreak  & E+N & A1 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+145 & r147 & Distributed Multi-\allowbreak Exit Privacy & Defense & AD & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+146 & r148 & Invalidate+Compare & Transfer & A & C+H & A2 & GPU & Unclear & None\\
+147 & r149 & GPU Cache Eviction Hints & Benchmark & -\allowbreak -\allowbreak  & C+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+149 & r151 & TEE Neural-\allowbreak Network Ciphertexts & Defense & D & H+N & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+150 & r152 & Confidential LLM Inference & Benchmark & -\allowbreak -\allowbreak  & H+P & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+151 & r153 & Graviton & Defense & D & H+P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+152 & r154 & ACAI & Defense & D & H & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+154 & r156 & Confidential Cloud Inference & Defense & D & E+P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+161 & r163 & TIMESLICE-\allowbreak SANDWICH & Transfer & A & E+H & A2 & GPU & Unclear & None\\
+162 & r164 & Virtual-\allowbreak GPU TLB Attacks & Transfer & A & H & A2 & GPU & Unclear & None\\
 \bottomrule
 \end{tabularx}
-\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated. For defense rows, `Defense boundary' is an analytical mapping from the row's variation source. It does not imply that the row appears in the representative defense table.}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Security-evidence taxonomy (records 45--66 of 85; generated from the canonical 210-record source)}
+\end{apptable}
+\par\smallskip\footnotesize\noindent
+\textbf{Reading the bridge.} Core, adjacent and transfer are primary attack/audit scopes. A and D flag documented audit and defense contributions. C, E, H, N and P denote cache, execution, hardware, network and private inference. State requires shared state or batching. Host and GPU denote required co-residency. Persists means the path can survive tenant removal. Recovery and Class indicate content or class inference without established user attribution. Link requires supplied linkage. Unclear means attribution is unestablished. None means no matched prior. Uniform denotes the $1/116$ reference. A dash marks an unassessed or inapplicable field.\par\normalsize
+\clearpage
+\begin{apptable}
+\caption{Security evidence, rows 44--64 of 86. The index follows the bibliography.}
 \label{tab:master-taxonomy-3}
-\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}rL{.05\textwidth}L{.18\textwidth}L{.07\textwidth}L{.08\textwidth}L{.13\textwidth}L{.06\textwidth}L{.13\textwidth}L{.13\textwidth}Y@{}}
+\fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Study} & \textbf{Role} & \textbf{Scope} & \textbf{Variation source} & \textbf{Observer} & \textbf{Attribution} & \textbf{Isolation tier} & \textbf{Prior}\\
+\thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
 \midrule
-
-164 & r166 & Leaky Buddies & Attack/\allowbreak audit & Transferred primitive & hardware/\allowbreak isolation & A2 & Content recovery reported;\newline user attribution requires separate evidence & Shared accelerator & No matched prior\\
-165 & r167 & Encrypted VoIP Phrase Leakage & Attack/\allowbreak audit & Transferred primitive & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-166 & r168 & Web-\allowbreak App Side Channels & Attack/\allowbreak audit & Transferred primitive & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Content recovery reported;\newline user attribution requires separate evidence & Dedicated physical host & No matched prior\\
-167 & r169 & Voice-\allowbreak Assistant Fingerprinting & Attack/\allowbreak audit & Transferred primitive & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-168 & r170 & Athena & Attack/\allowbreak audit & Transferred primitive & network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-169 & r171 & Traffic Fingerprinting & Attack/\allowbreak audit & Transferred primitive & network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-170 & r172 & Robust WF Representation & Attack/\allowbreak audit & Transferred primitive & network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-172 & r174 & Website-\allowbreak Fingerprinting Assumptions & Attack/\allowbreak audit & Transferred primitive & network/\allowbreak delivery & A4 & Not established & Dedicated physical host & No matched prior\\
-173 & r175 & TCP Timestamp Timing & Attack/\allowbreak audit & Transferred primitive & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1 & Not established & Dedicated physical host & No matched prior\\
-174 & r176 & PlanetServe & Defense & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared scheduling/batch; network/delivery & -\allowbreak -\allowbreak \\
-176 & r178 & Time Protection & Defense & Defense & hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: shared hardware & -\allowbreak -\allowbreak \\
-177 & r179 & Cloud CPU Isolation & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: shared scheduling/batch; shared hardware & -\allowbreak -\allowbreak \\
-178 & r180 & TimeCache & Defense & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared hardware & -\allowbreak -\allowbreak \\
-179 & r181 & DAWG & Defense & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared scheduling/batch; shared hardware & -\allowbreak -\allowbreak \\
-180 & r182 & Chunked-\allowbreak Cache & Defense & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared hardware & -\allowbreak -\allowbreak \\
-181 & r183 & HybCache & Defense & Defense & state reuse/\allowbreak cache;\newline cryptographic/\allowbreak private inference & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; cryptographic/private inference & -\allowbreak -\allowbreak \\
-182 & r184 & Composable Cachelets & Defense & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared hardware & -\allowbreak -\allowbreak \\
-183 & r185 & LLC Cache-\allowbreak Coloring Defense & Defense & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; shared hardware & -\allowbreak -\allowbreak \\
-184 & r186 & Duppel & Defense & Defense & hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: shared hardware & -\allowbreak -\allowbreak \\
-185 & r187 & DAGguise & Defense & Defense & hardware/\allowbreak isolation & A2/\allowbreak A3 & N/\allowbreak A & Defense boundary: shared hardware & -\allowbreak -\allowbreak \\
-186 & r188 & GPUGuard & Defense & Defense & hardware/\allowbreak isolation & A2 & N/\allowbreak A & Defense boundary: shared hardware & -\allowbreak -\allowbreak \\
-187 & r189 & Embedding Side-\allowbreak Channel Protection & Defense & Defense & hardware/\allowbreak isolation & A2 & N/\allowbreak A & Defense boundary: shared hardware & -\allowbreak -\allowbreak \\
+163 & r165 & Spy in the GPU-\allowbreak box & Transfer & A & H & A2 & GPU & Unclear & None\\
+164 & r166 & Leaky Buddies & Transfer & A & H & A2 & GPU & Recovery & None\\
+165 & r167 & Encrypted VoIP Phrase Leakage & Transfer & A & E+N & A4 & Persists & Unclear & None\\
+166 & r168 & Web-\allowbreak App Side Channels & Transfer & A & E+N & A4 & Persists & Recovery & None\\
+167 & r169 & Voice-\allowbreak Assistant Fingerprinting & Transfer & A & E+N & A4 & Persists & Unclear & None\\
+168 & r170 & Athena & Transfer & A & N & A4 & Persists & Unclear & None\\
+\addlinespace[2pt]
+169 & r171 & Traffic Fingerprinting & Transfer & A & N & A4 & Persists & Unclear & None\\
+170 & r172 & Robust WF Representation & Transfer & A & N & A4 & Persists & Unclear & None\\
+171 & r173 & Critical Evaluation of WF & Transfer & A & N & A4 & Persists & Unclear & None\\
+172 & r174 & WF Assumptions Revisited & Transfer & A & N & A4 & Persists & Unclear & None\\
+173 & r175 & TCP Timestamp Timing & Transfer & A & E+N & A1 & Persists & Unclear & None\\
+174 & r176 & PlanetServe & Defense & D & C+E+N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+176 & r178 & Time Protection & Defense & D & H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+177 & r179 & Cloud CPU Isolation & Defense & D & E+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+178 & r180 & TimeCache & Defense & D & C+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+179 & r181 & DAWG & Defense & D & C+E+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+180 & r182 & Chunked-\allowbreak Cache & Defense & D & C+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+181 & r183 & HybCache & Defense & D & C+P & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+182 & r184 & Composable Cachelets & Defense & D & C+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+183 & r185 & LLC Cache-\allowbreak Coloring Defense & Defense & D & C+H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+184 & r186 & Duppel & Defense & D & H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
 \bottomrule
 \end{tabularx}
-\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated. For defense rows, `Defense boundary' is an analytical mapping from the row's variation source. It does not imply that the row appears in the representative defense table.}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Security-evidence taxonomy (records 67--85 of 85; generated from the canonical 210-record source)}
+\end{apptable}
+\begin{apptable}
+\caption{Security evidence, rows 65--86 of 86. The index follows the bibliography.}
 \label{tab:master-taxonomy-4}
-\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}rL{.05\textwidth}L{.18\textwidth}L{.07\textwidth}L{.08\textwidth}L{.13\textwidth}L{.06\textwidth}L{.13\textwidth}L{.13\textwidth}Y@{}}
+\fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Study} & \textbf{Role} & \textbf{Scope} & \textbf{Variation source} & \textbf{Observer} & \textbf{Attribution} & \textbf{Isolation tier} & \textbf{Prior}\\
+\thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
 \midrule
-
-188 & r190 & Traffic Morphing & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-191 & r193 & Efficient WF Defense & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: shared scheduling/batch; network/delivery & -\allowbreak -\allowbreak \\
-192 & r194 & Walkie-\allowbreak Talkie & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-193 & r195 & Surakav & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-194 & r196 & RegulaTor & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: shared scheduling/batch; network/delivery & -\allowbreak -\allowbreak \\
-195 & r197 & Zero-\allowbreak Delay WF Defense & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: shared scheduling/batch; network/delivery & -\allowbreak -\allowbreak \\
-196 & r198 & Application-\allowbreak Layer WF Defense & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-197 & r199 & QCSD & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-198 & r200 & Constrained Object Padding & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-199 & r201 & TEE Stream Side-\allowbreak Channel Mitigation & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation;\newline network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: shared scheduling/batch; shared hardware; network/delivery & -\allowbreak -\allowbreak \\
-200 & r202 & Predictive Timing Mitigation & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution & A4 & N/\allowbreak A & Defense boundary: shared scheduling/batch & -\allowbreak -\allowbreak \\
-201 & r203 & Quantitative Timing Mitigation & Defense & Defense & scheduling/\allowbreak input-\allowbreak dependent execution & A4 & N/\allowbreak A & Defense boundary: shared scheduling/batch & -\allowbreak -\allowbreak \\
-202 & r204 & FRUGAL & Defense & Defense & network/\allowbreak delivery & A4 & N/\allowbreak A & Defense boundary: network/delivery & -\allowbreak -\allowbreak \\
-203 & r205 & SMASH & Defense & Defense & cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: cryptographic/private inference & -\allowbreak -\allowbreak \\
-204 & r206 & BumbleBee & Defense & Defense & cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: cryptographic/private inference & -\allowbreak -\allowbreak \\
-205 & r207 & Nimbus & Defense & Defense & cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: cryptographic/private inference & -\allowbreak -\allowbreak \\
-206 & r208 & Hybrid CKKS/\allowbreak MPC Inference & Defense & Defense & cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: cryptographic/private inference & -\allowbreak -\allowbreak \\
-207 & r209 & MPCache & Defense & Defense & state reuse/\allowbreak cache;\newline cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; cryptographic/private inference & -\allowbreak -\allowbreak \\
-208 & r210 & Cachemir & Defense & Defense & state reuse/\allowbreak cache;\newline cryptographic/\allowbreak private inference & A3 & N/\allowbreak A & Defense boundary: cross-tenant state/batch; cryptographic/private inference & -\allowbreak -\allowbreak \\
+185 & r187 & DAGguise & Defense & D & H & A2/\allowbreak A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+186 & r188 & GPUGuard & Defense & D & H & A2 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+187 & r189 & Embedding Protection & Defense & D & H & A2 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+188 & r190 & Traffic Morphing & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+191 & r193 & Efficient WF Defense & Defense & D & E+N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+192 & r194 & Walkie-\allowbreak Talkie & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+193 & r195 & Surakav & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+194 & r196 & RegulaTor & Defense & D & E+N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+195 & r197 & Zero-\allowbreak Delay WF Defense & Defense & D & E+N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+196 & r198 & Application-\allowbreak Layer WF Defense & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+197 & r199 & QCSD & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+198 & r200 & Constrained Object Padding & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+199 & r201 & TEE Stream Mitigation & Defense & D & E+H+N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+200 & r202 & Predictive Timing Mitigation & Defense & D & E & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+201 & r203 & Quantitative Timing Control & Defense & D & E & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+202 & r204 & FRUGAL & Defense & D & N & A4 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+203 & r205 & SMASH & Defense & D & P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+204 & r206 & BumbleBee & Defense & D & P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+\addlinespace[2pt]
+205 & r207 & Nimbus & Defense & D & P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+206 & r208 & Hybrid CKKS/\allowbreak MPC Inference & Defense & D & P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+207 & r209 & MPCache & Defense & D & C+P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
+208 & r210 & Cachemir & Defense & D & C+P & A3 & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak  & -\allowbreak -\allowbreak \\
 \bottomrule
 \end{tabularx}
-\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated. For defense rows, `Defense boundary' is an analytical mapping from the row's variation source. It does not imply that the row appears in the representative defense table.}
-\end{table*}
+\end{apptable}
+\par\smallskip\footnotesize\noindent
+\textbf{Reading the bridge.} Core, adjacent and transfer are primary attack/audit scopes. A and D flag documented audit and defense contributions. C, E, H, N and P denote cache, execution, hardware, network and private inference. State requires shared state or batching. Host and GPU denote required co-residency. Persists means the path can survive tenant removal. Recovery and Class indicate content or class inference without established user attribution. Link requires supplied linkage. Unclear means attribution is unestablished. None means no matched prior. Uniform denotes the $1/116$ reference. A dash marks an unassessed or inapplicable field.\par\normalsize

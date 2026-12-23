@@ -1,19 +1,17 @@
-# 最新修订交付物
+# SoK on side channels in multi-tenant LLM serving
 
-本目录包含按审计意见完成的匿名双盲版本、源文件和一致性检查材料。
+[Manuscript](sok_en_v9_latest.pdf) · [Source and tables](sok_en_v9_latest_source.zip) · [Reproduction guide](README_SOURCE.md)
 
-- `source_latest/sok_en_v9_latest.pdf` 是最新修订 PDF
-- `source_latest/sok_en_v9_latest_source.zip` 是 LaTeX 源文件、附录矩阵、校验脚本和计算数据
-- `source_latest/p1_1_master_coded_taxonomy.csv` 是 210 条 canonical coding matrix
-- `source_latest/p1_1_security_evidence_subset.csv` 是从同一 canonical source 生成的 85 条 security-evidence 子集
-- `source_latest/p1_2_calculation_summary.csv` 是 MoEcho 条件先验敏感性汇总
-- `final_consistency_check.md` 是最终一致性检查报告
-- `modification_comparison.md` 是评审问题逐项处理结果
+Run python verify.py with Python 3.10 or later. The script uses the standard library and checks derived files in a temporary directory. The optional PDF checks are described in the reproduction guide.
 
-编码流程为两名编码者使用统一 codebook 独立编码 210 条 archival records。Cohen's kappa 使用仲裁前标签计算，最终矩阵使用仲裁后的标签。SparSEEty 在第二编码文件中保留为 `r27`，但作为 horizon signal 排除在 210 条和 κ 计算之外。当前 Counterfactual verdict 的 κ 为 0.962。canonical source 不含 `r64`，不人为补造该编号。
+| Material | Contents |
+|---|---|
+| [Full coding matrix](p1_1_210_coding_matrix.csv) | 210 bibliographic records, including three accepted papers awaiting proceedings. |
+| [Security evidence](p1_1_security_evidence_subset.csv) | 39 audits or attack papers, 44 defenses and three boundary benchmarks. |
+| [Ratings](interrater_agreement_results.csv) | Raw and normalized agreement on six fields in five strata. |
+| [Label dictionary](interrater_codebook.csv) | Every observed label and its normalized form for paired records. |
+| [Post-adjudication review](post_adjudication_changes.csv) | Changes to one study after the initial adjudication. |
+| [Secondary calibration](secondary_calibration_results.json) | Exact binomial intervals, conditional sensitivity bounds and nominal ROC diagnostics. |
+| [Reference metadata](reference_metadata.csv) | Bibliography mapping, persistent links and pagination status. |
 
-论文中的 Supplementary Materials 使用匿名链接
-
-`https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/`
-
-P1-2 的 matched prior-only baseline 仍不可获得，论文只报告 conditional prior-sensitivity bounds。三项原位评测协议仍属于 future work，没有被写成已完成实验。
+Removing the three pending papers leaves 207 publications, 83 security records and the same 11 core paths. Nine horizon signals remain outside all archival denominators. No matched prior-only predictions for the 2,000 evaluation examples were available.

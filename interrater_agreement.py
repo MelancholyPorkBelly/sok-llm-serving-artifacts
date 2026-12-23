@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FIRST_PATH = ROOT / 'p1_1_master_coded_taxonomy.csv'
+FIRST_PATH = ROOT / 'first_coder_ratings.csv'
 SECOND_PATH = ROOT / 'p1_1_second_coder_raw_211.csv'
 CODEBOOK_PATH = ROOT / 'interrater_codebook.csv'
 RESULTS_CSV = ROOT / 'interrater_agreement_results.csv'
@@ -29,83 +29,84 @@ def load_codebook(path: Path) -> dict[tuple[str, str], str]:
     with path.open(encoding='utf-8-sig', newline='') as f:
         return {(r['field'], r['raw_label']): r['normalized_label'] for r in csv.DictReader(f)}
 
-def normalize(field: str, value: str, codebook: dict[tuple[str, str], str]) -> str:
-    return codebook.get((field, value), value)
 
-def cohens_kappa(a: list[str], b: list[str]) -> tuple[float, float]:
-    if len(a) != len(b) or not a:
-        raise ValueError('ratings must have the same non-zero length')
+def metrics(a, b):
     n = len(a)
-    po = sum(x == y for x, y in zip(a, b)) / n
-    counts_a = Counter(a)
-    counts_b = Counter(b)
-    pe = sum((counts_a[label] / n) * (counts_b[label] / n)
-             for label in set(counts_a) | set(counts_b))
-    kappa = (po - pe) / (1 - pe) if pe != 1 else 1.0
-    return po, kappa
+    assert n == len(b) and n > 0
+    ca, cb = Counter(a), Counter(b)
+    eq = sum(x == y for x, y in zip(a, b))
+    expected = sum(v * cb[k] for k, v in ca.items())
+    denominator = n*n - expected
+    return dict(matches=eq, agreement=eq/n, expected=expected/(n*n),
+                kappa=(n*eq-expected)/denominator if denominator else None,
+                categories_a=len(ca), categories_b=len(cb),
+                constant_margin=min(len(ca), len(cb)) == 1,
+                margins_a=ca, margins_b=cb)
 
-first = {r['cite_key']: r for r in read_csv(FIRST_PATH)}
-second = {r['source_key']: r for r in read_csv(SECOND_PATH)}
+def indexed(path, key, n):
+    records = read_csv(path)
+    by_key = {r[key]:r for r in records}
+    assert len(records) == len(by_key) == n
+    return by_key
+
+def export(path, data):
+    with path.open('w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=data[0].keys())
+        w.writeheader()
+        w.writerows(data)
+
+first = indexed(FIRST_PATH, 'cite_key', 210)
+second = indexed(SECOND_PATH, 'source_key', 211)
+final = indexed(ROOT/'p1_1_master_coded_taxonomy.csv', 'cite_key', 210)
+assert set(first) == set(final) == set(second) - {'r27'}
 codebook = load_codebook(CODEBOOK_PATH)
-if 'r27' not in second:
-    raise AssertionError('second coder file must contain r27 for explicit exclusion')
-second_for_kappa = {k: v for k, v in second.items() if k != 'r27'}
-keys = sorted(set(first) & set(second_for_kappa), key=lambda key: int(key[1:]))
-if len(first) != 210 or len(second) != 211 or len(keys) != 210:
-    raise AssertionError(f'expected first=210, second=211, common=210, got {len(first)}, {len(second)}, {len(keys)}')
-
-results = []
-disagreements = []
-for display_name, field in FIELDS.items():
-    raw_a = [first[key][field] for key in keys]
-    raw_b = [second_for_kappa[key][field] for key in keys]
-    norm_a = [normalize(field, value, codebook) for value in raw_a]
-    norm_b = [normalize(field, value, codebook) for value in raw_b]
-    raw_agreement, raw_kappa = cohens_kappa(raw_a, raw_b)
-    norm_agreement, norm_kappa = cohens_kappa(norm_a, norm_b)
-    results.append({
-        'field': display_name,
-        'field_key': field,
-        'common_records': len(keys),
-        'raw_agreement_rate': raw_agreement,
-        'raw_cohens_kappa': raw_kappa,
-        'normalized_agreement_rate': norm_agreement,
-        'normalized_cohens_kappa': norm_kappa,
-        'raw_agreement_percent': round(raw_agreement * 100, 1),
-        'normalized_agreement_percent': round(norm_agreement * 100, 1),
-        'normalized_cohens_kappa_3dp': round(norm_kappa, 3),
-    })
-    for key, ra, rb, na, nb in zip(keys, raw_a, raw_b, norm_a, norm_b):
-        if na != nb:
-            disagreements.append({
-                'source_key': key,
-                'field': display_name,
-                'field_key': field,
-                'coder_1_label': ra,
-                'coder_2_label': rb,
-                'normalized_coder_1_label': na,
-                'normalized_coder_2_label': nb,
-            })
-
-with RESULTS_CSV.open('w', encoding='utf-8-sig', newline='') as f:
-    writer = csv.DictWriter(f, fieldnames=list(results[0]))
-    writer.writeheader(); writer.writerows(results)
-with DIFF_CSV.open('w', encoding='utf-8-sig', newline='') as f:
-    writer = csv.DictWriter(f, fieldnames=list(disagreements[0]))
-    writer.writeheader(); writer.writerows(disagreements)
-summary = {
-    'first_rows': len(first),
-    'second_rows': len(second),
-    'common_rows': len(keys),
-    'excluded_horizon_keys': ['r27'],
-    'missing_source_key': 'r64',
-    'results': results,
-    'normalized_disagreements': len(disagreements),
-}
-RESULTS_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding='utf-8')
-print(f'first coder rows = {len(first)}')
-print(f'second coder rows = {len(second)}')
-print(f'common records = {len(keys)}')
-print('excluded horizon key = r27')
-for result in results:
-    print(f"{result['field']}: {result['normalized_agreement_percent']:.1f}% agreement, kappa={result['normalized_cohens_kappa_3dp']:.3f}")
+assert set(codebook) == {(f, r[k][f]) for f in FIELDS.values() for k in first for r in (first, second)}
+def subsets(data):
+    attacks = [k for k in data if data[k]['role_in_sok']=='attack/audit']
+    security = [k for k in data if k in attacks or data[k]['role_in_sok']=='defense'
+                or k in {'r146','r149','r152'}]
+    return security, attacks
+before, attacks = subsets(first)
+after, revised = subsets(final)
+assert set(after)-set(before)==set(revised)-set(attacks)=={'r173'}
+groups = {'All': list(first), 'Original security': before, 'Original audits': attacks,
+          'Final security': after, 'Final audits': revised}
+assert list(map(len,groups.values())) == [210,85,38,86,39]
+results, differences, flat = [], [], []
+for name, keys in groups.items():
+    for display, f in FIELDS.items():
+        a, b = [[r[k][f] for k in keys] for r in (first,second)]
+        na, nb = [[codebook[f,x] for x in col] for col in (a,b)]
+        raw, norm = metrics(a,b), metrics(na,nb)
+        item = dict(stratum=name, field=display, field_key=f, n=len(keys))
+        results.append(dict(**item, raw=raw, normalized=norm))
+        flat.append(dict(**item, **{p+'_'+k:v for p,out in [('raw',raw),('normalized',norm)]
+                                    for k,v in out.items() if not k.startswith('margins')}))
+        if name=='All':
+            for k,x,y,nx,ny in zip(keys,a,b,na,nb):
+                if nx!=ny:
+                    differences.append(dict(source_key=k,field=display,field_key=f,
+                        coder_1_label=x,coder_2_label=y,normalized_coder_1_label=nx,
+                        normalized_coder_2_label=ny))
+export(RESULTS_CSV, flat)
+export(DIFF_CSV, differences)
+summary=dict(archival=210, excluded=['r27'], normalized_disagreements=len(differences),
+             records_with_disagreements=len({d['source_key'] for d in differences}),
+             results=results)
+RESULTS_JSON.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+def pair(m):
+    k = 'NA' if m['kappa'] is None else f"{m['kappa']:.3f}"
+    if m['constant_margin'] and k!='NA':
+        k += r'^{*}'
+    return f"{100*m['agreement']:.1f}"+r'\% / $'+k+'$'
+lines=[]
+for i, display in enumerate(FIELDS):
+    vals=[r for r in results if r['field']==display]
+    if i: lines.append(r'\addlinespace[2pt]')
+    for mode in ['raw','normalized']:
+        title = display if mode=='raw' else ''
+        lines.append(' & '.join([title, 'Raw' if mode=='raw' else 'Mapped']+
+                     [pair(v[mode]) for v in vals])+r'\\')
+(ROOT/'agreement_rows.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+print('Pre-adjudication agreement: 5 strata x 6 fields x 2 scales;',len(differences),
+      'differences across',summary['records_with_disagreements'],'records')

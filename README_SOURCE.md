@@ -1,19 +1,34 @@
-# English SoK Source (v9)
+# Reproducing the paper
 
-This directory contains the English LaTeX source, generated appendix tables, and reproducibility checks for the revised manuscript. The archival corpus contains 210 published or formally accepted works selected under the inclusion rule stated in Section II. Nine non-archival preprints are tracked separately as horizon signals and are excluded from the 210-record denominator.
+The release covers the 210 publications in the bibliography and nine horizon signals as of 15 December 2026. The paper is anonymous. Its data files use local library numbers as provenance identifiers. Copyrighted source PDFs and user-specific paths are excluded.
 
-The source compiles with:
+## Run the checks
 
-```powershell
-tectonic --outdir .. sok_en_v9.tex
-```
+From the extracted directory with Python 3.10 or newer, run `python verify.py`. Only the standard library is required. This command rebuilds all generated CSV, JSON and LaTeX tables in a temporary directory, reruns the data and citation checks, compares the numerical tables with the manuscript and checks the saved outputs for drift. It does not rerun primary experiments. A successful run ends with `PASS: data, references, ratings and numerical tables reproduced.`
 
-The canonical source is `p1_1_master_coded_taxonomy.csv`, which contains 210 unique records and the required coding fields. `generate_appendices.py` deterministically generates the 85-row security-evidence subset and both appendix table families from that single source. `check_records.py` verifies row counts, required fields, schemas, role counts, P1-2 attribution corrections, and the missing `r64` source key. `citation_audit.py` recomputes 127 substantive-prose archival citations and 83 display-only archival citations. It also verifies the nine separately listed horizon signals and confirms that `r27` is not used as a numbered archival citation. `secondary_calibration.py` regenerates the MoEcho calculation summary and the ten-curve Pang ROC JSON.
+To rebuild the paper, run `tectonic -X compile sok_en_v9.tex --keep-logs --keep-intermediates`. This produces `sok_en_v9.pdf`. The figure PDFs are included. The optional layout test uses pypdf and pdfplumber. Run `python verify_pdf.py sok_en_v9.pdf` on the rebuilt PDF. For the release PDF use its full filename instead. The layout test is specific to this 29-page release and supplements visual review.
 
-Two coders independently coded the 210 archival records using a shared codebook. Cohen's kappa is computed from the pre-adjudication labels after collapsing semantically equivalent labels. Disagreements are recorded in `interrater_disagreements.csv`, resolved in `adjudication_log.csv`, and the adjudicated labels generate the final canonical taxonomy and aggregate counts. The excluded horizon signal SparSEEty is retained in the second-coder file as `r27` but is excluded from the 210-record agreement calculation. The current pre-adjudication results are Role 0.948, Scope class 0.957, Counterfactual verdict 0.962, Attribution status 0.894, Prior-baseline status 0.922, and Observer tier 0.865. These values are reported as agreement diagnostics, not as post-adjudication agreement.
+## Data sources
 
-Appendix A contains the 85-row security-evidence bridge followed by a compact role-grouped index of the 210-row corpus. The complete row-level matrix remains in the canonical CSV. The presentation index is continuous from 1 to 210. Source keys are preserved. The source corpus has no `r64`, so the key sequence resumes at `r65` from record index 64.
+| Input | Use |
+|---|---|
+| p1_1_master_coded_taxonomy.csv | Canonical 210-row matrix after adjudication and subsequent source review. |
+| p1_1_topic_tags.csv | Semantic analytical domains for Table I. The 250 assignments overlap. They are distinct from the mechanism field variation_source. |
+| corpus.csv, p1_1_acceptance_ledger.csv, reference_metadata.csv | Bibliographic identifiers, evidence of publication or acceptance, verified pagination and local PDF lengths. |
+| first_coder_ratings.csv | Six unmodified rating fields and key from the 210-record matrix preceding the second-coder comparison. |
+| p1_1_second_coder_raw_211.csv | Original second ratings. p1_1_second_coder_raw.csv is an identical compatibility copy. Historical indices and candidate venues in this file have no effect on final membership. |
+| interrater_codebook.csv | All 52 field and label combinations across the paired inputs, including 40 identity mappings. |
+| adjudication_log.csv, post_adjudication_changes.csv | 63 normalized disagreements across 39 papers and the subsequent review of r173. |
+| observations.csv, defense_evidence.csv | Selected claims. Multiple observations per paper are possible. Horizon observations lack a numbered reference. |
+| horizon_signals.tex | Nine non-archival signals. Two related signals share one printed row. |
 
-The paper reports no new primary experiments. Quantitative values are transcribed from cited primary studies. Secondary statistical calibrations are limited to published counts and ROC values. Raw MoEcho Wilson intervals are distinguished from uniform-shifted prior-sensitivity intervals. The Pang appendix transcribes all ten isolated AUC values available in Figure 3. Matched prior-only predictions for the same 2,000 MoEcho traces remain unavailable, so P1-2 reports conditional prior-sensitivity bounds and does not claim a matched empirical baseline. The three proposed open evaluation protocols remain unvalidated in an in-situ serving experiment and are stated as future work.
+The continuous manuscript_ref runs from 1 to 210. The stable cite_key joins to source_key in the second file. Keys r1 through r26 match the index directly. Indices 27 through 62 map to r28 through r63 and indices 63 through 210 map to r65 through r212. SparSEEty (r27) is a horizon signal. The original key sequence contains no r64. A raw second-coder venue label does not verify acceptance.
 
-Supplementary materials: https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/
+## Regenerating outputs after an intentional data change
+
+1. Run generate_appendices.py to export p1_1_210_coding_matrix.csv, p1_1_security_evidence_subset.csv, its compatibility copy p1_1_master_taxonomy_attack_defense.csv and the printed bridge in en_master_taxonomy.tex. The bridge contains all attacks or audits, all defenses and the three boundary benchmarks r146, r149 and r152. The A and D flags encode documented contributions. A blank is unassessed. These flags are not an exhaustive negative screen.
+2. Run interrater_agreement.py for the pre-adjudication statistics, marginal counts, disagreements and agreement_rows.tex. Original group membership uses the first coder. Final membership adds r173 to the two affected subsets. Both analyses use the same independent ratings. A constant margin is flagged and expected agreement of one makes kappa undefined.
+3. Run secondary_calibration.py for secondary_calibration_results.json and p1_2_calculation_summary.csv. Table XII uses six binomial intervals. Table XXI reconstructs counts from rounded percentages. Table XXII uses ten figure AUCs under a nominal independent-probe model. Neither paired prior predictions nor time-ordered probes are available.
+4. Run verify.py before building the PDF. It also calls check_records.py, citation_audit.py and reviewer_issue_audit.py.
+
+The citation audit counts each unique key in prose once. A key seen in both prose and displays belongs to the prose category. Source PDF lengths explicitly labeled in the bibliography are separate from verified proceedings pagination. Links in a title can be clicked in the PDF.
