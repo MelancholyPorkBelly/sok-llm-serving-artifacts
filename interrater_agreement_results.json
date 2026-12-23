@@ -1,0 +1,84 @@
+{
+  "first_rows": 210,
+  "second_rows": 211,
+  "common_rows": 210,
+  "excluded_horizon_keys": [
+    "r27"
+  ],
+  "missing_source_key": "r64",
+  "results": [
+    {
+      "field": "Role",
+      "field_key": "role_in_sok",
+      "common_records": 210,
+      "raw_agreement_rate": 0.9666666666666667,
+      "raw_cohens_kappa": 0.9483521888834235,
+      "normalized_agreement_rate": 0.9666666666666667,
+      "normalized_cohens_kappa": 0.9483521888834235,
+      "raw_agreement_percent": 96.7,
+      "normalized_agreement_percent": 96.7,
+      "normalized_cohens_kappa_3dp": 0.948
+    },
+    {
+      "field": "Scope class",
+      "field_key": "scope_class",
+      "common_records": 210,
+      "raw_agreement_rate": 0.9380952380952381,
+      "raw_cohens_kappa": 0.9067304407242911,
+      "normalized_agreement_rate": 0.9714285714285714,
+      "normalized_cohens_kappa": 0.9568803257930938,
+      "raw_agreement_percent": 93.8,
+      "normalized_agreement_percent": 97.1,
+      "normalized_cohens_kappa_3dp": 0.957
+    },
+    {
+      "field": "Counterfactual verdict",
+      "field_key": "counterfactual_verdict",
+      "common_records": 210,
+      "raw_agreement_rate": 0.20952380952380953,
+      "raw_cohens_kappa": 0.20102679287662442,
+      "normalized_agreement_rate": 0.9761904761904762,
+      "normalized_cohens_kappa": 0.9624463519313304,
+      "raw_agreement_percent": 21.0,
+      "normalized_agreement_percent": 97.6,
+      "normalized_cohens_kappa_3dp": 0.962
+    },
+    {
+      "field": "Attribution status",
+      "field_key": "attribution_status",
+      "common_records": 210,
+      "raw_agreement_rate": 0.8428571428571429,
+      "raw_cohens_kappa": 0.7699585062240665,
+      "normalized_agreement_rate": 0.9333333333333333,
+      "normalized_cohens_kappa": 0.8937400607199654,
+      "raw_agreement_percent": 84.3,
+      "normalized_agreement_percent": 93.3,
+      "normalized_cohens_kappa_3dp": 0.894
+    },
+    {
+      "field": "Prior-baseline status",
+      "field_key": "prior_baseline_status",
+      "common_records": 210,
+      "raw_agreement_rate": 0.861904761904762,
+      "raw_cohens_kappa": 0.7927090779127949,
+      "normalized_agreement_rate": 0.9523809523809523,
+      "normalized_cohens_kappa": 0.9223344058582047,
+      "raw_agreement_percent": 86.2,
+      "normalized_agreement_percent": 95.2,
+      "normalized_cohens_kappa_3dp": 0.922
+    },
+    {
+      "field": "Observer tier",
+      "field_key": "observer_tier",
+      "common_records": 210,
+      "raw_agreement_rate": 0.9,
+      "raw_cohens_kappa": 0.8648400147112911,
+      "normalized_agreement_rate": 0.9,
+      "normalized_cohens_kappa": 0.8648400147112911,
+      "raw_agreement_percent": 90.0,
+      "normalized_agreement_percent": 90.0,
+      "normalized_cohens_kappa_3dp": 0.865
+    }
+  ],
+  "normalized_disagreements": 63
+}

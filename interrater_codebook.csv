@@ -1,0 +1,14 @@
+﻿field,raw_label,normalized_label
+scope_class,Survey / systematization context,Survey / SoK context
+counterfactual_verdict,Not assessed (mechanism/background),Not assessed/background
+counterfactual_verdict,Not applicable (mechanism/performance study),Not assessed/background
+counterfactual_verdict,Not assessed (survey/SoK),Not assessed/background
+counterfactual_verdict,Not applicable (survey/SoK),Not assessed/background
+counterfactual_verdict,Not applicable (defense evaluation),Not applicable/defense
+counterfactual_verdict,Not applicable (defense study),Not applicable/defense
+counterfactual_verdict,Requires Shared Host / Dedicated Accelerator,Requires Shared Host / Dedicated Accelerator
+counterfactual_verdict,Requires Shared Host or Accelerator,Requires Shared Host / Dedicated Accelerator
+attribution_status,Not assessed (background record),Not assessed/background
+attribution_status,Not applicable (mechanism/performance study),Not assessed/background
+prior_baseline_status,Not assessed (background record),Not assessed/background
+prior_baseline_status,Not applicable (mechanism/performance study),Not assessed/background

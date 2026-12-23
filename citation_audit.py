@@ -4,10 +4,21 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 BODY_FILES = ['en123.tex', 'en45.tex', 'en67.tex', 'en810.tex', 'en_evidence.tex', 'en_defenses.tex']
+HORIZON_IDENTIFIERS = [
+    'arXiv:2411.01076',
+    'arXiv:2410.17175',
+    'arXiv:2410.22884',
+    'arXiv:2412.15431',
+    'arXiv:2511.03675',
+    'IACR ePrint 2025/167',
+    'arXiv:2608.02995',
+    'arXiv:2508.08438',
+    'arXiv:2608.20732',
+]
 
 
 def display_intervals(text: str):
-    """Return all table/figure environments, including their notes and captions."""
+    """Return all table/figure environments, including captions and notes."""
     intervals = []
     for env in ('table', 'figure'):
         for match in re.finditer(r'\\begin\{' + env + r'\*?\}', text):
@@ -34,15 +45,19 @@ for name in BODY_FILES:
             if not in_display:
                 substantive_keys.add(key)
 
-horizon_signals = {'r27'}
+horizon_text = (ROOT / 'horizon_signals.tex').read_text(encoding='utf-8')
+missing_horizon = [identifier for identifier in HORIZON_IDENTIFIERS if identifier not in horizon_text]
+assert not missing_horizon, f'missing horizon identifiers: {missing_horizon}'
+assert '\\cite{r27}' not in ''.join((ROOT / name).read_text(encoding='utf-8') for name in BODY_FILES)
+assert '\\bibitem{r27}' not in (ROOT / 'references.tex').read_text(encoding='utf-8')
+
 display_only = all_keys - substantive_keys
-archival_substantive = substantive_keys - horizon_signals
-archival_display_only = display_only - horizon_signals
-assert len(all_keys) == 211, len(all_keys)
-assert len(archival_substantive) == 127, len(archival_substantive)
-assert len(archival_display_only) == 83, len(archival_display_only)
+assert len(all_keys) == 210, len(all_keys)
+assert len(substantive_keys) == 127, len(substantive_keys)
 assert len(display_only) == 83, len(display_only)
-print(f'all cited keys = {len(all_keys)} (210 archival + 1 horizon signal)')
-print(f'substantive-prose archival keys = {len(archival_substantive)}')
-print(f'display-only archival keys = {len(archival_display_only)}')
+print(f'all cited archival keys = {len(all_keys)}')
+print(f'horizon signals tracked separately = {len(HORIZON_IDENTIFIERS)}')
+print(f'substantive-prose archival keys = {len(substantive_keys)}')
+print(f'display-only archival keys = {len(display_only)}')
+print('r27 numbered archival citation = absent')
 print('counting rule = citations inside tables/figures/notes are display-only; all others are substantive prose')

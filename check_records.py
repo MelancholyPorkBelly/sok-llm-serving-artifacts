@@ -16,6 +16,8 @@ matrix = read_csv('p1_1_210_coding_matrix.csv')
 subset_name = 'p1_1_security_evidence_subset.csv' if (ROOT / 'p1_1_security_evidence_subset.csv').exists() else 'p1_1_master_taxonomy_attack_defense.csv'
 subset = read_csv(subset_name)
 summary = read_csv('p1_2_calculation_summary.csv')
+second = read_csv('p1_1_second_coder_raw_211.csv')
+agreement = read_csv('interrater_agreement_results.csv')
 
 required = {
     'manuscript_ref', 'cite_key', 'variation_source', 'observer_tier',
@@ -59,6 +61,13 @@ assert source_keys[26:62] == [f'r{i}' for i in range(28, 64)]
 assert source_keys[62:] == [f'r{i}' for i in range(65, 213)]
 assert 'r27' not in source_keys
 
+assert len(second) == 211, len(second)
+assert len({r['source_key'] for r in second}) == 211
+assert 'r27' in {r['source_key'] for r in second}
+assert 'r64' not in {r['source_key'] for r in second}
+assert len(agreement) == 6, len(agreement)
+assert {r['field'] for r in agreement} == {'Role', 'Scope class', 'Counterfactual verdict', 'Attribution status', 'Prior-baseline status', 'Observer tier'}
+assert all(float(r['normalized_agreement_percent']) > 0 for r in agreement)
 assert len(summary) == 4, len(summary)
 assert {'condition', 'n', 'correct', 'm1', 'raw_wilson_ci_m1', 'conditional_m0', 'delta_m', 'uniform_shifted_interval', 'status'} <= set(summary[0])
 
@@ -73,3 +82,5 @@ print('source-key shift starts at record index 64')
 print('field schemas identical = true')
 print('MoEcho table = tab:calculation-details conditional calculation; Pang table = tab:pang-ten-curves')
 print('P1-2 placeholders = 0; bridge attribution column = present')
+print('second coder rows = 211; common records for kappa = 210; excluded r27 = true')
+print('inter-rater agreement results = present')

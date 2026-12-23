@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Horizon Signals tracked separately from the 210-record archival corpus}
+\label{tab:horizon-signals}
+\small
+\begin{tabularx}{\textwidth}{@{}L{.26\textwidth}L{.18\textwidth}L{.18\textwidth}Y@{}}
+\toprule
+\textbf{Signal} & \textbf{Identifier} & \textbf{Focus} & \textbf{Archival status and treatment}\\
+\midrule
+Wei et al. & arXiv:2411.01076 & Speculative-decoding packet channels & Non-archival preprint. Tracked as a mechanism-matched horizon signal.\\
+Carlini and Nasr & arXiv:2410.17175 & Remote timing under speculative decoding and dynamic batching & Non-archival preprint. Excluded from the 210-record denominator.\\
+Yona et al. & arXiv:2410.22884 & Co-batched MoE prompt extraction & Non-archival preprint. Tracked as a sparse-execution horizon signal.\\
+Zhang et al. & arXiv:2412.15431 & Output-token-count timing & Non-archival preprint. Discussed with autoregressive timing rather than speculative decoding.\\
+McDonald and Bar Or; Soleimani et al. & arXiv:2511.03675; IACR ePrint 2025/167 & Encrypted streaming topic inference & Non-archival signals. Tracked as network-delivery horizon evidence.\\
+Jo et al. & arXiv:2608.02995 & SparSEEty sparse-execution host traces & NDSS 2027 acceptance was not publicly verifiable at the manuscript cutoff. Excluded from the archival corpus.\\
+Selective KV-Cache Sharing & arXiv:2508.08438 & Selective cache isolation defense & Non-archival defense preprint. Tracked as a representative defense signal.\\
+API Reseller Cache Dependencies & arXiv:2608.20732 & Prefix-cache dependencies in API reselling & Non-archival audit preprint. Tracked as a representative deployment signal.\\
+\bottomrule
+\end{tabularx}
+\tnote{The nine horizon signals are a representative selection rather than an exhaustive survey. The paired McDonald--Bar Or and Soleimani entries occupy one signal row because they address the same encrypted-streaming surface. None enters the 210-record archival denominator or the inter-rater calculation.}
+\end{table*}
