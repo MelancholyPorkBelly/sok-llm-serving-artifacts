@@ -38,7 +38,7 @@ Cross-layer timing & Predictive \& quantitative timing bounds & Predictive mitig
 Cryptographic & Malicious \& hybrid 2PC/CKKS Transformer inference & SMASH~\cite{r205}, BumbleBee~\cite{r206}, Nimbus~\cite{r207}, hybrid CKKS/MPC~\cite{r208} & Must specify whether sequence length, round counts, and termination remain visible\\
 \bottomrule
 \end{tabularx}
-\tnote{Systems in this map originate largely outside multi-tenant autoregressive LLM serving; their reported costs provide contextual bounds until evaluated against LLM serving workloads and protection units. Methodological WF defense-evaluation studies~\cite{r191,r192} are coded among the 11 benchmarks rather than the 44 defense-system records in Appendix~A.}
+\tnote{Systems in this map originate largely outside multi-tenant autoregressive LLM serving; their reported costs provide contextual bounds until evaluated against LLM serving workloads and protection units. Methodological WF defense-evaluation studies~\cite{r191,r192} are coded among the 11 benchmarks rather than the 44 defense-system records in Appendix~A. Guardian~\cite{r160} is retained here as a GPU-sharing intervention citation, while its canonical corpus role remains mechanism/performance and it is not counted among the 44 defense-system records.}
 \end{table*}
 
 \input{en_defenses}
@@ -66,7 +66,7 @@ None of the 39 audited attack or audit studies pairs its trace-enabled predictor
 Exact Clopper--Pearson 95\% CI & Gu et al.~\cite{r9}: 7/17 providers with global sharing & 41.2\% (95\% CI [18.4\%, 67.1\%]) & Wide interval due to $n=17$; prevalence estimates cannot be treated as tight population fractions\\
 Exact Clopper--Pearson 95\% CI & PromptPeek~\cite{r8}: 56/180 full cloze recoveries & 31.1\% (95\% CI [24.4\%, 38.4\%]) & Tighter interval on synthetic PromptBase cloze set; template-withheld unit differs from field recovery\\
 Exact Clopper--Pearson 95\% CI & TDXRay~\cite{r11}: 287/500 (Llama 3.2), 316/500 (Gemma 3) & 57.4\% [52.9\%, 61.8\%]; 63.2\% [58.8\%, 67.4\%] & High precision on single-observation SQuAD recovery under untrusted TDX host (A3) with GPT-5 nano cleanup\\
-Exact Clopper--Pearson 95\% CI & K\"uchler et al.~\cite{r38}: 269/663 attempted models & 40.6\% (95\% CI [36.8\%, 44.4\%]) overall; 269/630 = 42.7\% (Wilson 95\% CI [38.9\%, 46.6\%]) among completed cases & Substantial unintended cross-query batch interference across public ONNX models\\
+Exact Clopper--Pearson 95\% CI & K\"uchler et al.~\cite{r38}: 269/663 attempted models & 40.6\% (95\% CI [36.8\%, 44.4\%]) overall; 269/630 = 42.7\% (exact CP 95\% CI [38.8\%, 46.7\%]) among completed cases & Substantial unintended cross-query batch interference across public ONNX models\\
 \midrule
 Null-SE symmetric ROC audit & Pang et al.~\cite{r14} Fig.~3(b), 70B 4-tok ($n=1000$/grp): AUC 0.365 & $\text{AUC}_{\text{sym}} = 0.635$ [0.611, 0.659], $\text{SE}_0 = 0.0129$, $|z_0| = 10.45$ & Exceeds Bonferroni threshold ($2.81$); shows a nominal timing reversal or drift under the stated i.i.d. null, so $\text{AUC} < 0.5$ cannot by itself establish indistinguishability\\
 Null-SE symmetric ROC audit & Pang et al.~\cite{r14} Fig.~3(d), 13B 1-tok ($n=1000$/grp): AUC 0.391 & $\text{AUC}_{\text{sym}} = 0.609$ [0.584, 0.634], $\text{SE}_0 = 0.0129$, $|z_0| = 8.44$ & Confirms $>8.4\sigma$ residual distinguishability under score sign inversion\\
@@ -76,7 +76,7 @@ Prior-sensitivity gain bound & MoEcho~\cite{r5} Table~3, unstructured ($m_1=56.5
 Prior-sensitivity gain bound & MoEcho~\cite{r5} Table~3, templated ($m_1=99.9\%$, $n=2000$) & $+99.04$~pp [98.77, 99.11] vs.\ $1/116$; $\Delta m \le 74.9$~pp ($p_{\max}=0.25$), $\le 49.9$~pp ($0.50$) & High trace signal remains plausible, yet exact $\Delta m$ still depends on withholding only expert traces under fixed template\\
 \bottomrule
 \end{tabularx}
-\tnote{The K\"uchler row uses 269/663 as a conservative all-attempts denominator. The reported 33 incomplete or failed cases leave 630 completed models, for which 269/630 = 42.7\% with Wilson 95\% CI [38.9\%, 46.6\%]. The MoEcho rows in this table are a prior-sensitivity analysis. They do not report a matched prior-only baseline. All values are computed from the published primary counts and curves. Under $H_0:\text{AUC}=0.5$ with continuous i.i.d.\ probes ($n_1=n_2=1{,}000$ per Section~IV-B of~\cite{r14}), the exact null Mann--Whitney SE is $\text{SE}_0 = \sqrt{(n_1+n_2+1)/(12n_1n_2)} = 0.012913$; bracketed 95\% CIs around $\text{AUC}_{\text{sym}}$ use Hanley--McNeil SE, and Bonferroni family-wise $\alpha=0.05$ across 10 curves sets $|z_{\text{crit}}|=2.807$. MoEcho intervals use Wilson 95\% bounds shifted by $m_0^{\text{unif}}=1/116$; upper bounds apply $\Delta m \le m_1 - p_{\max}(D,K)$.}
+\tnote{The K\"uchler row uses 269/663 as a conservative all-attempts denominator. The reported 33 incomplete or failed cases leave 630 completed models, for which 269/630 = 42.7\% with exact Clopper--Pearson 95\% CI [38.8\%, 46.7\%]. The MoEcho rows in this table are a prior-sensitivity analysis. They do not report a matched prior-only baseline. All values are computed from the published primary counts and curves. Under $H_0:\text{AUC}=0.5$ with continuous i.i.d.\ probes ($n_1=n_2=1{,}000$ per Section~IV-B of~\cite{r14}), the exact null Mann--Whitney SE is $\text{SE}_0 = \sqrt{(n_1+n_2+1)/(12n_1n_2)} = 0.012913$; Table~XXVII reports Hanley--McNeil 95\% CIs for the raw signed AUC, while $\text{AUC}_{\text{sym}}$ is used only for magnitude and the null $|z_0|$ calculation. Bonferroni family-wise $\alpha=0.05$ across 10 curves sets $|z_{\text{crit}}|=2.807$. MoEcho intervals use Wilson 95\% bounds shifted by $m_0^{\text{unif}}=1/116$; upper bounds apply $\Delta m \le m_1 - p_{\max}(D,K)$.}
 \end{table*}
 
 First, exact Clopper--Pearson 95\% confidence intervals clarify how sample size bounds headline prevalence rates. Gu et al.'s~\cite{r9} 7-of-17 global sharing audit spans a wide [18.4\%, 67.1\%] range, whereas TDXRay's~\cite{r11} 500-sample benchmark pins exact SQuAD recovery tightly to [52.9\%, 61.8\%] on Llama~3.2-1B and [58.8\%, 67.4\%] on Gemma~3-1B. Second, we apply symmetric ROC scoring $\text{AUC}_{\text{sym}} = \max(\text{AUC}, 1 - \text{AUC})$ across all ten isolated curves in Pang et al.~\cite{r14} (Fig.~3(b),(d)), where Section~IV-B specifies $n_1 = n_2 = 1{,}000$ prompts per group. Under the exact null Mann--Whitney standard error $\text{SE}_0 = \sqrt{(n_1+n_2+1)/(12n_1n_2)} = 0.012913$ for $H_0:\text{AUC}=0.5$, the 8-token 70B isolated run ($\text{AUC} = 0.499$, $|z_0| = 0.08$, $p > 0.93$) genuinely matches random chance. By contrast, five of the ten isolated curves remain significant even after Bonferroni adjustment across all ten tests ($|z_{\text{crit}}| = 2.807$ at family-wise $\alpha = 0.05$): 70B 4-token ($\text{AUC}=0.365 \Rightarrow \text{AUC}_{\text{sym}}=0.635$, $|z_0|=10.45$), 13B 1-token ($0.391 \Rightarrow 0.609$, $|z_0|=8.44$), 70B 16-token ($0.432 \Rightarrow 0.568$, $|z_0|=5.27$), 13B 8-token ($0.546$, $|z_0|=3.56$), and 13B 4-token ($0.455 \Rightarrow 0.545$, $|z_0|=3.48$). Because nominal $z$-scores assume i.i.d.\ probes, sequential thermal or queueing drift in SGLang can inflate $|z_0|$; either mechanism (systematic score reversal or non-stationary drift) invalidates treating $\text{AUC} < 0.5$ as evidence of indistinguishability. Credible isolation proofs therefore require randomized interleaving, two-sided distinguishability tests with bounded Type~I error and power~\cite{r29}, and formal leakage bounds~\cite{r28,r211,r212}.
@@ -137,7 +137,7 @@ Three concrete open evaluation protocols target these corpus-wide gaps. First, t
 
 \subsection{Scope and Limitations}
 
-Several methodological bounds frame our synthesis. Because this is a targeted systematization rather than an exhaustive systematic review, complete database hit-and-exclusion logs from the earliest exploratory pass were not retained, so formal recall cannot be estimated. Multi-pass taxonomy coding and semantic domain reconciliation were performed by a single author without independent double coding, so no inter-rater reliability statistic is claimed; independent community replication of our 86-row security-evidence coding remains valuable future work. Enforcing an archival publication or formal acceptance bar delays coverage of fast-moving attacks, which we mitigate by fencing six 2024--2025 preprints as clearly separated horizon signals outside the 211-record baseline. Commercial API routing and caching policies evolve rapidly, so endpoint audits capture only their specific measurement window. Finally, all primary measurements are transcribed from cited studies without rerunning experiments, and our secondary calibrations operate strictly on published counts and ROC values; controlled single-request and privileged-host results should not be extrapolated uncritically to remote multi-tenant production endpoints.
+Several methodological bounds frame our synthesis. Because this is a targeted systematization rather than an exhaustive systematic review, complete database hit-and-exclusion logs from the earliest exploratory pass were not retained, so formal recall cannot be estimated. The 86 security-evidence rows received an independent second coding pass and source-based adjudication, while the remaining 125 corpus records remain single-coded; the reported inter-rater statistics therefore do not describe the entire 211-record corpus. Enforcing an archival publication or formal acceptance bar delays coverage of fast-moving attacks and defenses, which we mitigate by fencing eight 2024--2026 preprints as clearly separated horizon signals outside the 211-record baseline. Commercial API routing and caching policies evolve rapidly, so endpoint audits capture only their specific measurement window. Finally, all primary measurements are transcribed from cited studies without rerunning experiments, and our secondary calibrations operate strictly on published counts and ROC values; controlled single-request and privileged-host results should not be extrapolated uncritically to remote multi-tenant production endpoints.
 
 \section{Conclusion}
 
@@ -147,8 +147,9 @@ The same serving optimization operates under widely different privacy boundaries
 This systematization analyzes previously published literature without conducting new active probes of commercial LLM services or human-subject experiments. Responsible disclosures to commercial providers and framework maintainers documented in cited audits~\cite{r9,r82} are reported strictly within the scope and timeframes verified by those primary studies.
 
 \section*{Supplementary Materials}
-Supplementary materials are available at \url{https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/}. The repository contains the complete 211-record coding matrix, the 86-record security-evidence subset, supporting corpus metadata, scripts for row-count checks and secondary quantitative calibration, and the revised manuscript source. The MoEcho analysis reports conditional prior-sensitivity bounds because matched prior-only predictions for the same 2{,}000 traces are unavailable.
+Supplementary materials are available at \url{https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/}. The repository contains the complete 211-record coding matrix, the 86-record security-evidence subset, the locked independent second-coder file and evidence notes for all 86 bridge rows, the pre-adjudication agreement and disagreement logs, supporting corpus metadata, scripts for row-count checks and secondary quantitative calibration, and the revised manuscript source. The MoEcho analysis reports conditional prior-sensitivity bounds because matched prior-only predictions for the same 2{,}000 traces are unavailable.
 
+\clearpage
 \section*{Appendix A: Master Coded Taxonomy}
 The appendix has two linked layers. Tables~\ref{tab:master-taxonomy-1}--\ref{tab:master-taxonomy-4} provide the 86-row security-evidence bridge used for the detailed security synthesis. This is a subset of the 211-record corpus and includes all 39 attack and audit records (12 core indirect side channels, 11 adjacent LLM threats, and 16 transferred primitives), all 44 defense studies, and the three empirical security-boundary measurement benchmarks~\cite{r146,r149,r152}. The remaining methodological benchmarks and mechanism, performance, and survey records stay in the full matrix below.
 
@@ -208,21 +209,21 @@ Figure~3 of Pang et al.~\cite{r14} reports all ten isolated curves. The table be
 \tabform
 \begin{tabularx}{\textwidth}{@{}L{.16\textwidth}L{.12\textwidth}L{.12\textwidth}L{.14\textwidth}L{.17\textwidth}L{.12\textwidth}Y@{}}
 \toprule
-\textbf{Model} & \textbf{Shared tokens} & \textbf{Raw AUC} & \textbf{$\mathrm{AUC}_{\mathrm{sym}}$} & \textbf{95\% CI for $\mathrm{AUC}_{\mathrm{sym}}$} & \textbf{$|z_0|$} & \textbf{Bonferroni-adjusted status}\\
+\textbf{Model} & \textbf{Shared tokens} & \textbf{Raw AUC} & \textbf{$\mathrm{AUC}_{\mathrm{sym}}$} & \textbf{95\% CI for raw AUC} & \textbf{$|z_0|$} & \textbf{Bonferroni-adjusted status}\\
 \midrule
-Llama-2-70B & 1 & 0.488 & 0.512 & [0.487,0.537] & 0.93 & $p_{\mathrm{adj}}=1.000$, not significant\\
-Llama-2-70B & 2 & 0.464 & 0.536 & [0.511,0.561] & 2.79 & $p_{\mathrm{adj}}=0.053$, not significant\\
-Llama-2-70B & 4 & 0.365 & 0.635 & [0.611,0.659] & 10.45 & $p_{\mathrm{adj}}<10^{-15}$, significant\\
-Llama-2-70B & 8 & 0.499 & 0.501 & [0.476,0.526] & 0.08 & $p_{\mathrm{adj}}=1.000$, not significant\\
-Llama-2-70B & 16 & 0.432 & 0.568 & [0.543,0.593] & 5.27 & $p_{\mathrm{adj}}=1.4\times10^{-6}$, significant\\
-Llama-2-13B & 1 & 0.391 & 0.609 & [0.584,0.634] & 8.44 & $p_{\mathrm{adj}}<10^{-15}$, significant\\
+Llama-2-70B & 1 & 0.488 & 0.512 & [0.463,0.513] & 0.93 & $p_{\mathrm{adj}}=1.000$, not significant\\
+Llama-2-70B & 2 & 0.464 & 0.536 & [0.439,0.489] & 2.79 & $p_{\mathrm{adj}}=0.053$, not significant\\
+Llama-2-70B & 4 & 0.365 & 0.635 & [0.341,0.389] & 10.45 & $p_{\mathrm{adj}}<10^{-15}$, significant\\
+Llama-2-70B & 8 & 0.499 & 0.501 & [0.474,0.524] & 0.08 & $p_{\mathrm{adj}}=1.000$, not significant\\
+Llama-2-70B & 16 & 0.432 & 0.568 & [0.407,0.457] & 5.27 & $p_{\mathrm{adj}}=1.4\times10^{-6}$, significant\\
+Llama-2-13B & 1 & 0.391 & 0.609 & [0.366,0.416] & 8.44 & $p_{\mathrm{adj}}<10^{-15}$, significant\\
 Llama-2-13B & 2 & 0.504 & 0.504 & [0.479,0.529] & 0.31 & $p_{\mathrm{adj}}=1.000$, not significant\\
-Llama-2-13B & 4 & 0.455 & 0.545 & [0.520,0.570] & 3.48 & $p_{\mathrm{adj}}=0.0049$, significant\\
+Llama-2-13B & 4 & 0.455 & 0.545 & [0.430,0.480] & 3.48 & $p_{\mathrm{adj}}=0.0049$, significant\\
 Llama-2-13B & 8 & 0.546 & 0.546 & [0.521,0.571] & 3.56 & $p_{\mathrm{adj}}=0.0037$, significant\\
-Llama-2-13B & 16 & 0.491 & 0.509 & [0.484,0.534] & 0.70 & $p_{\mathrm{adj}}=1.000$, not significant\\
+Llama-2-13B & 16 & 0.491 & 0.509 & [0.466,0.516] & 0.70 & $p_{\mathrm{adj}}=1.000$, not significant\\
 \bottomrule
 \end{tabularx}
-\tnote{AUC values are read from Figure~3(b),(d) of~\cite{r14}. Symmetric scoring is $\max(\mathrm{AUC},1-\mathrm{AUC})$. The five Bonferroni-significant curves are 70B/4, 70B/16, 13B/1, 13B/4, and 13B/8.}
+\tnote{AUC values are read from Figure~3(b),(d) of~\cite{r14}. The displayed confidence intervals are Hanley--McNeil intervals for the raw signed AUC. Symmetric scoring is $\max(\mathrm{AUC},1-\mathrm{AUC})$ and is used only for the magnitude and null test. The five Bonferroni-significant curves are 70B/4, 70B/16, 13B/1, 13B/4, and 13B/8.}
 \end{table*}
 
 \clearpage

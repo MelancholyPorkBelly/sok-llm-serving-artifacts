@@ -3,42 +3,51 @@
 ## Current revision
 
 - Source directory: `source_latest`
-- Compiled PDF: **36 pages**
+- Compiled PDF: **38 pages**, `sok_en_v9_latest.pdf`
 - Anonymous review URL: `https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/`
-- Anonymous URL check: **HTTP 200**
+- GitHub supplementary repository: `https://github.com/MelancholyPorkBelly/sok-llm-serving-artifacts`
+- Both URLs returned HTTP 200 during the check.
 
-## P1 corrections
+## Data and second coding
 
 | Check | Result |
 | --- | --- |
-| Personal GitHub URL absent from manuscript | **True** |
-| Anonymous URL present in Supplementary Materials | **True** |
 | Canonical master rows | **211** |
 | Security-evidence subset rows | **86** |
-| Required fields blank | **0** |
-| P1-2 attribution placeholder rows | **0** |
-| `r152` benchmark attribution status corrected | **True** |
-| Full bridge attribution column | **True** |
-| Abstract `prove` wording removed | **True** |
-| Table calibration `proves systematic...` wording removed | **True** |
-| `269/663` and completed-case `269/630` both reported | **True** |
+| Second-coder rows | **86** |
+| Second-coder independent lock | **True** |
+| Second-coder viewed first-round files | **False** |
+| Required canonical fields blank | **0** |
+| 86-row field schema matches canonical source | **True** |
+| Role counts in 86-row bridge | **39 attack/audit, 44 defense, 3 benchmark/evaluation** |
+| `r64` absent and explained | **True** |
 | Citation split | **132 outside-map, 79 map-only** |
-| Citation counting rule | **Table I footnotes count as outside-map citations** |
-| Distributed prefill--decode boundary note | **True** |
-| `S-LoRA` normalization | **True** |
 
-## Data integrity
+Pre-adjudication Cohen's kappa is recorded in `source_latest/second_coder_agreement.csv`. Nominal single-label results are role .934, observer tier .570, scope .809, counterfactual verdict .764, attribution .680, and prior-baseline status .913. The multi-label variation source has 52.3% exact set agreement and macro binary-label kappa .667.
 
-- Role counts in the 211-record canonical source are 39 attack/audit, 44 defense, 110 mechanism/performance, 11 benchmark/evaluation, and 7 survey/SoK.
-- The 86-row subset contains 39 attack/audit, 44 defense, and 3 benchmark/evaluation records.
-- `r64` remains absent from the source corpus. The presentation index remains continuous from 1 to 211 and the source key resumes at `r65` at index 64.
-- `check_records.py` passes the row-count, schema, attribution, variation-source, and bridge-column assertions.
-- `citation_audit.py` reports 211 cited keys, 132 outside-map keys, and 79 map-only keys.
+## Reviewer issue fixes
 
-## Layout check
+| Issue | Status |
+| --- | --- |
+| Gao et al. input/output cosine values | **Fixed**. Output is 98.0%; input is 98.7%. |
+| 44 defense rows pointing generically to Table XI | **Fixed**. Each row now has a variation-derived `Defense boundary`; no blanket Table XI reference remains. |
+| `r30` variation-source drift | **Fixed**. Canonical value is `state reuse/cache`. |
+| `r160` role boundary | **Fixed in text**. Guardian is explicitly an intervention citation while remaining mechanism/performance in the canonical corpus. |
+| `r172`/`r173` role boundary | **Explicitly documented**. `r172` is attack/audit and `r173` is survey/background. |
+| Horizon-signal attack/defense imbalance | **Improved**. Added verified defense and API-cache audit preprints, excluded from 211 denominator. |
+| Pang folded-AUC CI below 0.5 | **Fixed**. Table XXVII reports raw signed-AUC Hanley--McNeil intervals. |
+| Küchler 269/630 CI method mix | **Fixed**. Uses exact Clopper--Pearson [38.8%, 46.7%]. |
+| `r64` numbering and appendix orphan line | **Fixed**. Explanation retained and Appendix A starts on a new page. |
+| Second-coder IRR | **Fixed**. Independent 86-row pass, agreement report, raw file, and disagreement log included. |
 
-The compact bridge tables were recompiled after adding the Attribution column. Visual inspection covered the abstract, Supplementary Materials page, bridge tables, full 211-row matrix, Table XXVI, and Table XXVII. No cross-column overlap or clipping was observed. Tectonic reports only underfull-box warnings. The compiled PDF is 36 pages.
+## Automated and visual checks
 
-## Remaining methodological limitations
+- `python source_latest/check_records.py` **PASS**
+- `python source_latest/citation_audit.py` **PASS**
+- `python source_latest/secondary_calibration.py` **PASS**
+- Tectonic compilation **PASS** with underfull-box warnings only
+- Visual inspection covered the Supplementary Materials page, Appendix A definitions, bridge tables, full matrix, Table XII, and Table XXVII. No character overlap or clipping was observed.
 
-The manuscript still has single-author coding and does not claim Cohen's kappa. That limitation is disclosed rather than replaced by an invented reliability statistic. The six non-archival preprints remain separated from the 211-record archival corpus. Matched prior-only predictions for the same 2,000 MoEcho traces remain unavailable, so the paper reports conditional prior-sensitivity bounds rather than a matched baseline.
+## Remaining disclosed limitations
+
+The second coding pass covers the 86-row security-evidence bridge. The remaining 125 corpus records remain single-coded. The earliest exploratory hit-and-exclusion log is incomplete. Matched prior-only predictions for the same 2,000 MoEcho traces remain unavailable, so the manuscript reports conditional prior-sensitivity bounds rather than a matched baseline.

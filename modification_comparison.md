@@ -1,15 +1,15 @@
 # Reviewer issue resolution
 
-| Reviewer item | Resolution |
+| Reviewer item | Latest resolution |
 | --- | --- |
-| P1-1 anonymous submission | Replaced the personal GitHub URL in the manuscript with the supplied anonymous.4open.science URL. The URL returned HTTP 200 during the check. |
-| P1-2 coding placeholders | Corrected `r8`, `r42`, and `r152`. Added automated assertions and an Attribution column to all security-evidence bridge tables. |
-| P1-3 coding boundaries | Corrected the clear variation-source labels for CacheSolidarity, NetShaper, and Pacer. The single-author coding limitation remains disclosed. The review's `[172]/[173]` role claim was not applied because the current bibliography maps Juárez to `r173` and Shen to `r172`, with the existing roles matching those titles. |
-| P1-4 statistical wording | Replaced the abstract and table use of `prove` with nominal-null wording. Added the conservative 269/663 rate and the completed-case 269/630 rate with Wilson interval. |
-| P1-5 citation split | Added `citation_audit.py` and changed the manuscript to 132 outside-map and 79 map-only citations, explicitly counting Table I footnotes as outside-map citations. The intentional `r64` source-key gap remains explained. |
-| P2-1 preprint boundary | Added a sentence to the abstract stating that six non-archival preprints are tracked separately and excluded from the 211-record archival count. |
-| P2-2 appendix readability | Added a compact Attribution column and compact status labels to the 86-row bridge, then recompiled and visually checked the tables. |
-| P2-3 references | Normalized `S-LoRA` in the bibliography and data tables. |
-| P2-4 disaggregated serving | Added an explicit note about KV transfer, RDMA/PCIe/shared-fabric observation boundaries and A2/A3/A4 observers. |
+| Gao et al. `[12]` metric transposition | Corrected the manuscript and Table VII to output 98.0% and input 98.7%. |
+| Defense bridge cross-references | Replaced the 44 generic `Defense (see Table XI)` cells with row-specific analytical defense boundaries derived from variation source. |
+| Canonical taxonomy drift | Re-generated both table families from the canonical CSV. Corrected `r30`, explicitly documented `r160`, and made the `r172`/`r173` role boundary explicit. |
+| Horizon signals | Added a verified KV-cache defense preprint (arXiv:2508.08438) and API prefix-cache audit (arXiv:2608.20732). All eight signals remain outside the 211 denominator. |
+| Pang ROC intervals | The script and Table XXVII now report Hanley--McNeil intervals for raw signed AUC. Folded `AUC_sym` is used only for magnitude and null testing. |
+| Küchler interval | Changed the 269/630 completed-case interval to exact Clopper--Pearson [38.8%, 46.7%] in Table VII and Table XII. |
+| Appendix layout | Appendix A now starts on a new page, removing the orphaned `r64` explanation line. |
+| Second coder | Added the locked 86-row independent file, evidence notes, agreement statistics, and disagreement log. The manuscript reports pre-adjudication kappa and limits the reliability claim to the 86-row bridge. |
+| Citation and source metadata | 132/79 citation split and `S-LoRA` normalization retained. Metadata items that lack a verified DOI are not fabricated. |
 
-The arithmetic checks for Clopper--Pearson, Wilson, Pang ROC, and MoEcho remain unchanged and pass. The manuscript does not claim a matched prior-only baseline or an independent inter-rater reliability statistic.
+The current compiled output is `sok_en_v9_latest.pdf`.

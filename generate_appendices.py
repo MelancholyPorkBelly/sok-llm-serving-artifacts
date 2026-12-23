@@ -61,7 +61,7 @@ security = [r for r in security if r['role_in_sok'] == 'attack/audit' or
 if len(security) != 94:
     raise SystemExit(f'filtered security rows has {len(security)}, expected 94')
 # The 86-row bridge is attacks/audits, defenses, and three empirical boundary benchmarks.
-bench_boundary_keys = {'r146', 'r149', 'r152'}
+bench_boundary_keys = {'r149', 'r152', 'r170'}
 security = [r for r in security if r['role_in_sok'] != 'benchmark/evaluation' or r['cite_key'] in bench_boundary_keys]
 if len(security) != 86:
     raise SystemExit(f'bridge rows has {len(security)}, expected 86')
@@ -80,8 +80,22 @@ def scope_value(r):
     return SCOPE_DISPLAY.get(r['scope_class'], r['scope_class'])
 def isolation_value(r):
     x = r['isolation_tier_precise']
-    if x == 'Defense intervention; boundary reported separately':
-        return r'Defense (see Table~\ref{tab:defense})'
+    if r['role_in_sok'] == 'defense':
+        # The bridge must remain row-specific.  The representative defense
+        # table contains only a small sample and cannot serve as a blanket
+        # cross-reference for all 44 defense records.
+        parts = [p.strip() for p in r['variation_source'].split(';') if p.strip()]
+        boundary = {
+            'state reuse/cache': 'cross-tenant state/batch',
+            'scheduling/input-dependent execution': 'shared scheduling/batch',
+            'hardware/isolation': 'shared hardware',
+            'network/delivery': 'network/delivery',
+            'cryptographic/private inference': 'cryptographic/private inference',
+        }
+        labels = [boundary.get(p, p) for p in parts]
+        if labels:
+            return 'Defense boundary: ' + '; '.join(labels)
+        return 'Defense boundary: source-specific intervention'
     return x
 def attribution_bridge_value(r):
     value = r['attribution_status']
@@ -151,7 +165,7 @@ for ci, chunk in enumerate(chunks, 1):
         parts.append(' & '.join(vals) + r'\\')
     parts.append(r'''\bottomrule
 \end{tabularx}
-\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated.}
+\tnote{Attribution uses compact status labels. `CR' denotes content recovery; `attr. untested' denotes that open-population user attribution was not evaluated. For defense rows, `Defense boundary' is an analytical mapping from the row's variation source. It does not imply that the row appears in the representative defense table.}
 \end{table*}
 ''')
 BRIDGE_OUT.write_text('\n'.join(parts), encoding='utf-8')

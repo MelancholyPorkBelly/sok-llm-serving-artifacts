@@ -34,7 +34,10 @@ def pang_rows() -> list[dict[str, object]]:
     out = []
     for model, tokens, raw_auc in values:
         auc_sym = max(raw_auc, 1.0 - raw_auc)
-        se = hanley_mcneil_se(auc_sym, 1000, 1000)
+        # The confidence interval is for the raw signed AUC.  The folded
+        # AUC_sym is retained for the magnitude/null test only, so its CI is
+        # not reported and cannot cross the raw-AUC parameterization.
+        se = hanley_mcneil_se(raw_auc, 1000, 1000)
         z = abs(auc_sym - 0.5) / 0.012913043
         se_ci = 1.959963984540054 * se
         out.append({
@@ -42,8 +45,8 @@ def pang_rows() -> list[dict[str, object]]:
             'shared_tokens': tokens,
             'raw_auc': raw_auc,
             'symmetric_auc': round(auc_sym, 3),
-            'hanley_mcneil_ci95': [round(max(0.0, auc_sym - se_ci), 3),
-                                   round(min(1.0, auc_sym + se_ci), 3)],
+            'hanley_mcneil_ci95_raw_auc': [round(max(0.0, raw_auc - se_ci), 3),
+                                           round(min(1.0, raw_auc + se_ci), 3)],
             'null_se': 0.012913,
             'abs_z_null': round(z, 2),
             'bonferroni_significant': z > critical,
@@ -102,7 +105,7 @@ if __name__ == '__main__':
         'Pang_bonferroni_significant_count': sum(r['bonferroni_significant'] for r in pang),
         'assumptions': {
             'MoEcho': 'm1 is computed from published counts, m0 is conditional sensitivity input, and no matched prior-only predictions are available for the same 2,000 traces.',
-            'Pang': 'AUC values are transcribed from Figure 3(b),(d), n1=n2=1000, null SE 0.012913, Hanley-McNeil intervals, Bonferroni critical |z|=2.807.',
+            'Pang': 'AUC values are transcribed from Figure 3(b),(d), n1=n2=1000, null SE 0.012913, Hanley-McNeil intervals for raw signed AUC, folded AUC_sym used only for magnitude/null testing, Bonferroni critical |z|=2.807.',
         },
     }
     (ROOT / 'secondary_calibration_results.json').write_text(json.dumps(payload, indent=2), encoding='utf-8')
