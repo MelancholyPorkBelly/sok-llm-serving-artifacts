@@ -12,7 +12,7 @@ checks = {
     'P1-2 Zhang moved': 'two emerging non-archival preprints target this surface' in en45 and 'Zhang et al. (arXiv:2412.15431)' in en45 and 'exclude it from the speculative-decoding preprint count' in en45,
     'P1-3 single-author limitation': 'single author without independent double coding' in en810 and 'no inter-rater reliability statistic is claimed' in en810 and 'second coder' not in en810.lower(),
     'P1-4 A3 dominates A2': r'$A3 \supseteq A2$' in en810 and 'embedding-lookup' in en810,
-    'P1-5 Guardian title mapping': 'Guardian~\cite{r161}' in en810 and 'Guardian~\cite{r160}' not in en810 and 'Guardian: Safe GPU Sharing' in refs,
+    'P1-5 Guardian title mapping': r'Guardian~\cite{r161}' in en810 and r'Guardian~\cite{r160}' not in en810 and 'Guardian: Safe GPU Sharing' in refs,
     'P1-5 raw AUC': r'Raw AUC $=0.365$' in en810 and r'95\% CI for raw AUC' in en810 and r'\text{AUC}_{\text{sym}}' in en810,
     'P1-5 r64': 'canonical source contains no record labeled r64' in en810 and 'Record index is the continuous presentation index' in en810,
     'P2-1 SparSEEty cautious': 'Public NDSS 2027 acceptance was not independently verifiable' in refs and 'acceptance status was not publicly verifiable' in en123,
