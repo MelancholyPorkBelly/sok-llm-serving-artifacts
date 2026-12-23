@@ -4,55 +4,45 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 BODY_FILES = ['en123.tex', 'en45.tex', 'en67.tex', 'en810.tex', 'en_evidence.tex', 'en_defenses.tex']
-MAPS = [('en45.tex', 'tab:mech-map'), ('en810.tex', 'tab:transfer-defense-map')]
+
+
+def display_intervals(text: str):
+    """Return all table/figure environments, including their notes and captions."""
+    intervals = []
+    for env in ('table', 'figure'):
+        for match in re.finditer(r'\\begin\{' + env + r'\*?\}', text):
+            end = text.find(r'\end{' + env, match.end())
+            if end >= 0:
+                intervals.append((match.start(), end + len(r'\end{' + env)))
+    return intervals
 
 
 def citation_spans(text: str):
     for match in re.finditer(r'\\cite\{([^}]+)\}', text):
-        yield match.start(), match.end(), [x.strip() for x in match.group(1).split(',')]
-
-
-def map_intervals(name: str, text: str):
-    intervals = []
-    labels = [label for file_name, label in MAPS if file_name == name]
-    for label in labels:
-        marker = r'\label{' + label + '}'
-        end_marker = r'\end{table'
-        label_pos = text.find(marker)
-        if label_pos < 0:
-            raise AssertionError(f'missing {label}')
-        start = text.rfind(r'\begin{table', 0, label_pos)
-        end = text.find(end_marker, label_pos)
-        if start < 0 or end < 0:
-            raise AssertionError(f'cannot locate table span {label}')
-        intervals.append((start, end + len(end_marker)))
-    return intervals
+        yield match.start(), [x.strip() for x in match.group(1).split(',')]
 
 
 all_keys = set()
-outside_map_keys = set()
-map_keys = set()
+substantive_keys = set()
 for name in BODY_FILES:
     text = (ROOT / name).read_text(encoding='utf-8')
-    intervals = map_intervals(name, text)
-    for start, end, keys in citation_spans(text):
-        in_map = any(a <= start <= b for a, b in intervals)
+    intervals = display_intervals(text)
+    for start, keys in citation_spans(text):
+        in_display = any(a <= start <= b for a, b in intervals)
         for key in keys:
             all_keys.add(key)
-            if in_map:
-                map_keys.add(key)
-            else:
-                outside_map_keys.add(key)
-map_only = map_keys - outside_map_keys
-archival_horizon = {'r27'}
-outside_count = len(outside_map_keys)
-map_only_count = len(map_only)
+            if not in_display:
+                substantive_keys.add(key)
+
+horizon_signals = {'r27'}
+display_only = all_keys - substantive_keys
+archival_substantive = substantive_keys - horizon_signals
+archival_display_only = display_only - horizon_signals
 assert len(all_keys) == 211, len(all_keys)
-assert len(all_keys - archival_horizon) == 210, len(all_keys - archival_horizon)
-assert outside_count == 132, outside_count
-assert len(outside_map_keys - archival_horizon) == 131, len(outside_map_keys - archival_horizon)
-assert map_only_count == 79, map_only_count
+assert len(archival_substantive) == 127, len(archival_substantive)
+assert len(archival_display_only) == 83, len(archival_display_only)
+assert len(display_only) == 83, len(display_only)
 print(f'all cited keys = {len(all_keys)} (210 archival + 1 horizon signal)')
-print(f'outside-map archival keys = {len(outside_map_keys - archival_horizon)}')
-print(f'map-only archival keys = {map_only_count}')
-print('counting rule = Table I footnotes count as outside-map citations')
+print(f'substantive-prose archival keys = {len(archival_substantive)}')
+print(f'display-only archival keys = {len(archival_display_only)}')
+print('counting rule = citations inside tables/figures/notes are display-only; all others are substantive prose')

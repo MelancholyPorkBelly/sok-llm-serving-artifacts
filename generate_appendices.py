@@ -36,8 +36,76 @@ def tex(s: object) -> str:
     s = s.replace('-', r'-\allowbreak ')
     return s
 
-def short_title(s: str, max_chars: int = 52) -> str:
-    return s if len(s) <= max_chars else s[:max_chars].rstrip() + r'\ldots'
+SHORT_TITLES = {
+    'r4': 'What Was Your Prompt?', 'r5': 'MoEcho',
+    'r8': 'I Know What You Asked', 'r9': 'Auditing Prompt Caching',
+    'r10': 'From Length to Content', 'r11': 'TDXRay',
+    'r12': 'I Know What You Said', 'r13': 'Behind Bars',
+    'r14': 'Cache Partitioning', 'r15': 'CacheSolidarity',
+    'r16': 'NetShaper', 'r17': 'Pacer',
+    'r30': 'Shadow in the Cache', 'r31': 'Prompt Inference Attack',
+    'r32': 'Depth Gives a False Sense of Privacy', 'r33': 'Game of Arrows',
+    'r34': 'Shuffling Defense', 'r35': 'Semantic Cache Poisoning',
+    'r36': 'Key Collision Attack', 'r37': 'HijackKV',
+    'r38': 'Architectural Backdoors', 'r39': 'Inference-System Fingerprinting',
+    'r40': 'GPU Electromagnetic Snooping', 'r41': 'NVBleed',
+    'r42': 'Network-Level Prompt and Trait Leakage', 'r63': 'Early Bird',
+    'r65': 'InputSnatch', 'r79': 'Approximate Cache Attacks',
+    'r80': 'MeanCache', 'r81': 'vCache', 'r82': 'Cache Me, Catch You',
+    'r83': 'LaCache', 'r146': 'Timing Channels in Adaptive NNs',
+    'r147': 'Distributed Multi-Exit Privacy', 'r148': 'Invalidate+Compare',
+    'r149': 'GPU Cache Eviction Hints', 'r151': 'TEE Neural-Network Ciphertexts',
+    'r152': 'Confidential LLM Inference', 'r153': 'Graviton',
+    'r154': 'ACAI', 'r156': 'Confidential Cloud LLM Inference',
+    'r163': 'TIMESLICE-SANDWICH', 'r164': 'Virtual-GPU TLB Attacks',
+    'r165': 'Spy in the GPU-box', 'r166': 'Leaky Buddies',
+    'r167': 'Encrypted VoIP Phrase Leakage', 'r168': 'Web-App Side Channels',
+    'r169': 'Voice-Assistant Fingerprinting', 'r170': 'Athena',
+    'r171': 'Traffic Fingerprinting', 'r172': 'Robust WF Representation',
+    'r174': 'Website-Fingerprinting Assumptions', 'r175': 'TCP Timestamp Timing',
+    'r176': 'PlanetServe', 'r178': 'Time Protection', 'r179': 'Cloud CPU Isolation',
+    'r180': 'TimeCache', 'r181': 'DAWG', 'r182': 'Chunked-Cache',
+    'r183': 'HybCache', 'r184': 'Composable Cachelets',
+    'r185': 'LLC Cache-Coloring Defense', 'r186': 'Duppel',
+    'r187': 'DAGguise', 'r188': 'GPUGuard', 'r189': 'Embedding Side-Channel Protection',
+    'r190': 'Traffic Morphing', 'r193': 'Efficient WF Defense',
+    'r194': 'Walkie-Talkie', 'r195': 'Surakav', 'r196': 'RegulaTor',
+    'r197': 'Zero-Delay WF Defense', 'r198': 'Application-Layer WF Defense',
+    'r199': 'QCSD', 'r200': 'Constrained Object Padding',
+    'r201': 'TEE Stream Side-Channel Mitigation', 'r202': 'Predictive Timing Mitigation',
+    'r203': 'Quantitative Timing Mitigation', 'r204': 'FRUGAL',
+    'r205': 'SMASH', 'r206': 'BumbleBee', 'r207': 'Nimbus',
+    'r208': 'Hybrid CKKS/MPC Inference', 'r209': 'MPCache', 'r210': 'Cachemir',
+}
+
+def short_title(s: str, cite_key: str = '', max_chars: int = 52) -> str:
+    if cite_key in SHORT_TITLES:
+        return SHORT_TITLES[cite_key]
+    if len(s) <= max_chars:
+        return s
+    # Never cut a title in the middle of a word.
+    cut = s[:max_chars].rsplit(' ', 1)[0].rstrip(' ,:;-')
+    return cut + r'\ldots'
+
+def compact_variation(value: str) -> str:
+    labels = {
+        'state reuse/cache': 'cache',
+        'scheduling/input-dependent execution': 'execution',
+        'hardware/isolation': 'hardware',
+        'network/delivery': 'network',
+        'cryptographic/private inference': 'crypto',
+    }
+    return '+'.join(labels.get(part.strip(), part.strip())
+                   for part in value.split(';') if part.strip())
+
+def compact_scope(value: str) -> str:
+    return {
+        'Core LLM-Serving Indirect Side Channel': 'core',
+        'Adjacent LLM Security Threat': 'adjacent',
+        'Transferred Non-LLM Primitive': 'transferred',
+        'Defense / mitigation context': 'defense',
+        'Benchmark / evaluation context': 'benchmark',
+    }.get(value, 'background')
 
 with CANONICAL.open(encoding='utf-8-sig', newline='') as f:
     rows = list(csv.DictReader(f))
@@ -116,30 +184,32 @@ def prior_bridge_value(r):
         return 'No matched prior'
     return r['prior_baseline_status']
 
-# Complete matrix. Record index is the stable presentation index. Source key is preserved as-is.
-fields = ['manuscript_ref', 'cite_key', 'role_in_sok', 'variation_source', 'observer_tier',
-          'counterfactual_verdict', 'attribution_status', 'prior_baseline_status']
-chunks = [rows[i:i+32] for i in range(0, len(rows), 32)]
+# Compact full-corpus index. The complete row-level fields remain in the canonical CSV.
+# Sort by role for a compact, auditable appendix index while retaining the stable record index.
+role_order = {'attack/audit': 0, 'defense': 1, 'benchmark/evaluation': 2,
+              'mechanism/performance': 3, 'survey/SoK': 4}
+index_rows = sorted(rows, key=lambda r: (role_order.get(r['role_in_sok'], 9), int(r['manuscript_ref'])))
+chunks = [index_rows[i:i+60] for i in range(0, len(index_rows), 60)]
 parts = []
 for ci, chunk in enumerate(chunks, 1):
-    first, last = (ci-1)*32+1, min(ci*32, len(rows))
+    first, last = (ci-1)*60+1, min(ci*60, len(index_rows))
     parts.append(r'''\begin{table*}[t]
 \centering
-\caption{Complete 210-record coding matrix (rows %d--%d of 210)}
+\caption{Compact role-grouped index of the 210-record corpus (index rows %d--%d; full coded fields in the canonical CSV)}
 \label{tab:full-matrix-%d}
-\tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{0.92}
-\begin{tabularx}{\textwidth}{@{}rL{.055\textwidth}L{.08\textwidth}L{.16\textwidth}L{.075\textwidth}L{.18\textwidth}L{.20\textwidth}Y@{}}
+\tiny\sloppy\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{0.88}
+\begin{tabularx}{\textwidth}{@{}rL{.10\textwidth}L{.18\textwidth}L{.22\textwidth}Y@{}}
 \toprule
-\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation} & \textbf{Observer tier} & \textbf{Counterfactual} & \textbf{Attribution status} & \textbf{Prior baseline}\\
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation} & \textbf{Scope class}\\
 \midrule
 ''' % (first, last, ci))
     for r in chunk:
-        vals = [str(r['manuscript_ref']), tex(r['cite_key']), tex(role_value(r)), tex(source_value(r)),
-                tex(observer_value(r)), tex(r['counterfactual_verdict']), tex(r['attribution_status']),
-                tex(r['prior_baseline_status'])]
+        vals = [str(r['manuscript_ref']), tex(r['cite_key']), tex(role_value(r)),
+                tex(compact_variation(r['variation_source'])), tex(compact_scope(r['scope_class']))]
         parts.append(' & '.join(vals) + r'\\')
     parts.append(r'''\bottomrule
 \end{tabularx}
+\tnote{This is a compact index grouped by corpus role. The canonical CSV retains the full variation, observer, counterfactual, attribution, and prior-baseline fields for all 210 rows.}
 \end{table*}
 ''')
 FULL_OUT.write_text('\n'.join(parts), encoding='utf-8')
@@ -160,7 +230,7 @@ for ci, chunk in enumerate(chunks, 1):
 \midrule
 ''' % (first, last, ci))
     for r in chunk:
-        vals = [tex(r['manuscript_ref']), tex(r['cite_key']), tex(short_title(r['title'])), tex(role_value(r)), tex(scope_value(r)),
+        vals = [tex(r['manuscript_ref']), tex(r['cite_key']), tex(short_title(r['title'], r['cite_key'])), tex(role_value(r)), tex(scope_value(r)),
                 tex(source_value(r)), tex(observer_value(r)), tex(attribution_bridge_value(r)), isolation_value(r), tex(prior_bridge_value(r))]
         parts.append(' & '.join(vals) + r'\\')
     parts.append(r'''\bottomrule
