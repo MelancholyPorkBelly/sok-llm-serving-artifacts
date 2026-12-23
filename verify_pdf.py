@@ -38,21 +38,22 @@ with pdfplumber.open(pdf) as d:
             words=page.extract_words(x_tolerance=1,y_tolerance=1)
             for w in words:
                 if w['text']=='Observer': headers.add(round(w['x0'],1))
-                if not re.fullmatch(r'r\d+',w['text']) or not 70<w['x0']<100: continue
+                assert not re.fullmatch(r'r\d+',w['text'])
+                if not re.fullmatch(r'\d{1,3}',w['text']) or not 48<w['x0']<70: continue
                 line=[x for x in words if abs(x['top']-w['top'])<.8]; line.sort(key=lambda c:c['x0'])
                 texts=[x['text'] for x in line]
                 row=expected[len(found)]
-                assert texts[:2]==[row['manuscript_ref'],row['cite_key']],texts
+                assert texts[0]==row['manuscript_ref'],texts
                 obs=' '.join(x['text'] for x in line if 364<x['x0']<412)
                 assert obs==row['observer_tier'],(texts,obs)
-                assert line[2]['x0']-line[1]['x1']>3
-                gaps.append(line[1]['x0']-line[0]['x1']); found.append(texts[1])
+                assert line[1]['x0']-line[0]['x1']>3
+                gaps.append(line[1]['x0']-line[0]['x1']); found.append(texts[0])
         page.close()
 print('Pages:',len(doc.pages),'taxonomy pages:',taxonomy_pages)
 print('Fonts:',len(fonts),'missing ToUnicode',noto,'unembedded',noembed)
 print('Margins (left,right,top,bottom) pt:',[round(min(x),1) for x in zip(*margins)])
 print('Overlap candidates:',len(collisions),collisions[:10])
-print('Matched IDs and observers:',len(found),'min index-key gap:',round(min(gaps),2) if gaps else None,'observer column x:',headers)
+print('Matched IDs and observers:',len(found),'min index-title gap:',round(min(gaps),2) if gaps else None,'observer column x:',headers)
 print('GPT-4o:',whole.count('GPT-4o'),'SHA-256',hashlib.sha256(pdf.read_bytes()).hexdigest())
 assert not noto and not noembed and len(found)==len(expected)==85 and len(headers)==1 and min(gaps)>4
 assert min(min(v) for v in margins)>30 and not collisions
@@ -61,8 +62,8 @@ print('PASS: page boundaries, same-baseline check, embedded fonts, bridge IDs an
 
 # Test the rendered release as well as the source. Page breaks may vary by engine.
 compact=''.join(whole.split())
-assert 'Wecite126insubstantiveproseand83onlyintables,figuresornotes.' in compact
-assert '20266120271Recordtype' in compact
+assert 'Wecite144insubstantiveproseand65onlyintables,figuresornotes.' in compact
+assert '2026612027(APPT2026,LNCSvol.16693)1Recordtype' in compact
 assert 'Thesole2027entryistheLNCSvolumeforthe2026APPTsymposium[63]' in compact
 assert 'poster153664[38]' in compact and 'poster152812[81]' in compact
 assert compact.count('throughDecember15,2026')>=2
@@ -91,5 +92,14 @@ assert len(set(horizon))==13 and set(horizon)<=links, set(horizon)-links
 assert 'https://anonymous.4open.science/r/sok-llm-serving-artifacts-C58F/' in links
 assert 'https://doi.org/10.1007/978-3-030-25540-4_8' in links
 assert not any('github.com/' in link.lower() and 'sok-llm-serving-artifacts' in link.lower() for link in links)
-assert len(doc.pages)==29
-print('PASS: 29 pages, 209 sequential references, 13 horizon links, abstract, tables, cross-references and agreement prose.')
+assert len(doc.pages)==30
+print('PASS: 30 pages, 209 sequential references, 13 horizon links, abstract, tables, cross-references and agreement prose.')
+
+assert '1.40×10−24' in compact and '3.15×10−16' in compact
+assert 'HORIZONSENSITIVITY' in compact.upper()
+assert 'TABLEXXIV' in compact and 'TABLEXXV' in compact
+assert 'Final11117643' in compact and 'Coder21110–116–76–743' in compact
+assert 'Intersection10106643' in compact and '27candidates' in compact
+assert not re.search(r'\b11 (?:core |core serving )?paths\b',whole,re.I)
+assert all(v in compact for v in ['PMLR,vol.202','PMLR,vol.267','LNCS,vol.11561'])
+print('PASS: both small ROC probabilities, series volumes and study membership sensitivity.')

@@ -1,9 +1,14 @@
-# Reading the revised tables
+# Changes to the manuscript
 
-- Table I counts 61 records in 2026. The only 2027 record is the proceedings volume for APPT 2026, reference [63]. NeurIPS posters 153664 and 152812 document the two accepted papers awaiting proceedings.
-- The bibliography contains the same 209 studies as the coding matrix. Cachemir appears as an unnumbered study in Table XIV. Entries [208] and [209] identify CacheQL and Cherubin. The source keys remain r211 and r212.
-- Table XIV separates the 13 horizon signals. SafeKV is the system described in Selective KV-Cache Sharing. CachePrune, Isonomy and Where the Savings Go each have an entry.
-- The abstract and Table XIII state the cutoff. Figure 2 uses larger observer labels. Table XVI has distinct columns for agreement, kappa and AC1.
-- Tables XVI and XVII and the counterfactual percentages in Appendix A now use the same paired inputs. The codebook, the initial adjudications and the separate source review remain unchanged.
-- Reference [79] uses the family name Cuadron Lafuente. Reference [131] cites the ICLR volume pages 1085–1104. The manuscript retains the publisher DOI for [139] and the underscore in [201].
-- The assumptions in the MoEcho scenarios and the status of the proposed protocols are unchanged.
+| Topic | Location | Change |
+|---|---|---|
+| Unit of analysis | Abstract, Sections I, II-A, IX-A and X, Figure 2, Tables XIII and XXIV | Count each publication once per compatible tier. Preserve overlapping mechanisms and distinguish conditional host visibility. |
+| Rating sensitivity | Tables XVI, XVII, XXIV and XXV | Explain 160 label merges and the 63 initial decisions. Substitute the second coder's core set without imputing new ratings. |
+| Search coverage | Sections II-A and IX-C, Appendix C | Give the retained search record, included venue counts and limits of the reconstruction. |
+| Non-archival studies | Sections V and IX, Figure 2, Tables XIII and XIV | Add study-specific implications while keeping all 13 horizon signals separate. |
+| Matched comparisons | Sections VIII-C and IX-B, Appendix C | Separate zero reported comparisons from outcome applicability. Report the post hoc screen of 39 records. The protocols remain unvalidated. |
+| Reporting | Tables I, IV, XI, XIII, XV and XVII–XXIII | Identify the APPT volume year, explain EM, specify H100 conditions, label panels and keep stable keys in CSV files. Print two small adjusted probabilities to three significant figures. |
+| Synthesis | Section VIII-A | Integrate 18 additional defense references into the prose. Check all 209 placements. |
+| References | Bibliography | Add three series volumes, retain official links and add two COLM author-copy identifiers. |
+
+The original ratings, adjudication log and canonical coding are unchanged. See the [reproduction guide](README_SOURCE.md) for the assumptions and checks.

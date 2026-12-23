@@ -10,7 +10,7 @@ fonts=Path(reportlab.__file__).parent/'fonts'
 for name,file in [('Regular','Vera.ttf'),('Bold','VeraBd.ttf')]:
     pdfmetrics.registerFont(TTFont(name,str(fonts/file)))
 out=Path(__file__).with_name('fig2_deployment_architecture.pdf')
-c=Canvas(str(out),pagesize=(514,155),invariant=1,initialFontName='Regular')
+c=Canvas(str(out),pagesize=(514,183),invariant=1,initialFontName='Regular')
 c.setTitle('Deployment tiers and observer locations')
 c.setAuthor('Anonymous Authors')
 ink='#172c40'
@@ -31,6 +31,7 @@ def arrow(x,y,u,v,color=ink):
     else:
         line(u-3.2,v+2.1,u,v,color)
         line(u-3.2,v-2.1,u,v,color)
+c.translate(0,28)
 label(0,146,'Increasing tenant isolation',9,'Bold',center=False)
 arrow(145,149,512,149,'#385a72')
 label(257,129,'Prefill to decode transfer across RDMA, PCIe or NVLink',8.5,'Bold','#7B3A05')
@@ -39,7 +40,7 @@ for x in [152,257,362]:
     arrow(x,124,x,115,'#A2581F')
 tiers=[
  ('Shared API','Cache, batch, host','#e9f1fb','#214977'),
- ('Partitioned KV','Shared devices','#e3f4f2','#0b5759'),
+ ('Isolated caches','Shared devices','#e3f4f2','#0b5759'),
  ('Dedicated GPU','Shared CPU host','#fbf1d9','#74430c'),
  ('Confidential VM','TDX + H100 CC','#f6e8ee','#763555'),
  ('Trusted host','Dedicated server','#edeaf9','#49377a')]
@@ -61,6 +62,11 @@ for i,(code,location) in enumerate([('A1','Remote API'),('A2','Co-resident'),('A
     label(x,17,code,8.6,'Bold',tiers[i][3],89)
     label(x,5,location,8.15,width=91)
     if i<4:line(x+52.5,4,x+52.5,25,'#adc0cf',.5)
+c.translate(0,-28)
+line(0,27,514,27,'#869aab')
+label(0,15,'Horizon evidence outside the counts',8,'Bold',center=False)
+for i,topic in enumerate(['Batching','Cache policy','Sparse execution','Host visibility','Network traces']):
+    label(47+105*i,3,'T'+str(i+1)+'  '+topic,7.5,'Regular',tiers[i][3],94)
 c.showPage()
 c.save()
 

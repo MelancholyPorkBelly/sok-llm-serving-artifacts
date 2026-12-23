@@ -2,7 +2,7 @@
 
 [Paper](sok_en_v9_latest.pdf) · [Source and data](sok_en_v9_latest_source.zip) · [Reproduction guide](README_SOURCE.md) · [Checks](final_consistency_check.md) · [Revision notes](modification_comparison.md)
 
-The numbered bibliography contains 209 archival publications through December 15, 2026. The paper cites 126 in prose and 83 only in tables, figures or notes. Table XIV lists 13 horizon signals separately. None enters the corpus, core paths or agreement analysis.
+The numbered bibliography contains 209 archival publications through December 15, 2026. The paper cites 144 in prose and 65 only in tables, figures or notes. Table XIV lists 13 horizon signals separately. None enters the corpus, core studies or agreement analysis.
 
 ## Reading the data
 
@@ -17,6 +17,10 @@ The numbered bibliography contains 209 archival publications through December 15
 | [Source review](post_adjudication_changes.csv) | Subsequent changes for r173, separate from the original ratings. |
 | [Secondary analyses](secondary_calibration_results.json) | Binomial intervals, conditional scenarios and nominal ROC diagnostics. |
 
-Excluding the two NeurIPS papers pending proceedings leaves 207 publications, 83 security records and the same 11 core paths. Matched prior-only predictions were unavailable for the 2,000 MoEcho examples.
+Excluding the two NeurIPS papers pending proceedings leaves 207 publications, 83 security records and the same 11 core studies. Matched prior-only predictions were unavailable for the 2,000 MoEcho examples.
 
 Run `python verify.py` with Python 3.10 or later. The script works on temporary copies and does not run the original experiments.
+
+## Deployment evidence
+
+Read [study prerequisites](study_prerequisites.csv) alongside Tables XXIV and XXV. The final set and Coder 2 each include eleven publications, with ten in common. The [sensitivity table](tier_sensitivity.csv) varies membership under one set of assumptions. [Horizon evidence](horizon_sensitivity.csv) remains outside all counts. [Outcome screening](prior_applicability.csv) concerns selected outcomes, independently of core membership. [Citation placement](citation_placement.csv) separates use in prose from display-only citations.

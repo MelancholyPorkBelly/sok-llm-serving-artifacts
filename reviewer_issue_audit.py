@@ -14,7 +14,8 @@ refs_text=text('references.tex')
 ref_by_key={k:entry for k,entry in re.findall(r'\\bibitem\{(r\d+)\}(.*?)(?=\\bibitem\{|\\end\{thebibliography\})',refs_text,re.S)}
 bridge=text('en_master_taxonomy.tex')
 assert 'en_full_corpus' not in body and bridge.count(r'\label{tab:master-taxonomy-')==4
-assert re.findall(r'^(\d+) & (r\d+) &',bridge,re.M)==[(r['manuscript_ref'],r['cite_key']) for r in load('p1_1_security_evidence_subset.csv')]
+assert r'\thdr{Key}' not in bridge and not re.search(r'\br\d+\b',bridge)
+assert re.findall(r'^(\d+) & ',bridge,re.M)==[r['manuscript_ref'] for r in load('p1_1_security_evidence_subset.csv')]
 assert 'r64' not in body.split(r'\onecolumn')[0]
 assert 'single author without independent' not in intro+body
 assert r'Guardian~\cite{r161}' in body and 'Guardian: Safe GPU Sharing' in text('references.tex')
@@ -72,7 +73,8 @@ for line,d in zip(roc,data['Pang_Figure3_isolated_curves']):
     p=d['adjusted_p']
     assert (p<.05)==('not significant' not in cells[-1])
     if p<1e-15:
-        assert '<10^{-15}' in cells[-1]
+        coefficient, exponent = f'{p:.2e}'.split('e')
+        assert coefficient+r'\times10^{'+str(int(exponent))+'}' in cells[-1]
     elif p<1e-5:
         assert 1.35e-6<=p<1.45e-6 and r'1.4\times10^{-6}' in cells[-1]
     else:
@@ -115,7 +117,8 @@ assert '97.6 & $0.962$ & $0.974$' in text('agreement_rows.tex')
 papers=load('corpus.csv')
 years=Counter(max(2021,int(r['year'])) for r in papers)
 table=intro.split(r'\label{tab:corpus}')[1].split(r'\end{table}')[0]
-yearrows=dict(re.findall(r'&(\d{4}(?:--\d{4})?)&(\d+)\\\\',table))
+assert '2027 (APPT 2026, LNCS vol.~16693)' in table
+yearrows=dict(re.findall(r'&(\d{4}(?:--\d{4})?)&(\d+)\\\\',table.replace("2027 (APPT 2026, LNCS vol.~16693)", "2027")))
 assert yearrows=={('2008--2021' if year==2021 else str(year)):str(n) for year,n in years.items()}
 assert [r['cite_key'] for r in papers if r['year']=='2027']==['r65']
 assert r'The sole 2027 entry is the LNCS volume for the 2026 APPT symposium~\cite{r65}.' in table
@@ -145,7 +148,7 @@ assert 'December 15, 2026' in body.split(r'\label{tab:deployment-matrix}')[1].sp
 assert r'$56.5\%-25.0\%=31.5$' in body and r'$m_0\ge q$, then $\Delta m\le m_1-q$.' in body
 for file in ('README_SOURCE.md','README.md','final_consistency_check.md','modification_comparison.md'):
     doc=text(file)
-    for phrase in ('209 archival','85 security','13 horizon','126 in prose','83 only','63 normalized disagreements','39 records') if file.startswith('README') else ():
+    for phrase in ('209 archival','85 security','13 horizon','144 in prose','65 only','63 normalized disagreements','39 records') if file.startswith('README') else ():
         assert phrase in doc,(file,phrase)
     for obsolete in ('210_coding_matrix','nine horizon','210 archival','44 defenses','86 security','three pending','250 assignments','125 normalized','219 normalized'):
         assert obsolete not in doc, (file,obsolete)
@@ -153,3 +156,28 @@ for file in ('README_SOURCE.md','README.md','final_consistency_check.md','modifi
         if not link.startswith(('https:', 'http:', '#')) and not link.endswith(('.pdf','.zip')):
             assert (ROOT/link).is_file(),(file,link)
 print('Verified Table I, both agreement tables and prose, citation membership, the original rating inputs and release documents.')
+
+extra=text('appendix_sensitivity.tex')
+assert not re.search(r'11 (?:core )?(?:serving )?paths|11 paths|core paths',intro+body+extra+text('horizon_signals.tex'),re.I)
+assert '11 core studies' in intro and 'Horizon sensitivity' in body
+assert '0 of 39' in body and '27 candidate' in body and 'six unresolved' in body
+assert '21 observer disagreements' in extra and 'membership only' in extra
+assert '109 concerned' in body and '43 concerned' in body and 'seven concerned' in body
+for i,series,volume in ((6,'PMLR','202'),(9,'PMLR','267'),(201,'LNCS','11561')):
+    assert f'{series}, vol.~{volume}' in refs[i]
+    assert load('reference_metadata.csv')[i-1]['volume']==load('corpus.csv')[i-1]['volume']==volume
+    entry=text('references.bib').split('{'+papers[i-1]['cite_key']+',')[1].split('\n}')[0]
+    assert 'volume = {'+volume+'}' in entry and 'series = {'+series+'}' in entry
+for f in ['en810.tex','en_defenses.tex']:
+    assert '128-token prompt, varies with batch size' in text(f)
+assert r'Table~\ref{tab:field-definitions}, Panel B' in body and r'Table~\ref{tab:disagreement-distribution}, Panel B' in body
+assert 'Physical EM' in intro and 'EM is a physical reference' in body
+assert len(load('horizon_sensitivity.csv'))==13
+for r in load('horizon_sensitivity.csv'):
+    for v in r.values():
+        assert v.replace('–','--') in text('horizon_signals.tex'),v
+assert '4/11' in body and '3/11' in body
+for n,cell in enumerate(['11/11','7/11','6/11','4/11','3/11'],1):
+    tier=next(l for l in body.splitlines() if l.startswith(str(n)+'. ') and ' & ' in l)
+    assert tier.split(' & ')[2]==cell
+print('Verified five deployment counts, sensitivity disclosures, bibliographic series and all 13 horizon rows.')

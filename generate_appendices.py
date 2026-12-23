@@ -116,9 +116,9 @@ for i,(a,b) in enumerate(zip(cuts,cuts[1:]),1):
 \caption{Security evidence, rows %d--%d of %d. The index follows the bibliography.}
 \label{tab:master-taxonomy-%d}
 \fontsize{8}{9.25}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}rL{.063\linewidth}YL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}rYL{.102\linewidth}cL{.077\linewidth}L{.097\linewidth}L{.10\linewidth}L{.092\linewidth}L{.055\linewidth}@{}}
 \toprule
-\thdr{Index} & \thdr{Key} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
+\thdr{Index} & \thdr{Study} & \thdr{Scope} & \thdr{Tags} & \thdr{Source} & \thdr{Observer} & \thdr{Verdict} & \thdr{Attribution} & \thdr{Prior}\\
 \midrule"""%(a+1,b,len(security),i))
     for j,r in enumerate(security[a:b]):
         if j and j%6==0: parts.append(r'\addlinespace[2pt]')
@@ -126,7 +126,7 @@ for i,(a,b) in enumerate(zip(cuts,cuts[1:]),1):
         tags=''.join(tag for tag,col in [('A','includes_attack_audit'),('D','includes_defense')] if r[col]=='true') or '--'
         variation='+'.join(sources[v.strip()] for v in r['variation_source'].split(';'))
         prior='Uniform' if r['prior_baseline_status'].startswith('Uniform') else 'None' if r['prior_baseline_status'].startswith('No matched') else '--'
-        vals=[r['manuscript_ref'], k, titles.get(k,SHORT_TITLES[k]),scopes[r['scope_class']],tags,variation,
+        vals=[r['manuscript_ref'], titles.get(k,SHORT_TITLES[k]),scopes[r['scope_class']],tags,variation,
               r['observer_tier'],verdict[r['counterfactual_verdict']],attribution[r['attribution_status']],prior]
         parts.append(' & '.join(tex(v) for v in vals)+r'\\')
     parts.append(r"""\bottomrule

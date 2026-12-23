@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-BODY_FILES = ['en123.tex', 'en45.tex', 'en67.tex', 'en810.tex', 'en_evidence.tex', 'en_defenses.tex']
+BODY_FILES = ['en123.tex', 'en45.tex', 'en67.tex', 'en810.tex', 'en_evidence.tex', 'en_defenses.tex', 'appendix_sensitivity.tex']
 HORIZON_IDENTIFIERS = [
     'arXiv:2411.01076',
     'arXiv:2410.17175',
@@ -63,8 +63,8 @@ assert all('https://' in line for line in refs.split(r'\bibitem')[1:])
 display_only = all_keys - substantive_keys
 print('counts:',len(all_keys),len(substantive_keys),len(display_only))
 assert len(all_keys) == 209, len(all_keys)
-assert len(substantive_keys) == 126, len(substantive_keys)
-assert len(display_only) == 83, len(display_only)
+assert len(substantive_keys) == 144, len(substantive_keys)
+assert len(display_only) == 65, len(display_only)
 print(f'all cited bibliography keys = {len(all_keys)}')
 print(f'horizon signals tracked separately = {len(HORIZON_IDENTIFIERS)}')
 print(f'substantive-prose archival keys = {len(substantive_keys)}')
@@ -91,3 +91,16 @@ appendix=(ROOT/'en810.tex').read_text(encoding='utf-8')
 assert f'We cite {len(substantive_keys)} in substantive prose and {len(display_only)} only in tables, figures or notes.' in intro
 assert f'{len(corpus)} archival records and {len(all_keys)} numbered references. Of these, {len(substantive_keys)} appear in prose and {len(display_only)} only in displays or notes.' in appendix
 assert 'We track 13 horizon signals' in intro and 'All 13 horizon signals' in appendix
+
+with (ROOT/'p1_1_security_evidence_subset.csv').open(encoding='utf-8-sig',newline='') as f:
+    security={r['cite_key'] for r in csv.DictReader(f)}
+assert len(security)==85 and security<=substantive_keys,security-substantive_keys
+assert len(substantive_keys-security)==59
+assert 'All 85 appear in prose.' in intro
+
+# Membership in prose is a placement measure. It does not grade depth.
+with (ROOT/'citation_placement.csv').open('w',encoding='utf-8',newline='') as stream:
+    w=csv.writer(stream,lineterminator='\n')
+    w.writerow(['manuscript_ref','cite_key','security_subset','placement'])
+    for i,k in enumerate(ordered,1):
+        w.writerow([i,k,'yes' if k in security else 'no','prose' if k in substantive_keys else 'display or note only'])
