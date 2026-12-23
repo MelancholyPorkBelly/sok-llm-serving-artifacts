@@ -1,0 +1,308 @@
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 1--32 of 211)}
+\label{tab:full-matrix-1}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+1 & r1 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+2 & r2 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+3 & r3 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+4 & r4 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+5 & r5 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2 & Requires Shared Host or Accelerator & Illness-\allowbreak class inference from expert-\allowbreak load traces;\newline no whole-\allowbreak response recovery or concurrent-\allowbreak user attribution established & Uniform random prior 1/\allowbreak 116 = 0.8621\%;\newline no matched class-\allowbreak frequency or template-\allowbreak aware baseline reported\\
+6 & r6 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+7 & r7 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+8 & r8 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Content recovery reported;\newline open-\allowbreak population user attribution untested & No matched prior-\allowbreak only baseline reported in source record\\
+9 & r9 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+10 & r10 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+11 & r11 & Attack/\allowbreak audit & hardware/\allowbreak isolation & A3 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+12 & r12 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2 & Requires Shared Host /\allowbreak  Dedicated Accelerator & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+13 & r13 & Attack/\allowbreak audit & hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+14 & r14 & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+15 & r15 & Defense & state reuse/\allowbreak cache & A1 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+16 & r16 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+17 & r17 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+18 & r18 & Survey & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+19 & r19 & Survey & network/\allowbreak delivery & A1/\allowbreak A4 & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+20 & r20 & Survey & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+21 & r21 & Survey & hardware/\allowbreak isolation;\newline cryptographic/\allowbreak private inference & A2/\allowbreak A3 & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+22 & r22 & Survey & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+23 & r23 & Benchmark & hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+24 & r24 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+25 & r25 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+26 & r26 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+27 & r27 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A3 & Survives Dedicated Physical Host & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+28 & r28 & Benchmark & network/\allowbreak delivery & A4 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+29 & r29 & Benchmark & background/\allowbreak other & A4 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+30 & r30 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Deployment-\allowbreak Dependent & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+31 & r31 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Deployment-\allowbreak Dependent & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+32 & r32 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Deployment-\allowbreak Dependent & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 33--64 of 211)}
+\label{tab:full-matrix-2}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+33 & r33 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2 & Deployment-\allowbreak Dependent & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+34 & r34 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution & A3 & Deployment-\allowbreak Dependent & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+35 & r35 & Attack/\allowbreak audit & state reuse/\allowbreak cache & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+36 & r36 & Attack/\allowbreak audit & state reuse/\allowbreak cache & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+37 & r37 & Attack/\allowbreak audit & state reuse/\allowbreak cache & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+38 & r38 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution & A2 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+39 & r39 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+40 & r40 & Attack/\allowbreak audit & hardware/\allowbreak isolation & Physical EM & Survives Dedicated Physical Host & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+41 & r41 & Attack/\allowbreak audit & hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+42 & r42 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Cross-\allowbreak session trait inference requires supplied session linkage;\newline shared-\allowbreak gateway attribution untested & No matched prior-\allowbreak only baseline reported in source record\\
+43 & r43 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+44 & r44 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+45 & r45 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+46 & r46 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+47 & r47 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+48 & r48 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+49 & r49 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+50 & r50 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1/\allowbreak A4;\newline A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+51 & r51 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+52 & r52 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+53 & r53 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+54 & r54 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+55 & r55 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+56 & r56 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+57 & r57 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+58 & r58 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+59 & r59 & Mechanism & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+60 & r60 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+61 & r61 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+62 & r62 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+63 & r63 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+64 & r65 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 65--96 of 211)}
+\label{tab:full-matrix-3}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+65 & r66 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+66 & r67 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+67 & r68 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+68 & r69 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+69 & r70 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+70 & r71 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+71 & r72 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+72 & r73 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+73 & r74 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+74 & r75 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+75 & r76 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+76 & r77 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+77 & r78 & Mechanism & state reuse/\allowbreak cache & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+78 & r79 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Requires Cross-\allowbreak Tenant State or Batch Sharing & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+79 & r80 & Defense & state reuse/\allowbreak cache & A1 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+80 & r81 & Defense & state reuse/\allowbreak cache & A1 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+81 & r82 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Deployment-\allowbreak Dependent & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+82 & r83 & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+83 & r84 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+84 & r85 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+85 & r86 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+86 & r87 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+87 & r88 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+88 & r89 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+89 & r90 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+90 & r91 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+91 & r92 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+92 & r93 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+93 & r94 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+94 & r95 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+95 & r96 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+96 & r97 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 97--128 of 211)}
+\label{tab:full-matrix-4}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+97 & r98 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+98 & r99 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+99 & r100 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+100 & r101 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+101 & r102 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+102 & r103 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+103 & r104 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+104 & r105 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+105 & r106 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+106 & r107 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+107 & r108 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+108 & r109 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+109 & r110 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+110 & r111 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+111 & r112 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+112 & r113 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+113 & r114 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+114 & r115 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+115 & r116 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+116 & r117 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+117 & r118 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+118 & r119 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+119 & r120 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+120 & r121 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+121 & r122 & Mechanism & background/\allowbreak other & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+122 & r123 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+123 & r124 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+124 & r125 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+125 & r126 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+126 & r127 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+127 & r128 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+128 & r129 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 129--160 of 211)}
+\label{tab:full-matrix-5}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+129 & r130 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+130 & r131 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+131 & r132 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+132 & r133 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+133 & r134 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+134 & r135 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+135 & r136 & Mechanism & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+136 & r137 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+137 & r138 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+138 & r139 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+139 & r140 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+140 & r141 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+141 & r142 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+142 & r143 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+143 & r144 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & not specified & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+144 & r145 & Benchmark & scheduling/\allowbreak input-\allowbreak dependent execution & A1 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+145 & r146 & Benchmark & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+146 & r147 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+147 & r148 & Attack/\allowbreak audit & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+148 & r149 & Benchmark & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+149 & r150 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+150 & r151 & Defense & hardware/\allowbreak isolation;\newline network/\allowbreak delivery & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+151 & r152 & Benchmark & hardware/\allowbreak isolation;\newline cryptographic/\allowbreak private inference & A2/\allowbreak A3 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+152 & r153 & Defense & hardware/\allowbreak isolation;\newline cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+153 & r154 & Defense & hardware/\allowbreak isolation & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+154 & r155 & Survey & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+155 & r156 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+156 & r157 & Mechanism & hardware/\allowbreak isolation & A1/\allowbreak A4;\newline A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+157 & r158 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+158 & r159 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+159 & r160 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A1/\allowbreak A4;\newline A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+160 & r161 & Mechanism & hardware/\allowbreak isolation & A1/\allowbreak A4;\newline A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 161--192 of 211)}
+\label{tab:full-matrix-6}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+161 & r162 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+162 & r163 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+163 & r164 & Attack/\allowbreak audit & hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+164 & r165 & Attack/\allowbreak audit & hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+165 & r166 & Attack/\allowbreak audit & hardware/\allowbreak isolation & A2 & Requires Shared Accelerator & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+166 & r167 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+167 & r168 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Content recovery reported;\newline user attribution requires separate evidence & No matched prior-\allowbreak only baseline reported in source record\\
+168 & r169 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+169 & r170 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+170 & r171 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+171 & r172 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+172 & r173 & Survey & network/\allowbreak delivery & A1/\allowbreak A4 & Not assessed (survey/\allowbreak SoK) & Not assessed (background record) & Not assessed (background record)\\
+173 & r174 & Attack/\allowbreak audit & network/\allowbreak delivery & A4 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+174 & r175 & Attack/\allowbreak audit & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A1 & Survives Dedicated Physical Host & Not established in source record & No matched prior-\allowbreak only baseline reported in source record\\
+175 & r176 & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+176 & r177 & Mechanism & scheduling/\allowbreak input-\allowbreak dependent execution & A1/\allowbreak A4 & Not assessed (mechanism/\allowbreak background) & Not assessed (background record) & Not assessed (background record)\\
+177 & r178 & Defense & hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+178 & r179 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+179 & r180 & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+180 & r181 & Defense & state reuse/\allowbreak cache;\newline scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+181 & r182 & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+182 & r183 & Defense & state reuse/\allowbreak cache;\newline cryptographic/\allowbreak private inference & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+183 & r184 & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+184 & r185 & Defense & state reuse/\allowbreak cache;\newline hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+185 & r186 & Defense & hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+186 & r187 & Defense & hardware/\allowbreak isolation & A2/\allowbreak A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+187 & r188 & Defense & hardware/\allowbreak isolation & A2 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+188 & r189 & Defense & hardware/\allowbreak isolation & A2 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+189 & r190 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+190 & r191 & Benchmark & network/\allowbreak delivery & A4 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+191 & r192 & Benchmark & network/\allowbreak delivery & A4 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+192 & r193 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete 211-record coding matrix (rows 193--211 of 211)}
+\label{tab:full-matrix-7}
+\tiny\sloppy\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}rL{.065\textwidth}L{.105\textwidth}L{.14\textwidth}L{.075\textwidth}L{.17\textwidth}L{.21\textwidth}Y@{}}
+\toprule
+\textbf{Record index} & \textbf{Source key} & \textbf{Role} & \textbf{Variation source} & \textbf{Observer tier} & \textbf{Counterfactual verdict} & \textbf{Attribution status} & \textbf{Prior-baseline status}\\
+\midrule
+
+193 & r194 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+194 & r195 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+195 & r196 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+196 & r197 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+197 & r198 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+198 & r199 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+199 & r200 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+200 & r201 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution;\newline hardware/\allowbreak isolation;\newline network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+201 & r202 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+202 & r203 & Defense & scheduling/\allowbreak input-\allowbreak dependent execution & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+203 & r204 & Defense & network/\allowbreak delivery & A4 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+204 & r205 & Defense & cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+205 & r206 & Defense & cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+206 & r207 & Defense & cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+207 & r208 & Defense & cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+208 & r209 & Defense & state reuse/\allowbreak cache;\newline cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+209 & r210 & Defense & state reuse/\allowbreak cache;\newline cryptographic/\allowbreak private inference & A3 & Not applicable (defense evaluation) & Not applicable (defense study) & Not applicable (defense study)\\
+210 & r211 & Benchmark & state reuse/\allowbreak cache & A2/\allowbreak A3 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+211 & r212 & Benchmark & network/\allowbreak delivery & A4 & Not assessed (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric) & Not applicable (benchmark/\allowbreak metric)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
