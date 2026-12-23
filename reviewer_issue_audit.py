@@ -8,6 +8,7 @@ en45 = (ROOT / 'en45.tex').read_text(encoding='utf-8')
 en810 = (ROOT / 'en810.tex').read_text(encoding='utf-8')
 refs = (ROOT / 'references.tex').read_text(encoding='utf-8')
 checks = {
+    'P1-1 corpus boundary': len(master) == 210 and len(subset) == 85 and '210 archival' in en123 and 'SparSEEty' in en123 and 'horizon signal' in en123,
     'P1-1 benchmark set': r'\cite{r146,r149,r152}' in en123 and {'r146', 'r149', 'r152'} <= {r['cite_key'] for r in subset if r['role_in_sok'] == 'benchmark/evaluation'},
     'P1-2 Zhang moved': 'two emerging non-archival preprints target this surface' in en45 and 'Zhang et al. (arXiv:2412.15431)' in en45 and 'exclude it from the speculative-decoding preprint count' in en45,
     'P1-3 single-author limitation': 'single author without independent double coding' in en810 and 'no inter-rater reliability statistic is claimed' in en810 and 'second coder' not in en810.lower(),

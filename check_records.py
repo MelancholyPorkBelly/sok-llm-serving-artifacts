@@ -12,7 +12,7 @@ def read_csv(name: str) -> list[dict[str, str]]:
 
 
 master = read_csv('p1_1_master_coded_taxonomy.csv')
-matrix = read_csv('p1_1_211_coding_matrix.csv')
+matrix = read_csv('p1_1_210_coding_matrix.csv')
 subset_name = 'p1_1_security_evidence_subset.csv' if (ROOT / 'p1_1_security_evidence_subset.csv').exists() else 'p1_1_master_taxonomy_attack_defense.csv'
 subset = read_csv(subset_name)
 summary = read_csv('p1_2_calculation_summary.csv')
@@ -22,19 +22,19 @@ required = {
     'counterfactual_verdict', 'attribution_status', 'prior_baseline_status',
     'role_in_sok',
 }
-assert len(master) == 211, len(master)
-assert len(matrix) == 211, len(matrix)
-assert len(subset) == 86, len(subset)
+assert len(master) == 210, len(master)
+assert len(matrix) == 210, len(matrix)
+assert len(subset) == 85, len(subset)
 assert set(master[0]) >= required, sorted(required - set(master[0]))
 assert set(matrix[0]) == set(master[0]), 'matrix schema differs from canonical source'
 assert set(subset[0]) == set(master[0]), 'subset schema differs from canonical source'
-assert len({r['manuscript_ref'] for r in master}) == 211
-assert len({r['cite_key'] for r in master}) == 211
+assert len({r['manuscript_ref'] for r in master}) == 210
+assert len({r['cite_key'] for r in master}) == 210
 assert all(all(str(r.get(k, '')).strip() for k in required) for r in master)
-assert [int(r['manuscript_ref']) for r in master] == list(range(1, 212))
-assert [int(r['manuscript_ref']) for r in matrix] == list(range(1, 212))
+assert [int(r['manuscript_ref']) for r in master] == list(range(1, 211))
+assert [int(r['manuscript_ref']) for r in matrix] == list(range(1, 211))
 assert set(r['manuscript_ref'] for r in subset) <= set(r['manuscript_ref'] for r in master)
-assert len(set(r['manuscript_ref'] for r in subset)) == 86
+assert len(set(r['manuscript_ref'] for r in subset)) == 85
 # P1-2 coding integrity checks.
 placeholder = 'Attribution claim requires full-text verification'
 assert all(placeholder not in r['attribution_status'] for r in master)
@@ -49,22 +49,24 @@ assert by_key['r17']['variation_source'] == 'network/delivery'
 assert r'\textbf{Attribution}' in (ROOT / 'en_master_taxonomy.tex').read_text(encoding='utf-8')
 
 roles = Counter(r['role_in_sok'] for r in subset)
-assert roles == Counter({'attack/audit': 39, 'defense': 44, 'benchmark/evaluation': 3}), roles
+assert roles == Counter({'attack/audit': 38, 'defense': 44, 'benchmark/evaluation': 3}), roles
 assert {'r146', 'r149', 'r152'} <= {r['cite_key'] for r in subset if r['role_in_sok'] == 'benchmark/evaluation'}
 
 source_keys = [r['cite_key'] for r in master]
 assert 'r64' not in source_keys
-assert source_keys[:63] == [f'r{i}' for i in range(1, 64)]
-assert source_keys[63:] == [f'r{i}' for i in range(65, 213)]
+assert source_keys[:26] == [f'r{i}' for i in range(1, 27)]
+assert source_keys[26:62] == [f'r{i}' for i in range(28, 64)]
+assert source_keys[62:] == [f'r{i}' for i in range(65, 213)]
+assert 'r27' not in source_keys
 
 assert len(summary) == 4, len(summary)
 assert {'condition', 'n', 'correct', 'm1', 'raw_wilson_ci_m1', 'conditional_m0', 'delta_m', 'uniform_shifted_interval', 'status'} <= set(summary[0])
 
 print('PASS')
-print('master rows = 211')
-print('security-evidence rows = 86')
-print('shared IDs = 86')
-print('role counts = 39 attack/audit, 44 defense, 3 benchmark/evaluation')
+print('master rows = 210')
+print('security-evidence rows = 85')
+print('shared IDs = 85')
+print('role counts = 38 attack/audit, 44 defense, 3 benchmark/evaluation')
 print('required-field blanks = 0')
 print('missing r64 = true')
 print('source-key shift starts at record index 64')

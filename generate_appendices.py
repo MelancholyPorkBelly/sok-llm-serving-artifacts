@@ -41,9 +41,9 @@ def short_title(s: str, max_chars: int = 52) -> str:
 
 with CANONICAL.open(encoding='utf-8-sig', newline='') as f:
     rows = list(csv.DictReader(f))
-if len(rows) != 211:
-    raise SystemExit(f'canonical row count is {len(rows)}, expected 211')
-if len({r['manuscript_ref'] for r in rows}) != 211:
+if len(rows) != 210:
+    raise SystemExit(f'canonical row count is {len(rows)}, expected 210')
+if len({r['manuscript_ref'] for r in rows}) != 210:
     raise SystemExit('manuscript_ref is not unique')
 missing = [f for f in REQUIRED if f not in rows[0]]
 if missing:
@@ -53,18 +53,18 @@ if blank:
     raise SystemExit(f'blank required values: {blank[:5]}')
 
 security = [r for r in rows if r['role_in_sok'] in {'attack/audit', 'defense', 'benchmark/evaluation'}]
-if len(security) != 94:
-    raise SystemExit(f'role subset has {len(security)} rows, expected 94')
+if len(security) != 93:
+    raise SystemExit(f'role subset has {len(security)} rows, expected 93')
 security = [r for r in security if r['role_in_sok'] == 'attack/audit' or
             r['role_in_sok'] == 'defense' or
             (r['role_in_sok'] == 'benchmark/evaluation' and r['scope_class'] == 'Benchmark / evaluation context')]
-if len(security) != 94:
-    raise SystemExit(f'filtered security rows has {len(security)}, expected 94')
-# The 86-row bridge is attacks/audits, defenses, and three empirical boundary benchmarks.
+if len(security) != 93:
+    raise SystemExit(f'filtered security rows has {len(security)} rows, expected 93')
+# The 85-row bridge is attacks/audits, defenses, and three empirical boundary benchmarks.
 bench_boundary_keys = {'r146', 'r149', 'r152'}
 security = [r for r in security if r['role_in_sok'] != 'benchmark/evaluation' or r['cite_key'] in bench_boundary_keys]
-if len(security) != 86:
-    raise SystemExit(f'bridge rows has {len(security)}, expected 86')
+if len(security) != 85:
+    raise SystemExit(f'bridge rows has {len(security)}, expected 85')
 
 with SUBSET_OUT.open('w', encoding='utf-8-sig', newline='') as f:
     w = csv.DictWriter(f, fieldnames=rows[0].keys())
@@ -125,7 +125,7 @@ for ci, chunk in enumerate(chunks, 1):
     first, last = (ci-1)*32+1, min(ci*32, len(rows))
     parts.append(r'''\begin{table*}[t]
 \centering
-\caption{Complete 211-record coding matrix (rows %d--%d of 211)}
+\caption{Complete 210-record coding matrix (rows %d--%d of 210)}
 \label{tab:full-matrix-%d}
 \tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{0.92}
 \begin{tabularx}{\textwidth}{@{}rL{.055\textwidth}L{.08\textwidth}L{.16\textwidth}L{.075\textwidth}L{.18\textwidth}L{.20\textwidth}Y@{}}
@@ -151,7 +151,7 @@ for ci, chunk in enumerate(chunks, 1):
     first, last = (ci-1)*22+1, min(ci*22, len(security))
     parts.append(r'''\begin{table*}[t]
 \centering
-\caption{Security-evidence taxonomy (records %d--%d of 86; generated from the canonical 211-record source)}
+\caption{Security-evidence taxonomy (records %d--%d of 85; generated from the canonical 210-record source)}
 \label{tab:master-taxonomy-%d}
 \tiny\sloppy\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.0}
 \begin{tabularx}{\textwidth}{@{}rL{.05\textwidth}L{.18\textwidth}L{.07\textwidth}L{.08\textwidth}L{.13\textwidth}L{.06\textwidth}L{.13\textwidth}L{.13\textwidth}Y@{}}

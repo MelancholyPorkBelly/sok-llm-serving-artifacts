@@ -4,8 +4,8 @@
 
 - `sok_en_v9_latest.pdf` 是最新修订 PDF
 - `sok_en_v9_latest_source.zip` 是 LaTeX 源文件、附录矩阵、校验脚本和计算数据
-- `source_latest/p1_1_master_coded_taxonomy.csv` 是 211 条 canonical coding matrix
-- `source_latest/p1_1_security_evidence_subset.csv` 是从同一 canonical source 生成的 86 条 security-evidence 子集
+- `source_latest/p1_1_master_coded_taxonomy.csv` 是 210 条 canonical coding matrix
+- `source_latest/p1_1_security_evidence_subset.csv` 是从同一 canonical source 生成的 85 条 security-evidence 子集
 - `source_latest/p1_2_calculation_summary.csv` 是 MoEcho 条件先验敏感性汇总
 - `final_consistency_check.md` 是最终一致性检查报告
 - `modification_comparison.md` 是评审问题逐项处理结果

@@ -44,12 +44,15 @@ for name in BODY_FILES:
             else:
                 outside_map_keys.add(key)
 map_only = map_keys - outside_map_keys
+archival_horizon = {'r27'}
 outside_count = len(outside_map_keys)
 map_only_count = len(map_only)
 assert len(all_keys) == 211, len(all_keys)
+assert len(all_keys - archival_horizon) == 210, len(all_keys - archival_horizon)
 assert outside_count == 132, outside_count
+assert len(outside_map_keys - archival_horizon) == 131, len(outside_map_keys - archival_horizon)
 assert map_only_count == 79, map_only_count
-print(f'all cited keys = {len(all_keys)}')
-print(f'outside-map keys = {outside_count}')
-print(f'map-only keys = {map_only_count}')
+print(f'all cited keys = {len(all_keys)} (210 archival + 1 horizon signal)')
+print(f'outside-map archival keys = {len(outside_map_keys - archival_horizon)}')
+print(f'map-only archival keys = {map_only_count}')
 print('counting rule = Table I footnotes count as outside-map citations')
