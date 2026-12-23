@@ -29,4 +29,4 @@
 ## Remaining limitations
 
 - Matched prior-only predictions for the same 2,000 MoEcho traces are unavailable, so the manuscript reports conditional prior-sensitivity bounds rather than a matched empirical `m0`.
-- The local publication-sync directory is clean and contains no second-coder files. A remote push remains a separate repository operation.
+- The local publication-sync directory is clean and contains no second-coder files. The GitHub `main` branch was updated with commit `eabd070`.
